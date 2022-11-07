@@ -13,7 +13,6 @@ import fixWebmDuration from 'webm-duration-fix';
 import RecordRTC from "../node_modules/recordrtc/RecordRTC";
 export default {
   name: "TestingRecording",
-  props: ["bho"],
   data() {
     return {
       recording: false,
