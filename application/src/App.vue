@@ -7,7 +7,6 @@
 <script src="https://www.WebRTC-Experiment.com/RecordRTC.js"></script>
 
 <script>
-const mimeType = 'video/webm\;codecs=vp9';
 var data = [];
 import fixWebmDuration from 'webm-duration-fix';
 import RecordRTC from "../node_modules/recordrtc/RecordRTC";
