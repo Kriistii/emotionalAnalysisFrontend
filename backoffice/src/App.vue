@@ -1,14 +1,53 @@
-<template>
-  <div id="app">
-    <h1>Dashboard</h1>
-    <p>Total: {{ employees }}</p>
-    <p>Stressed: {{ stressedEmployees }}</p>
-    <p id="errorPar"></p>
-    <button @click="getData">refresh</button>
-  </div>
+<template>   
+  <v-app>
+    <v-app-bar
+      app
+      color="primary"
+      dark
+    >
+    <div class="d-flex align-center">
+        <v-img
+          alt="Vuetify Logo"
+          class="shrink mr-2"
+          contain
+          src="https://cdn.vuetifyjs.com/images/logos/vuetify-logo-dark.png"
+          transition="scale-transition"
+          width="40"
+        />
+
+        <h1>Stress@Work</h1>
+      </div>
+
+      <v-spacer></v-spacer>
+      Username
+
+      <v-btn
+        href=""
+        target="_blank"
+        text
+      >
+        <span>Logout</span>
+      </v-btn>
+    </v-app-bar>
+
+    <v-main>
+      <h1>Dashboard</h1>
+
+      <canvas id="myChart" width="400" height="400"></canvas>
+      <p>Total: {{ employees }}</p>
+      <p id="errorPar"></p>
+      <button @click="getData">refresh</button>
+
+      <!-- TODO: REGISTER STATS EVERYDAY AND SHOW THEM HERE-->
+      <sparklineVue/>
+    </v-main>
+  </v-app>
 </template>
 
 <script>
+import Chart from 'chart.js/auto';
+import sparklineVue from './components/MySparkline.vue';
+
 export default {
   name: 'BackOffice',
 
@@ -16,11 +55,17 @@ export default {
     return {
       employees: -1,
       stressedEmployees: -1,
+      chart: null
     };
   },
 
   mounted() {
+    this.renderPieChart();
     this.getData();
+  },
+
+  components: {
+    sparklineVue
   },
 
   methods: {
@@ -35,12 +80,52 @@ export default {
 
                 this.employees = data.numEmployees;
                 this.stressedEmployees = data.stressedEmployees;
+
+                this.chart.data.datasets[0].data = [this.stressedEmployees, this.employees - this.stressedEmployees]
+                this.chart.update();
             } else {
                 alert("Error, bad request");
             }
           }
         }
       )
+    },
+
+    renderPieChart: function() {
+      const ctx = document.getElementById('myChart');
+
+      const data = {
+        labels: [
+          'Stressed',
+          'Not stressed'
+        ],
+        datasets: [{
+          label: 'Employees status',
+          data: [-1, -1],
+          backgroundColor: [
+            'rgb(255, 99, 132)',
+            'rgb(54, 162, 235)',
+          ],
+          hoverOffset: 4
+        }]
+      };
+
+      this.chart = new Chart(ctx, {
+        type: 'pie',
+        data: data,
+        options: {
+          responsive: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+            },
+            title: {
+              display: true,
+              text: 'Stress level'
+            }
+          }
+        },
+      });
     }
   }
 }
