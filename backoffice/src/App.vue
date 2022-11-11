@@ -1,11 +1,11 @@
-<template>
+<template>   
   <v-app>
     <v-app-bar
       app
       color="primary"
       dark
     >
-      <div class="d-flex align-center">
+    <div class="d-flex align-center">
         <v-img
           alt="Vuetify Logo"
           class="shrink mr-2"
@@ -15,46 +15,145 @@
           width="40"
         />
 
-        <v-img
-          alt="Vuetify Name"
-          class="shrink mt-1 hidden-sm-and-down"
-          contain
-          min-width="100"
-          src="https://cdn.vuetifyjs.com/images/logos/vuetify-name-dark.png"
-          width="100"
-        />
+        <h1>Stress@Work</h1>
       </div>
 
       <v-spacer></v-spacer>
+      Username
 
       <v-btn
-        href="https://github.com/vuetifyjs/vuetify/releases/latest"
+        href=""
         target="_blank"
         text
       >
-        <span class="mr-2">Latest Release</span>
-        <v-icon>mdi-open-in-new</v-icon>
+        <span>Logout</span>
       </v-btn>
     </v-app-bar>
 
     <v-main>
-      <HelloWorld/>
+      <h1>Dashboard</h1>
+
+      <canvas id="myChart" width="400" height="400"></canvas>
+      <p>Total: {{ employees }}</p>
+      <p id="errorPar"></p>
+      <button @click="getData">refresh</button>
+
+      <!-- TODO: REGISTER STATS EVERYDAY AND SHOW THEM HERE-->
+      <sparklineVue/>
     </v-main>
   </v-app>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld';
+import Chart from 'chart.js/auto';
+import sparklineVue from './components/MySparkline.vue';
 
 export default {
-  name: 'App',
+  name: 'BackOffice',
 
-  components: {
-    HelloWorld,
+  data() {
+    return {
+      employees: -1,
+      stressedEmployees: -1,
+      chart: null
+    };
   },
 
-  data: () => ({
-    //
-  }),
-};
+  mounted() {
+    this.renderPieChart();
+    this.getData();
+  },
+
+  components: {
+    sparklineVue
+  },
+
+  methods: {
+    getData: function() {
+      makeCall("GET", process.env.VUE_APP_URL + "/api/employees/backoffice", null, 
+        (req) => {
+          if (req.readyState === 4) {
+            let message = req.responseText;
+
+            if (req.status === 200) {
+                let data = JSON.parse(message);
+
+                this.employees = data.numEmployees;
+                this.stressedEmployees = data.stressedEmployees;
+
+                this.chart.data.datasets[0].data = [this.stressedEmployees, this.employees - this.stressedEmployees]
+                this.chart.update();
+            } else {
+                alert("Error, bad request");
+            }
+          }
+        }
+      )
+    },
+
+    renderPieChart: function() {
+      const ctx = document.getElementById('myChart');
+
+      const data = {
+        labels: [
+          'Stressed',
+          'Not stressed'
+        ],
+        datasets: [{
+          label: 'Employees status',
+          data: [-1, -1],
+          backgroundColor: [
+            'rgb(255, 99, 132)',
+            'rgb(54, 162, 235)',
+          ],
+          hoverOffset: 4
+        }]
+      };
+
+      this.chart = new Chart(ctx, {
+        type: 'pie',
+        data: data,
+        options: {
+          responsive: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+            },
+            title: {
+              display: true,
+              text: 'Stress level'
+            }
+          }
+        },
+      });
+    }
+  }
+}
+
+function makeCall(method, url, formElement, cback, reset = true) {
+  var req = new XMLHttpRequest(); // visible by closure
+  req.onreadystatechange = function() {
+    cback(req)
+  }; // closure
+  req.open(method, url);
+  if (formElement == null) {
+    req.send();
+  } else {
+    req.send(new FormData(formElement));
+  }
+  if (formElement !== null && reset === true) {
+    formElement.reset();
+  }
+}
 </script>
+
+<style>
+#app {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  color: #2c3e50;
+  margin-top: 60px;
+}
+</style>
