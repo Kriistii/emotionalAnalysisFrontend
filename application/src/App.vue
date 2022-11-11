@@ -9,6 +9,8 @@
 <script>
 var data = [];
 import fixWebmDuration from 'webm-duration-fix';
+import axios from 'axios'
+import Cookies from 'js-cookie'
 import RecordRTC from "../node_modules/recordrtc/RecordRTC";
 export default {
   name: "TestingRecording",
@@ -47,12 +49,17 @@ export default {
     },
     async send(blob) {
       var updatedBlob = await fixWebmDuration(blob)
-      console.log(updatedBlob);
+      console.log(Cookies.get('csrftoken'));
       var formData = new FormData();
       formData.append("video-blob", updatedBlob, "original_video.webm");
-      const req = new XMLHttpRequest();
-      req.open("POST", process.env.VUE_APP_URL + "/api/employees/newRecording");
-      req.send(formData);
+      axios.post(process.env.VUE_APP_URL + "/api/employees/newRecording", formData, {
+        headers: {
+          'X-CSRFToken': Cookies.get('csrftoken'),
+          "Content-Type": "multipart/form-data",
+          
+        },
+        withCredentials: true
+      })
     },
   },
 };
