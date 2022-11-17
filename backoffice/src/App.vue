@@ -10,9 +10,9 @@
           alt="Vuetify Logo"
           class="shrink mr-2"
           contain
-          src="https://cdn.vuetifyjs.com/images/logos/vuetify-logo-dark.png"
+          src="./assets/cloudia.png"
           transition="scale-transition"
-          width="40"
+          width="80"
         />
 
         <h1>Stress@Work</h1>
@@ -33,13 +33,24 @@
     <v-main>
       <h1>Dashboard</h1>
 
-      <canvas id="myChart" width="400" height="400"></canvas>
-      <p>Total: {{ employees }}</p>
-      <p id="errorPar"></p>
-      <button @click="getData">refresh</button>
-
-      <!-- TODO: REGISTER STATS EVERYDAY AND SHOW THEM HERE-->
-      <sparklineVue/>
+      <v-container class="mt-8">
+        <v-row>
+          <v-col md="4">
+            <p>Stress level</p>
+            <canvas id="myChart" width="250" height="250"></canvas>
+            <p>Total: {{ employees }}</p>
+            <p id="errorPar"></p>
+            <button @click="getData">refresh</button>
+          </v-col>
+          <v-col md="8" class="ml-auto">
+            <p>This month</p>
+            <sparklineVue/>
+          </v-col>
+        </v-row>
+        <v-row>
+          <!-- TODO: add list of interaction info -->
+        </v-row>
+      </v-container>
     </v-main>
   </v-app>
 </template>
@@ -101,7 +112,7 @@ export default {
         ],
         datasets: [{
           label: 'Employees status',
-          data: [-1, -1],
+          data: [],
           backgroundColor: [
             'rgb(255, 99, 132)',
             'rgb(54, 162, 235)',
@@ -120,7 +131,7 @@ export default {
               position: 'bottom',
             },
             title: {
-              display: true,
+              display: false,
               text: 'Stress level'
             }
           }
@@ -155,5 +166,10 @@ function makeCall(method, url, formElement, cback, reset = true) {
   text-align: center;
   color: #2c3e50;
   margin-top: 60px;
+}
+
+#myChart{
+  display: block;
+  margin: 0 auto;
 }
 </style>
