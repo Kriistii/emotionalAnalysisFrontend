@@ -1,7 +1,18 @@
 <template>
   <b-card style="max-width: 100%; height: 100%; overflow: hidden">
-    <b-card-title class="ml-3">Cloudia</b-card-title>
-    <b-card-sub-title class="mb-2 ml-3">Chat with cloudia</b-card-sub-title>
+    <b-row align-v="center" class="mt-2">
+      <b-col cols="6">
+        <b-card-title class="ml-3">Cloudia</b-card-title>
+        <b-card-sub-title class="mb-2 ml-3">Chat with cloudia</b-card-sub-title>
+      </b-col>
+      <b-col cols="6" class="text-right"
+        ><v-btn class="mr-2" outlined color="indigo" @click="closeChat">
+          Close the chat <v-icon class="ml-2">mdi-close-circle-outline</v-icon>
+        </v-btn>
+      </b-col>
+    </b-row>
+    <hr />
+
     <div class="scrollable">
       <b-card-text>
         <span v-for="(msg, i) in chat" :key="i">
@@ -110,10 +121,10 @@
         v-if="input.length == 0 && recordingAudio"
       >
         <b-col cols="8" md="8">
-            <v-icon class="blink" color="red" large>mdi-microphone</v-icon>
-            <span class="ml-3"
-              >To delete the recording press the thrash button.</span
-            >
+          <v-icon class="blink" color="red" large>mdi-microphone</v-icon>
+          <span class="ml-3"
+            >To delete the recording press the thrash button.</span
+          >
         </b-col>
         <b-col cols="1" md="2" class="text-center p-0">
           <v-btn @click="deleteRecordingAudio" icon color="red">
@@ -126,9 +137,10 @@
           </v-btn>
         </b-col>
       </b-row>
-      <b-row align-v="center" v-if="input.length > 0">
-        <div class="col-sm-10">
+      <b-row align-v="center" class="centeredRow" v-if="input.length > 0">
+        <b-col cols="10" md="10">
           <b-form-textarea
+            ref="inputArea"
             @keyup.enter="sendText($event)"
             style="border-radius: 25px"
             class="my-2 ml-2"
@@ -136,12 +148,12 @@
             no-resize
             v-model="input"
           ></b-form-textarea>
-        </div>
-        <div class="col-sm-2 text-center">
-          <v-btn @click="sendText" icon color="#1976d2">
+        </b-col>
+        <b-col cols="2" md="2" class="text-center p-0 ml-2 ml-sm-0"
+          ><v-btn @click="sendText" icon color="#1976d2">
             <v-icon large>mdi-send</v-icon>
           </v-btn>
-        </div>
+        </b-col>
       </b-row>
     </b-card-footer>
   </b-card>
@@ -178,7 +190,31 @@ export default {
       audio: true,
     });
   },
+  watch: {
+    input(newValue) {
+      //do something if toggleElement changes
+      if(newValue.length) {
+        this.focusArea()
+      }
+    },
+  },
   methods: {
+    focusArea() {
+      this.$nextTick(() => {
+        console.log(this.$refs);
+        this.$refs.inputArea.focus();
+      })
+      
+    },
+    async closeChat() {
+      await axios.get(process.env.VUE_APP_URL + "/api/employees/closeChat", {
+        headers: {
+          "X-CSRFToken": Cookies.get("csrftoken"),
+        },
+        withCredentials: true,
+      });
+      this.$router.push("/");
+    },
     async startRecordingVideo() {
       this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
         type: "video",
@@ -206,7 +242,7 @@ export default {
     async startRecordingAudio() {
       this.recorderAudio = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
         type: "audio",
-        mimeType: 'audio/wav',
+        mimeType: "audio/wav",
         recorderType: RecordRTC.StereoAudioRecorder,
         numberOfAudioChannels: 1,
         ondataavailable: (e) => console.log(e),
@@ -221,13 +257,9 @@ export default {
     },
     async stopRecordingAudio() {
       await this.recorderAudio.stopRecording();
-      var blob = await this.recorderAudio.getBlob()
+      var blob = await this.recorderAudio.getBlob();
       this.recordingAudio = false;
-      this.recorder.onstop = this.sendData(
-        null,
-        blob,
-        null
-      );
+      this.recorder.onstop = this.sendData(null, blob, null);
       data = [];
     },
     sendText(event) {
@@ -285,10 +317,10 @@ export default {
 .scrollable {
   overflow-y: auto;
   overflow-x: hidden;
-  height: 75%;
+  height: 70%;
 }
 .inputField {
-  height: 25%;
+  height: 27%;
 }
 .centeredRow {
   height: 40% !important;

@@ -2,7 +2,7 @@
   <v-app>
     <v-app-bar app color="primary" dark>
       
-      <v-btn text @click="goToHome">
+      <v-btn class="p-0" text @click="goToHome">
         <b-img
         class="mr-2"
         rounded
