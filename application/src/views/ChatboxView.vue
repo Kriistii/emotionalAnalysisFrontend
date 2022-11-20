@@ -1,105 +1,150 @@
 <template>
-    <b-card  style="max-width: 100%; height: 100%; padding: 0;">
-        <b-card-title>Cloudia</b-card-title>
-        <b-card-sub-title class="mb-2">Chat with cloudia</b-card-sub-title>
-        <b-card-text style="min-height: 80%"  class="flex-grow-1 overflow-y-auto">
-          <span v-for="(msg, i) in chat" :key="i">
-            <b-row
-              v-if="msg.from == 'User'"
-              class="d-flex flex-row-reverse"
-              align-v="center"
-            >
-              <b-col cols="4" sm="3" md="2" lg="1">
-                <b-img
-                  rounded
-                  fluid
-                  size="4.5rem"
-                  :src="require('../assets/profile.jpeg')"
-                />
-              </b-col>
-              <b-col class="text-right" cols="6" sm="8" md="10">
-                <v-chip
-                  :color="'primary'"
-                  dark
-                  style="height: auto; white-space: normal"
-                  class="pa-4 mb-2"
-                >
-                  {{ msg.text }}
-                </v-chip>
-              </b-col>
-            </b-row>
-            <b-row v-else align-v="center">
-              <b-col cols="4" sm="3" md="2" lg="1">
-                <b-img
-                  rounded
-                  fluid
-                  size="2rem"
-                  :src="require('../assets/cloudia.png')"
-                />
-              </b-col>
-              <b-col cols="6" sm="8" md="10">
-                <v-chip
-                  :color="'grey'"
-                  dark
-                  style="height: auto; white-space: normal"
-                  class="pa-4 mb-2"
-                >
-                  {{ msg.text }}
-                </v-chip>
-              </b-col>
-            </b-row>
-          </span>
-        </b-card-text>
-      <b-card-footer  class="mt-auto">
-          <b-row align-v="center" v-if="input.length == 0">
-            <b-col cols="8" md="8">
-              <b-form-textarea
-                style="border-radius: 25px; width: 100%"
-                class="my-2 ml-2"
-                rows="1"
-                no-resize
-                v-model="input"
-              ></b-form-textarea>
+  <b-card style="max-width: 100%; height: 100%; overflow: hidden">
+    <b-card-title class="ml-3">Cloudia</b-card-title>
+    <b-card-sub-title class="mb-2 ml-3">Chat with cloudia</b-card-sub-title>
+    <div class="scrollable">
+      <b-card-text>
+        <span v-for="(msg, i) in chat" :key="i">
+          <b-row
+            v-if="msg.from == 'User'"
+            class="d-flex flex-row-reverse"
+            align-v="center"
+          >
+            <b-col cols="4" sm="3" md="2" lg="1">
+              <b-img
+                rounded
+                fluid
+                size="4.5rem"
+                :src="require('../assets/profile.jpeg')"
+              />
             </b-col>
-            <b-col
-              @click="startRecording"
-              cols="1"
-              md="2"
-              class="text-center p-0"
-            >
-              <v-btn icon color="#1976d2">
-                <v-icon large>mdi-microphone</v-icon>
-              </v-btn>
-            </b-col>
-            <b-col
-              @click="startRecording"
-              cols="2"
-              md="2"
-              class="text-center p-0 ml-2 ml-sm-0"
-              ><v-btn icon color="#1976d2">
-                <v-icon large>mdi-message-video</v-icon>
-              </v-btn>
+            <b-col class="text-right" cols="6" sm="8" md="10">
+              <v-chip
+                :color="'primary'"
+                dark
+                style="height: auto; white-space: normal"
+                class="pa-4 mb-2"
+              >
+                {{ msg.text }}
+              </v-chip>
             </b-col>
           </b-row>
-          <b-row align-v="center" v-else>
-            <div class="col-sm-10">
-              <b-form-textarea
-                @keyup.enter="sendText($event)"
-                style="border-radius: 25px"
-                class="my-2 ml-2"
-                rows="1"
-                no-resize
-                v-model="input"
-              ></b-form-textarea>
-            </div>
-            <div class="col-sm-2 text-center">
-              <v-btn @click="sendText" icon color="#1976d2">
-                <v-icon large>mdi-send</v-icon>
-              </v-btn>
-            </div>
+          <b-row v-else align-v="center">
+            <b-col cols="4" sm="3" md="2" lg="1">
+              <b-img
+                rounded
+                fluid
+                size="2rem"
+                :src="require('../assets/cloudia_chat.png')"
+              />
+            </b-col>
+            <b-col cols="6" sm="8" md="10">
+              <v-chip
+                :color="'grey'"
+                dark
+                style="height: auto; white-space: normal"
+                class="pa-4 mb-2"
+              >
+                {{ msg.text }}
+              </v-chip>
+            </b-col>
           </b-row>
-          </b-card-footer>
-    </b-card>
+        </span>
+      </b-card-text>
+    </div>
+
+    <b-card-footer class="inputField align-items-center">
+      <b-row
+        align-v="center"
+        class="centeredRow"
+        v-if="input.length == 0 && !(recordingVideo || recordingAudio)"
+      >
+        <b-col cols="8" md="8">
+          <b-form-textarea
+            v-if="!recording"
+            style="border-radius: 25px; width: 100%"
+            class="my-2 ml-2"
+            rows="1"
+            no-resize
+            v-model="input"
+          ></b-form-textarea>
+        </b-col>
+        <b-col cols="1" md="2" class="text-center p-0">
+          <v-btn @click="startRecordingAudio" icon color="#1976d2">
+            <v-icon large>mdi-microphone</v-icon>
+          </v-btn>
+        </b-col>
+        <b-col cols="2" md="2" class="text-center p-0 ml-2 ml-sm-0"
+          ><v-btn @click="startRecordingVideo" icon color="#1976d2">
+            <v-icon large>mdi-message-video</v-icon>
+          </v-btn>
+        </b-col>
+      </b-row>
+      <b-row
+        align-v="center"
+        class="centeredRow"
+        v-if="input.length == 0 && recordingVideo"
+      >
+        <b-col cols="8" md="8">
+          <v-icon class="blink" color="red" large>mdi-message-video</v-icon>
+          <span class="ml-3"
+            >To delete the recording press the thrash button.</span
+          >
+
+          >
+        </b-col>
+        <b-col cols="1" md="2" class="text-center p-0">
+          <v-btn @click="deleteRecordingVideo" icon color="red">
+            <v-icon large>mdi-delete</v-icon>
+          </v-btn>
+        </b-col>
+        <b-col cols="2" md="2" class="text-center p-0 ml-2 ml-sm-0"
+          ><v-btn @click="stopRecordingVideo" icon color="#1976d2">
+            <v-icon large>mdi-send</v-icon>
+          </v-btn>
+        </b-col>
+      </b-row>
+      <b-row
+        align-v="center"
+        class="centeredRow"
+        v-if="input.length == 0 && recordingAudio"
+      >
+        <b-col cols="8" md="8">
+            <v-icon class="blink" color="red" large>mdi-microphone</v-icon>
+            <span class="ml-3"
+              >To delete the recording press the thrash button.</span
+            >
+        </b-col>
+        <b-col cols="1" md="2" class="text-center p-0">
+          <v-btn @click="deleteRecordingAudio" icon color="red">
+            <v-icon large>mdi-delete</v-icon>
+          </v-btn>
+        </b-col>
+        <b-col cols="2" md="2" class="text-center p-0 ml-2 ml-sm-0"
+          ><v-btn @click="stopRecordingAudio" icon color="#1976d2">
+            <v-icon large>mdi-send</v-icon>
+          </v-btn>
+        </b-col>
+      </b-row>
+      <b-row align-v="center" v-if="input.length > 0">
+        <div class="col-sm-10">
+          <b-form-textarea
+            @keyup.enter="sendText($event)"
+            style="border-radius: 25px"
+            class="my-2 ml-2"
+            rows="1"
+            no-resize
+            v-model="input"
+          ></b-form-textarea>
+        </div>
+        <div class="col-sm-2 text-center">
+          <v-btn @click="sendText" icon color="#1976d2">
+            <v-icon large>mdi-send</v-icon>
+          </v-btn>
+        </div>
+      </b-row>
+    </b-card-footer>
+  </b-card>
 </template>
 
 <script>
@@ -119,36 +164,69 @@ export default {
           text: "Hello Alessio I am Cloudia, the first bot that will make you talk during work hours!",
         },
       ],
-      recording: false,
-      recorder: null,
+      recordingVideo: false,
+      recorderVideo: null,
+      recordingAudio: false,
+      recorderAudio: null,
+      stream: null,
     };
   },
   async mounted() {
     // I get the stream (audio and video)
-    let stream = await navigator.mediaDevices.getUserMedia({
+    this.stream = await navigator.mediaDevices.getUserMedia({
       video: true,
       audio: true,
     });
-    this.recorder = new RecordRTC.RecordRTCPromisesHandler(stream, {
-      type: "video",
-      timeSlice: 1000,
-      ondataavailable: (e) => data.push(e),
-    });
   },
   methods: {
-    async startRecording() {
-      await this.recorder.startRecording();
-      this.recording = true;
-      // eslint-disable-next-line
-      const myTimeout = setTimeout(this.stopRecording, 4000);
+    async startRecordingVideo() {
+      this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
+        type: "video",
+        timeSlice: 1000,
+        ondataavailable: (e) => data.push(e),
+      });
+      await this.recorderVideo.startRecording();
+      this.recordingVideo = true;
     },
-    async stopRecording() {
-      await this.recorder.stopRecording();
-      this.recording = false;
+    async deleteRecordingVideo() {
+      await this.recorderVideo.stopRecording();
+      this.recordingVideo = false;
+      data = [];
+    },
+    async stopRecordingVideo() {
+      await this.recorderVideo.stopRecording();
+      this.recordingVideo = false;
       this.recorder.onstop = this.sendData(
         null,
         null,
         new Blob(data, { type: data[0].type })
+      );
+      data = [];
+    },
+    async startRecordingAudio() {
+      this.recorderAudio = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
+        type: "audio",
+        mimeType: 'audio/wav',
+        recorderType: RecordRTC.StereoAudioRecorder,
+        numberOfAudioChannels: 1,
+        ondataavailable: (e) => console.log(e),
+      });
+      await this.recorderAudio.startRecording();
+      this.recordingAudio = true;
+    },
+    async deleteRecordingAudio() {
+      await this.recorderAudio.stopRecording();
+      this.recordingAudio = false;
+      data = [];
+    },
+    async stopRecordingAudio() {
+      await this.recorderAudio.stopRecording();
+      var blob = await this.recorderAudio.getBlob()
+      this.recordingAudio = false;
+      this.recorder.onstop = this.sendData(
+        null,
+        blob,
+        null
       );
       data = [];
     },
@@ -165,15 +243,15 @@ export default {
 
       if (text) {
         formData.append("text", text);
-        console.log("ciao");
       }
       if (audio) {
-        var updatedAudio = await fixWebmDuration(audio);
-        formData.append("audio-blob", updatedAudio, "original_video.wav");
+        formData.append("audio-blob", audio, "original_audio.wav");
+        this.chat.push({ from: "User", text: "..." });
       }
       if (video) {
         var updatedVideo = await fixWebmDuration(video);
-        formData.append("audio-blob", updatedVideo, "original_video.webm");
+        formData.append("video-blob", updatedVideo, "original_video.webm");
+        this.chat.push({ from: "User", text: "..." });
       }
 
       let response = await axios.post(
@@ -187,10 +265,41 @@ export default {
           withCredentials: true,
         }
       );
-      this.chat.push({ from: "Chatbot", text: response.data });
+      if (video || audio) {
+        this.chat.pop();
+        this.chat.push({ from: "User", text: response.data.question });
+      }
+      this.chat.push({ from: "Chatbot", text: response.data.answer_chatbot });
     },
   },
 };
 </script>
 
-<style scoped></style>
+<style scoped>
+.card-body {
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+}
+.scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 75%;
+}
+.inputField {
+  height: 25%;
+}
+.centeredRow {
+  height: 40% !important;
+}
+
+.blink {
+  animation: blinker 1.5s linear infinite;
+}
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+</style>
