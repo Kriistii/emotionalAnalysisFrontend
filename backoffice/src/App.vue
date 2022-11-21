@@ -44,11 +44,14 @@
           </v-col>
           <v-col md="8" class="ml-auto">
             <p>This month</p>
-            <sparklineVue/>
+            <StressSparklineVue/>
           </v-col>
         </v-row>
-        <v-row>
-          <!-- TODO: add list of interaction info -->
+        <v-row class="mt-15">
+          <v-col>
+            <!-- TODO: add list of interaction info -->
+            <StatsTableVue/>
+          </v-col>
         </v-row>
       </v-container>
     </v-main>
@@ -57,7 +60,8 @@
 
 <script>
 import Chart from 'chart.js/auto';
-import sparklineVue from './components/MySparkline.vue';
+import StressSparklineVue from './components/StressSparkline.vue';
+import StatsTableVue from './components/StatsTable.vue';
 
 export default {
   name: 'BackOffice',
@@ -76,7 +80,8 @@ export default {
   },
 
   components: {
-    sparklineVue
+    StressSparklineVue,
+    StatsTableVue
   },
 
   methods: {
