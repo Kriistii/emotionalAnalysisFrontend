@@ -1,17 +1,15 @@
 <template>
-  <b-card style="max-width: 100%; height: 100%; overflow: hidden">
-    <b-row align-v="center" class="mt-2">
+  <b-card style="width: 100%; height: 100%">
+    <b-row align-v="center" style="height: 10%">
       <b-col cols="6">
-        <b-card-title class="ml-3">Cloudia</b-card-title>
-        <b-card-sub-title class="mb-2 ml-3">Chat with cloudia</b-card-sub-title>
+        <b-card-title style="color: #6464FF;" class="ml-3">Cloudia</b-card-title>
       </b-col>
       <b-col cols="6" class="text-right"
-        ><v-btn class="mr-2" outlined color="indigo" @click="closeChat">
-          Close the chat <v-icon class="ml-2">mdi-close-circle-outline</v-icon>
+        ><v-btn class="mr-2 mb-3" text color="#6464FF" @click="closeChat">
+          <v-icon>mdi-close-circle-outline</v-icon>
         </v-btn>
       </b-col>
     </b-row>
-    <hr />
 
     <div class="scrollable">
       <b-card-text>
@@ -22,16 +20,11 @@
             align-v="center"
           >
             <b-col cols="4" sm="3" md="2" lg="1">
-              <b-img
-                rounded
-                fluid
-                size="4.5rem"
-                :src="require('../assets/profile.jpeg')"
-              />
+              <b-img rounded fluid :src="require('../assets/profile.png')" />
             </b-col>
             <b-col class="text-right" cols="6" sm="8" md="10">
               <v-chip
-                :color="'primary'"
+                :color="'#FFC78A'"
                 dark
                 style="height: auto; white-space: normal"
                 class="pa-4 mb-2"
@@ -51,7 +44,7 @@
             </b-col>
             <b-col cols="6" sm="8" md="10">
               <v-chip
-                :color="'grey'"
+                :color="'#A1A1E5'"
                 dark
                 style="height: auto; white-space: normal"
                 class="pa-4 mb-2"
@@ -64,31 +57,38 @@
       </b-card-text>
     </div>
 
-    <b-card-footer class="inputField align-items-center">
+    <b-card-footer class="inputField" style="background: #FFEDDE;">
       <b-row
-        align-v="center"
         class="centeredRow"
         v-if="input.length == 0 && !(recordingVideo || recordingAudio)"
       >
-        <b-col cols="8" md="8">
+        <b-col cols="3" sm="3" md="2" lg="1" class="p-0 text-center">
+          <b-img
+            @click="startRecordingAudio"
+            style="max-width: 50%; max-height: 50%"
+            rounded
+            fluid
+            :src="require('../assets/mic.png')"
+          />
+        </b-col>
+        <b-col cols="6" sm="6" md="8" lg="10" class="p-0 text-center">
           <b-form-textarea
             v-if="!recording"
-            style="border-radius: 25px; width: 100%"
-            class="my-2 ml-2"
+            style="border-radius: 25px; width: 100%; background: #FFC78A ;"
+            class=""
             rows="1"
             no-resize
             v-model="input"
           ></b-form-textarea>
         </b-col>
-        <b-col cols="1" md="2" class="text-center p-0">
-          <v-btn @click="startRecordingAudio" icon color="#1976d2">
-            <v-icon large>mdi-microphone</v-icon>
-          </v-btn>
-        </b-col>
-        <b-col cols="2" md="2" class="text-center p-0 ml-2 ml-sm-0"
-          ><v-btn @click="startRecordingVideo" icon color="#1976d2">
-            <v-icon large>mdi-message-video</v-icon>
-          </v-btn>
+        <b-col cols="3" sm="3" md="2" lg="1" class="p-0 text-center">
+          <b-img
+            @click="startRecordingVideo"
+            style="max-width: 50%; max-height: 50%"
+            rounded
+            fluid
+            :src="require('../assets/camera.png')"
+          />
         </b-col>
       </b-row>
       <b-row
@@ -99,7 +99,7 @@
         <b-col cols="8" md="8">
           <v-icon class="blink" color="red" large>mdi-message-video</v-icon>
           <span class="ml-3"
-            >To delete the recording press the thrash button.</span
+            >To delete the recording press the trash button.</span
           >
 
           >
@@ -137,13 +137,12 @@
           </v-btn>
         </b-col>
       </b-row>
-      <b-row align-v="center" class="centeredRow" v-if="input.length > 0">
-        <b-col cols="10" md="10">
+      <b-row class="centeredRow" v-if="input.length > 0">
+        <b-col cols="10" class="p-0 text-center">
           <b-form-textarea
-            ref="inputArea"
-            @keyup.enter="sendText($event)"
-            style="border-radius: 25px"
-            class="my-2 ml-2"
+            v-if="!recording"
+            style="border-radius: 25px; width: 100%; background: #FFC78A ;"
+            class=""
             rows="1"
             no-resize
             v-model="input"
@@ -193,8 +192,8 @@ export default {
   watch: {
     input(newValue) {
       //do something if toggleElement changes
-      if(newValue.length) {
-        this.focusArea()
+      if (newValue.length) {
+        this.focusArea();
       }
     },
   },
@@ -203,8 +202,7 @@ export default {
       this.$nextTick(() => {
         console.log(this.$refs);
         this.$refs.inputArea.focus();
-      })
-      
+      });
     },
     async closeChat() {
       await axios.get(process.env.VUE_APP_URL + "/api/employees/closeChat", {
@@ -312,18 +310,20 @@ export default {
   padding: 0;
   width: 100%;
   height: 100%;
-  position: fixed;
 }
 .scrollable {
   overflow-y: auto;
   overflow-x: hidden;
-  height: 70%;
+  height: 80%;
+  background-image: url("../assets/background.png");
+  background-size: cover;
 }
-.inputField {
-  height: 27%;
+.inputField{
+  height: 10%;
 }
 .centeredRow {
-  height: 40% !important;
+  height: 100% !important;
+  align-items: center;
 }
 
 .blink {
