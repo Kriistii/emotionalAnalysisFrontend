@@ -1,0 +1,172 @@
+<template>
+    <v-app>
+      <MenuDrawerVue/>
+      <v-app-bar
+        app
+        color="primary"
+        dark
+      >
+      <div class="d-flex align-center">
+          <v-img
+            alt="Vuetify Logo"
+            class="shrink mr-2"
+            contain
+            src="@/assets/cloudia.png"
+            transition="scale-transition"
+            width="80"
+          />
+  
+          <h1>Stress@Work</h1>
+        </div>
+      </v-app-bar>
+  
+      <v-main>
+        <h1>Dashboard</h1>
+  
+        <v-container class="mt-8">
+          <v-row>
+            <v-col md="4">
+              <p>Stress level</p>
+              <canvas id="myChart" width="250" height="250"></canvas>
+              <p>Total: {{ employees }}</p>
+              <p id="errorPar"></p>
+              <button @click="getData">refresh</button>
+            </v-col>
+            <v-col md="8" class="ml-auto">
+              <p>This month</p>
+              <StressSparklineVue/>
+            </v-col>
+          </v-row>
+          <v-row class="mt-15">
+            <v-col>
+              <!-- TODO: add list of interaction info -->
+              <StatsTableVue/>
+            </v-col>
+          </v-row>
+        </v-container>
+      </v-main>
+    </v-app>
+</template>
+  
+<script>
+    import Chart from 'chart.js/auto';
+    import StressSparklineVue from '@/components/StressSparkline.vue';
+    import StatsTableVue from '@/components/StatsTable.vue';
+    import MenuDrawerVue from '@/components/MenuDrawer.vue';
+
+    export default {
+        name: 'BackOffice',
+
+        data() {
+            return {
+            employees: -1,
+            stressedEmployees: -1,
+            chart: null
+            };
+        },
+
+        mounted() {
+            this.renderPieChart();
+            this.getData();
+        },
+
+        components: {
+            StressSparklineVue,
+            StatsTableVue,
+            MenuDrawerVue
+        },
+
+        methods: {
+            getData: function() {
+                makeCall("GET", process.env.VUE_APP_URL + "/api/employees/backoffice", null, 
+                    (req) => {
+                        if (req.readyState === 4) {
+                            let message = req.responseText;
+
+                            if (req.status === 200) {
+                                let data = JSON.parse(message);
+
+                                this.employees = data.numEmployees;
+                                this.stressedEmployees = data.stressedEmployees;
+
+                                this.chart.data.datasets[0].data = [this.stressedEmployees, this.employees - this.stressedEmployees]
+                                this.chart.update();
+                            } else {
+                                alert("Error, bad request");
+                            }
+                        }
+                    }
+                )
+            },
+
+            renderPieChart: function() {
+            const ctx = document.getElementById('myChart');
+
+            const data = {
+                labels: [
+                    'Stressed',
+                    'Not stressed'
+                ],
+                datasets: [{
+                    label: 'Employees status',
+                    data: [],
+                    backgroundColor: [
+                        'rgb(255, 99, 132)',
+                        'rgb(54, 162, 235)',
+                    ],
+                    hoverOffset: 4
+                }]
+            };
+
+            this.chart = new Chart(ctx, {
+                type: 'pie',
+                data: data,
+                options: {
+                    responsive: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        title: {
+                            display: false,
+                            text: 'Stress level'
+                        }
+                    }
+                },
+            });
+            }
+        }
+    }
+
+    function makeCall(method, url, formElement, cback, reset = true) {
+        var req = new XMLHttpRequest(); // visible by closure
+        req.onreadystatechange = function() {
+            cback(req)
+        }; // closure
+        req.open(method, url);
+        if (formElement == null) {
+            req.send();
+        } else {
+            req.send(new FormData(formElement));
+        }
+        if (formElement !== null && reset === true) {
+            formElement.reset();
+        }
+    }
+</script>
+  
+<style>
+    #app {
+        font-family: Avenir, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-align: center;
+        color: #2c3e50;
+        margin-top: 60px;
+    }
+
+    #myChart{
+        display: block;
+        margin: 0 auto;
+    }
+</style>
