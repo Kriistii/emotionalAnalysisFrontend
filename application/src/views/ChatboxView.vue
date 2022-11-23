@@ -140,12 +140,14 @@
       <b-row class="centeredRow" v-if="input.length > 0">
         <b-col cols="10" class="p-0 text-center">
           <b-form-textarea
+            ref ='inputArea'
             v-if="!recording"
             style="border-radius: 25px; width: 100%; background: #FFC78A ;"
             class=""
             rows="1"
             no-resize
             v-model="input"
+            @keyup.enter="sendText"
           ></b-form-textarea>
         </b-col>
         <b-col cols="2" md="2" class="text-center p-0 ml-2 ml-sm-0"
@@ -200,7 +202,6 @@ export default {
   methods: {
     focusArea() {
       this.$nextTick(() => {
-        console.log(this.$refs);
         this.$refs.inputArea.focus();
       });
     },
