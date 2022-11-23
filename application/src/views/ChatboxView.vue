@@ -1,28 +1,23 @@
 <template>
-  <b-card style="width: 100%; height: 100%">
-    <b-row align-v="center" style="height: 10%">
-      <b-col cols="6">
-        <b-card-title style="color: #6464FF;" class="ml-3">Cloudia</b-card-title>
-      </b-col>
-      <b-col cols="6" class="text-right"
-        ><v-btn class="mr-2 mb-3" text color="#6464FF" @click="closeChat">
-          <v-icon>mdi-close-circle-outline</v-icon>
-        </v-btn>
-      </b-col>
-    </b-row>
-
-    <div class="scrollable">
-      <b-card-text>
+  <div class="card" style="height: 100%">
+    <div class="card-body p-2" style="height: 90%">
+      <div class="row align-items-center">
+        <div class="col-6">
+          <h5 style="color: #6464ff" class="card-title mb-0">Cloudia</h5>
+        </div>
+        <div class="col-6 text-right">
+          <v-btn text color="#6464FF" @click="closeChat">
+            <v-icon>mdi-close-circle-outline</v-icon>
+          </v-btn>
+        </div>
+      </div>
+      <div class="card-text scrollable" style="height: 100%">
         <span v-for="(msg, i) in chat" :key="i">
-          <b-row
-            v-if="msg.from == 'User'"
-            class="d-flex flex-row-reverse"
-            align-v="center"
-          >
-            <b-col cols="4" sm="3" md="2" lg="1">
+          <div class="row d-flex flex-row-reverse" v-if="msg.from == 'User'">
+            <div class="col-sm-3 col-md-2 col-lg-1">
               <b-img rounded fluid :src="require('../assets/profile.png')" />
-            </b-col>
-            <b-col class="text-right" cols="6" sm="8" md="10">
+            </div>
+            <div class="text-right col-sm-4 col-md-10 col-lg-11">
               <v-chip
                 :color="'#FFC78A'"
                 dark
@@ -31,18 +26,18 @@
               >
                 {{ msg.text }}
               </v-chip>
-            </b-col>
-          </b-row>
-          <b-row v-else align-v="center">
-            <b-col cols="4" sm="3" md="2" lg="1">
+            </div>
+          </div>
+          <div class="row align-items-center" v-else>
+            <div class="col-4 col-sm-3 col-md-2 col-lg-1">
               <b-img
                 rounded
                 fluid
                 size="2rem"
                 :src="require('../assets/cloudia_chat.png')"
               />
-            </b-col>
-            <b-col cols="6" sm="8" md="10">
+            </div>
+            <div class="col-8 col-sm-9 col-md-10 col-lg-11">
               <v-chip
                 :color="'#A1A1E5'"
                 dark
@@ -51,113 +46,107 @@
               >
                 {{ msg.text }}
               </v-chip>
-            </b-col>
-          </b-row>
+            </div>
+          </div>
         </span>
-      </b-card-text>
+      </div>
     </div>
-
-    <b-card-footer class="inputField" style="background: #FFEDDE;">
-      <b-row
-        class="centeredRow"
+    <div class="h-10 align-items-center " style="background: #ffedde">
+      <div
+        class="row align-items-center"
         v-if="input.length == 0 && !(recordingVideo || recordingAudio)"
       >
-        <b-col cols="3" sm="3" md="2" lg="1" class="p-0 text-center">
+        <div class="col-3 col-md-2 col-lg-1 text-center">
           <b-img
             @click="startRecordingAudio"
-            style="max-width: 50%; max-height: 50%"
+            style="max-width: 60%; max-height: 60%"
             rounded
             fluid
             :src="require('../assets/mic.png')"
           />
-        </b-col>
+        </div>
         <b-col cols="6" sm="6" md="8" lg="10" class="p-0 text-center">
           <b-form-textarea
-            v-if="!recording"
-            style="border-radius: 25px; width: 100%; background: #FFC78A ;"
-            class=""
+            style="border-radius: 25px; width: 100%; background: #ffc78a"
+            class="my-2"
             rows="1"
             no-resize
             v-model="input"
           ></b-form-textarea>
         </b-col>
-        <b-col cols="3" sm="3" md="2" lg="1" class="p-0 text-center">
+        <div class="col-3 col-md-2 col-lg-1 text-center">
           <b-img
             @click="startRecordingVideo"
-            style="max-width: 50%; max-height: 50%"
+            style="max-width: 60%; max-height: 60%"
             rounded
             fluid
             :src="require('../assets/camera.png')"
           />
-        </b-col>
-      </b-row>
-      <b-row
-        align-v="center"
-        class="centeredRow"
+        </div>
+      </div>
+      <div
+        class="row align-items-center"
         v-if="input.length == 0 && recordingVideo"
       >
-        <b-col cols="8" md="8">
+        <div class="col-8">
           <v-icon class="blink" color="red" large>mdi-message-video</v-icon>
           <span class="ml-3"
             >To delete the recording press the trash button.</span
           >
-
-          >
-        </b-col>
-        <b-col cols="1" md="2" class="text-center p-0">
+        </div>
+        <div class="col-1 col-md-2 text-center">
           <v-btn @click="deleteRecordingVideo" icon color="red">
             <v-icon large>mdi-delete</v-icon>
           </v-btn>
-        </b-col>
-        <b-col cols="2" md="2" class="text-center p-0 ml-2 ml-sm-0"
-          ><v-btn @click="stopRecordingVideo" icon color="#1976d2">
+        </div>
+        <div class="col-2 text-center ml-sm-0">
+          <v-btn @click="stopRecordingVideo" icon color="#1976d2">
             <v-icon large>mdi-send</v-icon>
           </v-btn>
-        </b-col>
-      </b-row>
-      <b-row
-        align-v="center"
-        class="centeredRow"
+        </div>
+      </div>
+      <div
+        class="row align-items-center"
         v-if="input.length == 0 && recordingAudio"
       >
-        <b-col cols="8" md="8">
+        <div class="col-8">
           <v-icon class="blink" color="red" large>mdi-microphone</v-icon>
           <span class="ml-3"
             >To delete the recording press the thrash button.</span
           >
-        </b-col>
-        <b-col cols="1" md="2" class="text-center p-0">
+        </div>
+        <div class="col-1 col-md-2 text-center">
           <v-btn @click="deleteRecordingAudio" icon color="red">
             <v-icon large>mdi-delete</v-icon>
           </v-btn>
-        </b-col>
-        <b-col cols="2" md="2" class="text-center p-0 ml-2 ml-sm-0"
-          ><v-btn @click="stopRecordingAudio" icon color="#1976d2">
+        </div>
+        <div class="col-2 text-center ml-2 ml-sm-0">
+          <v-btn @click="stopRecordingAudio" icon color="#1976d2">
             <v-icon large>mdi-send</v-icon>
           </v-btn>
-        </b-col>
-      </b-row>
-      <b-row class="centeredRow" v-if="input.length > 0">
-        <b-col cols="10" class="p-0 text-center">
+        </div>
+      </div>
+      <div class="row align-items-center" v-if="input.length > 0">
+        <div class="col-10 text-center">
           <b-form-textarea
-            ref ='inputArea'
+            ref="inputArea"
             v-if="!recording"
-            style="border-radius: 25px; width: 100%; background: #FFC78A ;"
-            class=""
+            style="border-radius: 25px; width: 100%; background: #ffc78a"
+            class="my-2"
             rows="1"
             no-resize
             v-model="input"
             @keyup.enter="sendText"
           ></b-form-textarea>
-        </b-col>
-        <b-col cols="2" md="2" class="text-center p-0 ml-2 ml-sm-0"
-          ><v-btn @click="sendText" icon color="#1976d2">
+        </div>
+        <div class="col-2 text-center">
+          <v-btn @click="sendText" icon color="#1976d2">
             <v-icon large>mdi-send</v-icon>
           </v-btn>
-        </b-col>
-      </b-row>
-    </b-card-footer>
-  </b-card>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
@@ -186,10 +175,14 @@ export default {
   },
   async mounted() {
     // I get the stream (audio and video)
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      video: true,
-      audio: true,
-    });
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: true,
+      });
+    } catch (error) {
+      //TODO display an error if they don't have video/audio
+    }
   },
   watch: {
     input(newValue) {
@@ -286,7 +279,7 @@ export default {
       }
 
       let response = await axios.post(
-        process.env.VUE_APP_URL + "/api/employees/newRecording",
+        process.env.VUE_APP_URL + "/api/employees/newMessage/3",
         formData,
         {
           headers: {
@@ -307,26 +300,6 @@ export default {
 </script>
 
 <style scoped>
-.card-body {
-  padding: 0;
-  width: 100%;
-  height: 100%;
-}
-.scrollable {
-  overflow-y: auto;
-  overflow-x: hidden;
-  height: 80%;
-  background-image: url("../assets/background.png");
-  background-size: cover;
-}
-.inputField{
-  height: 10%;
-}
-.centeredRow {
-  height: 100% !important;
-  align-items: center;
-}
-
 .blink {
   animation: blinker 1.5s linear infinite;
 }
