@@ -1,6 +1,6 @@
 <template>
-  <div class="card" style="height: 100%">
-    <div class="card-body p-2" style="height: 90%">
+  <div class="card" style="height: 100%; width: 100%; position: absolute;">
+    <div class="card-body p-2" style="height: 90%;">
       <div class="row align-items-center">
         <div class="col-6">
           <h5 style="color: #6464ff" class="card-title mb-0">Cloudia</h5>
@@ -11,8 +11,8 @@
           </v-btn>
         </div>
       </div>
-      <div class="card-text scrollable" style="height: 100%">
-        <span v-for="(msg, i) in chat" :key="i">
+      <div ref="chat" class="card-text scrollable" style="height: 90%;">
+        <span ref="messages" v-for="(msg, i) in chat" :key="i">
           <div class="row d-flex flex-row-reverse" v-if="msg.from == 'User'">
             <div class="col-sm-3 col-md-2 col-lg-1">
               <b-img rounded fluid :src="require('../assets/profile.png')" />
@@ -130,7 +130,6 @@
         <div class="col-10 text-center">
           <b-form-textarea
             ref="inputArea"
-            v-if="!recording"
             style="border-radius: 25px; width: 100%; background: #ffc78a"
             class="my-2"
             rows="1"
@@ -199,6 +198,7 @@ export default {
       });
     },
     async closeChat() {
+      console.log("Hello")
       await axios.get(process.env.VUE_APP_URL + "/api/employees/closeChat", {
         headers: {
           "X-CSRFToken": Cookies.get("csrftoken"),
@@ -259,6 +259,9 @@ export default {
         event.preventDefault();
       }
       this.chat.push({ from: "User", text: this.input });
+      this.$nextTick(() => {
+        this.$refs.chat.scrollTop = this.$refs.chat.lastElementChild.offsetTop;
+      });
       this.sendData(this.input, null, null);
       this.input = "";
     },
@@ -294,12 +297,23 @@ export default {
         this.chat.push({ from: "User", text: response.data.question });
       }
       this.chat.push({ from: "Chatbot", text: response.data.answer_chatbot });
+      this.$nextTick(() => {
+        this.$refs.chat.scrollTop = this.$refs.chat.lastElementChild.offsetTop;
+      });
+      
     },
   },
 };
 </script>
 
 <style scoped>
+
+.scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-image: url("../assets/background.png");
+  background-size: cover;
+}
 .blink {
   animation: blinker 1.5s linear infinite;
 }
