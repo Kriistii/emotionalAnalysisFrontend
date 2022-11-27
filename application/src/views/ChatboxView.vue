@@ -1,6 +1,6 @@
 <template>
-  <div class="card" style="height: 100%; width: 100%; position: absolute;">
-    <div class="card-body p-2" style="height: 90%;">
+  <div class="card" style="height: 100%; width: 100%; position: absolute">
+    <div class="card-body p-2" style="height: 90%">
       <div class="row align-items-center">
         <div class="col-6">
           <h5 style="color: #6464ff" class="card-title mb-0">Cloudia</h5>
@@ -11,7 +11,7 @@
           </v-btn>
         </div>
       </div>
-      <div ref="chat" class="card-text scrollable" style="height: 90%;">
+      <div ref="chat" class="card-text scrollable" style="height: 90%">
         <span ref="messages" v-for="(msg, i) in chat" :key="i">
           <div class="row d-flex flex-row-reverse" v-if="msg.from == 'User'">
             <div class="col-sm-3 col-md-2 col-lg-1">
@@ -51,7 +51,7 @@
         </span>
       </div>
     </div>
-    <div class="h-10 align-items-center " style="background: #ffedde">
+    <div class="h-10 align-items-center" style="background: #ffedde">
       <div
         class="row align-items-center"
         v-if="input.length == 0 && !(recordingVideo || recordingAudio)"
@@ -135,6 +135,7 @@
             rows="1"
             no-resize
             v-model="input"
+            @change="refreshTimeout"
             @keyup.enter="sendText"
           ></b-form-textarea>
         </div>
@@ -170,6 +171,8 @@ export default {
       recordingAudio: false,
       recorderAudio: null,
       stream: null,
+      timeOutMessage: null,
+      timeOutChat: null,
     };
   },
   async mounted() {
@@ -182,6 +185,21 @@ export default {
     } catch (error) {
       //TODO display an error if they don't have video/audio
     }
+
+    if (this.timeOutMessage) {
+      clearTimeout(this.timeOutMessage);
+    }
+
+    if (this.timeOutChat) {
+      clearTimeout(this.timeOutChat);
+    }
+
+    this.timeOutMessage = setTimeout(async () => {
+      this.chat.push({ from: "Chatbot", text: "Hey, you still there?" });
+      this.timeOutChat = setTimeout(() => {
+        this.closeChat();
+      }, 60000);
+    }, 60000);
   },
   watch: {
     input(newValue) {
@@ -192,13 +210,24 @@ export default {
     },
   },
   methods: {
+    refreshTimeout() {
+      if (this.timeOutMessage) {
+        clearTimeout(this.timeOutMessage);
+      }
+      this.timeOutMessage = setTimeout(() => {
+        this.chat.push({ from: "Chatbot", text: "Hey, you still there?" });
+        this.timeOutChat = setTimeout(() => {
+          this.closeChat();
+        }, 60000);
+      }, 60000);
+    },
     focusArea() {
       this.$nextTick(() => {
         this.$refs.inputArea.focus();
       });
     },
     async closeChat() {
-      console.log("Hello")
+      console.log("Hello");
       await axios.get(process.env.VUE_APP_URL + "/api/employees/closeChat", {
         headers: {
           "X-CSRFToken": Cookies.get("csrftoken"),
@@ -300,14 +329,27 @@ export default {
       this.$nextTick(() => {
         this.$refs.chat.scrollTop = this.$refs.chat.lastElementChild.offsetTop;
       });
-      
+
+      if (this.timeOutMessage) {
+        clearTimeout(this.timeOutMessage);
+      }
+
+      if (this.timeOutChat) {
+        clearTimeout(this.timeOutChat);
+      }
+
+      this.timeOutMessage = setTimeout(async () => {
+        this.chat.push({ from: "Chatbot", text: "Hey, you still there?" });
+        this.timeOutChat = setTimeout(() => {
+          this.closeChat();
+        }, 60000);
+      }, 60000);
     },
   },
 };
 </script>
 
 <style scoped>
-
 .scrollable {
   overflow-y: auto;
   overflow-x: hidden;
