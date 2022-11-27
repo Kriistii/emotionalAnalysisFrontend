@@ -95,15 +95,14 @@ export default {
       const payload = {
         registration_id: token,
         type: "web",
-        user_id: 3,
+        user: 3,
       };
       axios
-        .post(process.env.VUE_APP_URL + "/register-notif-token/", payload, {
+        .post(process.env.VUE_APP_URL + "/api/employees/register-notif-token/", payload, {
           headers: {
             "X-CSRFToken": Cookies.get("csrftoken"),
             "Content-Type": "multipart/form-data",
           },
-          withCredentials: true,
         })
         .then((response) => {
           console.log("Successfully saved notification token!");
@@ -151,9 +150,7 @@ export default {
     })
       .then((currentToken) => {
         if (currentToken) {
-          console.log(currentToken)
-          // Send the token to your server and update the UI if necessary
-          // ...
+          this.saveNotificationToken(currentToken)
         } else {
           // Show permission request UI
           console.log(
