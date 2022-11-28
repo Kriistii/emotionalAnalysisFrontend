@@ -23,47 +23,8 @@
       <v-main>
         <h1>Manage Wheel</h1>
         
-        <v-container style="max-width: 400px;">
-            <v-form
-                ref="form"
-                v-model="valid"
-                lazy-validation
-            >
-                <v-text-field
-                    v-model="prize"
-                    :counter="100"
-                    :rules="nameRules"
-                    label="Prize"
-                    width="200"
-                    required
-                ></v-text-field>
-
-                <v-checkbox
-                    v-model="checkbox"
-                    label="Rare prize"
-                ></v-checkbox>
-
-                <br>
-
-                <v-btn
-                    :disabled="!valid"
-                    color="success"
-                    class="mr-4"
-                    @click="validate"
-                >
-                    Add prize
-                </v-btn>
-
-                <v-btn
-                    color="error"
-                    class="mr-4"
-                    @click="reset"
-                >
-                    Reset
-                </v-btn>
-
-                <p id="errorMessage" hidden></p>
-            </v-form>
+        <v-container style="max-width: 800px;">
+            <PrizesTableVue/>
         </v-container>
         
       </v-main>
@@ -72,16 +33,18 @@
 
 <script>
     import MenuDrawerVue from '@/components/MenuDrawer.vue';
+    import PrizesTableVue from '@/components/PrizesTable.vue';
 
     export default {
-        name: 'AddEmployer',
+        name: 'ManageWheel',
 
         components: {
-            MenuDrawerVue
+            MenuDrawerVue,
+            PrizesTableVue
         },
 
         data: () => ({
-            prize: '',
+            prizes: [],
             checkbox: false,
         }),
 
