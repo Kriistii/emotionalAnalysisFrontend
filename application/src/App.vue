@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <v-app-bar app color="#B7B7EA" dark>
-      <v-btn class="p-0" text @click="goToHome">
+      <v-btn class="p-0" color="#B7B7EA" text @click="goToHome">
         <b-img
           class="mr-2"
           rounded

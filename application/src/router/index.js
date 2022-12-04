@@ -2,6 +2,8 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import ChatboxView from '../views/ChatboxView.vue'
+import FortuneWheelView from '../views/FortuneWheelView.vue'
+import LoginView from '../views/LoginView.vue'
 
 Vue.use(VueRouter)
 
@@ -16,6 +18,16 @@ const routes = [
     name: 'chatbox',
     component: ChatboxView
   },
+  {
+    path: '/fortunewheel',
+    name: 'fortunewheel',
+    component: FortuneWheelView
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: LoginView
+  }
 
 ]
 

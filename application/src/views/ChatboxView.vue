@@ -67,6 +67,7 @@
         </div>
         <b-col cols="6" sm="6" md="8" lg="10" class="p-0 text-center">
           <b-form-textarea
+            autofocus
             style="border-radius: 25px; width: 100%; background: #ffc78a"
             class="my-2"
             rows="1"
