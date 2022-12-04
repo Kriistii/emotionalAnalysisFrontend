@@ -6,21 +6,21 @@
           class="mr-2"
           rounded
           :src="require('./assets/cloudia_navbar.png')"
-          style="max-height: 65px; max-width: 65px; "
+          style="max-height: 65px; max-width: 65px"
         />
         <div style="color: #281dff">Stress@Work</div>
       </v-btn>
       <v-spacer></v-spacer>
-      
+    
+        <h5 v-if="employee" class="my-0 mr-2" style="font-weight: 5000">
+          {{ employee.coins }}
+        </h5>
+        <b-avatar v-if="employee" size="2.2rem" :src="require('./assets/coin.png')" />
 
-        <h5 class="my-0 mr-1" style="font-weight: 5000;">3</h5>
-          <b-avatar size="2.2rem"  :src="require('./assets/coin.png')"/>
-
-      <div class="ml-2" style="color: #281dff">
-        Username 
-      </div>
-      
-          
+        <div v-if="employee" class="ml-2" style="color: #281dff">
+          {{ employee.surname }} {{ employee.name }}
+        </div>
+  
     </v-app-bar>
 
     <v-main>
@@ -32,8 +32,14 @@
 <script>
 export default {
   name: "App",
+  data() {
+    return {
+      employee: JSON.parse(localStorage.getItem("employee")),
+    };
+  },
   methods: {
     goToHome() {
+      console.log(this.employee.coins);
       this.$router.push("/");
     },
   },

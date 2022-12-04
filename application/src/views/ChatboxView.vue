@@ -153,9 +153,9 @@
 <script>
 var data = [];
 import fixWebmDuration from "webm-duration-fix";
-import axios from "axios";
 import Cookies from "js-cookie";
 import RecordRTC from "recordrtc";
+import {axiosPrivate} from '../common/axiosPrivate'
 export default {
   name: "ChatboxView",
   data() {
@@ -228,14 +228,25 @@ export default {
       });
     },
     async closeChat() {
-      console.log("Hello");
-      await axios.get(process.env.VUE_APP_URL + "/api/employees/closeChat", {
+      
+      try {
+        await axiosPrivate.get("employees/closeChat", {
         headers: {
           "X-CSRFToken": Cookies.get("csrftoken"),
         },
         withCredentials: true,
       });
+      if (this.timeOutMessage) {
+        clearTimeout(this.timeOutMessage);
+      }
+
+      if (this.timeOutChat) {
+        clearTimeout(this.timeOutChat);
+      }
       this.$router.push("/");
+      } catch (error) {
+        console.log(error)
+      }
     },
     async startRecordingVideo() {
       this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
@@ -310,26 +321,30 @@ export default {
         formData.append("video-blob", updatedVideo, "original_video.webm");
         this.chat.push({ from: "User", text: "..." });
       }
-
-      let response = await axios.post(
-        process.env.VUE_APP_URL + "/api/employees/newMessage/3",
-        formData,
-        {
-          headers: {
-            "X-CSRFToken": Cookies.get("csrftoken"),
-            "Content-Type": "multipart/form-data",
-          },
-          withCredentials: true,
+      try {
+        let response = await axiosPrivate.post(
+          "employees/newMessage/3",
+          formData,
+          {
+            headers: {
+              "X-CSRFToken": Cookies.get("csrftoken"),
+              "Content-Type": "multipart/form-data",
+            },
+            withCredentials: true,
+          }
+        );
+        if (video || audio) {
+          this.chat.pop();
+          this.chat.push({ from: "User", text: response.data.question });
         }
-      );
-      if (video || audio) {
-        this.chat.pop();
-        this.chat.push({ from: "User", text: response.data.question });
+        this.chat.push({ from: "Chatbot", text: response.data.answer_chatbot });
+        this.$nextTick(() => {
+          this.$refs.chat.scrollTop =
+            this.$refs.chat.lastElementChild.offsetTop;
+        });
+      } catch (error) {
+        console.log(error)
       }
-      this.chat.push({ from: "Chatbot", text: response.data.answer_chatbot });
-      this.$nextTick(() => {
-        this.$refs.chat.scrollTop = this.$refs.chat.lastElementChild.offsetTop;
-      });
 
       if (this.timeOutMessage) {
         clearTimeout(this.timeOutMessage);

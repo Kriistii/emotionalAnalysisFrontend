@@ -15,6 +15,7 @@
     "core-js": "^3.8.3",
     "firebase": "^9.14.0",
     "js-cookie": "^3.0.1",
+    "mem": "^9.0.2",
     "mutationobserver-shim": "^0.3.7",
     "popper.js": "^1.16.1",
     "portal-vue": "^2.1.7",

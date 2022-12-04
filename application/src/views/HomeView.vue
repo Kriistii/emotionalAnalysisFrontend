@@ -32,6 +32,8 @@
 <script>
 import { initializeApp } from "firebase/app";
 import { getMessaging, getToken } from "firebase/messaging";
+import {axiosPrivate} from '../common/axiosPrivate'
+import Cookies from "js-cookie";
 
 export default {
   name: "HomeView",
@@ -45,7 +47,46 @@ export default {
     },
     goToFortuneWheel() {
       this.$router.push("/fortunewheel");
-    }
+    },
+    saveNotificationToken(token) {
+      const payload = {
+        registration_id: token,
+        type: "web",
+        user: 3,
+      };
+      axiosPrivate
+        .post(process.env.VUE_APP_URL + "/api/employees/register-notif-token/", payload, {
+          headers: {
+            "X-CSRFToken": Cookies.get("csrftoken"),
+            "Authorization": "Bearer " + localStorage.getItem('access_token')
+          },
+        })
+        .then((response) => {
+          console.log("Successfully saved notification token!");
+          console.log(response.data);
+        })
+        .catch((error) => {
+          console.log("Error: could not save notification token");
+          if (error.response) {
+            console.log(error.response.status);
+            // Most of the time a "this field must be unique" error will be returned,
+            // meaning that the token already exists in db, which is good.
+            if (error.response.data.registration_id) {
+              for (let err of error.response.data.registration_id) {
+                console.log(err);
+              }
+            } else {
+              console.log("No reason returned by backend");
+            }
+            // If the request could not be sent because of a network error for example
+          } else if (error.request) {
+            console.log("A network error occurred.");
+            // For any other kind of error
+          } else {
+            console.log(error.message);
+          }
+        });
+    },
   },
   mounted() {
     var config = {
@@ -72,12 +113,10 @@ export default {
           console.log(
             "No registration token available. Request permission to generate one."
           );
-          // ...
         }
       })
       .catch((err) => {
         console.log("An error occurred while retrieving token. ", err);
-        // ...
       });
   },
 };

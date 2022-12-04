@@ -45,8 +45,8 @@ export default {
   },
   methods: {
     async login() {
-      console.log(this.email, this.password)
-      let response = await axios.post(
+      try {
+        let userData = await axios.post(
         process.env.VUE_APP_URL + "/api/login/",
         {
           email : this.email,
@@ -59,7 +59,28 @@ export default {
           withCredentials: true,
         }
       );
-      console.log(response)
+      localStorage.setItem('access_token', userData.data.access_token)
+      localStorage.setItem('refresh_token', userData.data.refresh_token)
+      //TODO add jwt token to this request
+      let employeeData = await axios.post(
+        process.env.VUE_APP_URL + "/api/employees/retrieveEmployeeInformation",
+        {
+          user_id: userData.data.user.pk
+        },
+        {
+          headers: {
+            "X-CSRFToken": Cookies.get("csrftoken"),
+          },
+          withCredentials: true,
+        }
+      )
+      localStorage.setItem('employee', JSON.stringify(employeeData.data.employee))
+      this.$router.push('/')
+      } catch (error) {
+        console.log(error)
+      }
+      
+      
     }
   }
 };
