@@ -151,6 +151,7 @@
 </template>
 
 <script>
+/* eslint-disable */
 var data = [];
 import fixWebmDuration from "webm-duration-fix";
 import Cookies from "js-cookie";
@@ -174,6 +175,7 @@ export default {
       stream: null,
       timeOutMessage: null,
       timeOutChat: null,
+      ws: null
     };
   },
   async mounted() {
@@ -185,6 +187,13 @@ export default {
       });
     } catch (error) {
       //TODO display an error if they don't have video/audio
+    }
+    let idEmployee = JSON.parse(localStorage.getItem("employee")).id
+    this.ws = new WebSocket(`ws://localhost:8000/chatSession/${idEmployee}`);
+
+    this.ws.onmessage = (event) => {
+      let data = JSON.parse(event.data)
+      this.appendAnswer(data.answer_chatbot)
     }
 
     if (this.timeOutMessage) {
@@ -211,6 +220,9 @@ export default {
     },
   },
   methods: {
+    appendAnswer(answer) {
+      this.chat.push({ from: "Chatbot", text: answer })
+    },
     refreshTimeout() {
       if (this.timeOutMessage) {
         clearTimeout(this.timeOutMessage);
@@ -306,7 +318,9 @@ export default {
       this.sendData(this.input, null, null);
       this.input = "";
     },
+    /* eslint-disable */
     async sendData(text, audio, video) {
+      /*
       var formData = new FormData();
 
       if (text) {
@@ -345,6 +359,11 @@ export default {
       } catch (error) {
         console.log(error)
       }
+      */
+     
+      console.log(this.ws) 
+      this.ws.send(text)
+      
 
       if (this.timeOutMessage) {
         clearTimeout(this.timeOutMessage);
