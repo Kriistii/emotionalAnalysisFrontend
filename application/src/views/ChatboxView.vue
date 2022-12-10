@@ -175,7 +175,7 @@ export default {
       stream: null,
       timeOutMessage: null,
       timeOutChat: null,
-      ws: null
+      ws: null,
     };
   },
   async mounted() {
@@ -193,6 +193,10 @@ export default {
 
     this.ws.onmessage = (event) => {
       let data = JSON.parse(event.data)
+      if(data.type == 'media') {
+        this.chat.pop()
+        this.chat.push({ from: "User", text: data.question })
+      }
       this.appendAnswer(data.answer_chatbot)
     }
 
@@ -320,51 +324,20 @@ export default {
     },
     /* eslint-disable */
     async sendData(text, audio, video) {
-      /*
-      var formData = new FormData();
 
       if (text) {
-        formData.append("text", text);
+        this.ws.send(JSON.stringify({data: text}))
       }
       if (audio) {
-        formData.append("audio-blob", audio, "original_audio.wav");
+        this.ws.send(audio)
         this.chat.push({ from: "User", text: "..." });
       }
       if (video) {
         var updatedVideo = await fixWebmDuration(video);
-        formData.append("video-blob", updatedVideo, "original_video.webm");
+        this.ws.send(updatedVideo)
         this.chat.push({ from: "User", text: "..." });
       }
-      try {
-        let response = await axiosPrivate.post(
-          "employees/newMessage/3",
-          formData,
-          {
-            headers: {
-              "X-CSRFToken": Cookies.get("csrftoken"),
-              "Content-Type": "multipart/form-data",
-            },
-            withCredentials: true,
-          }
-        );
-        if (video || audio) {
-          this.chat.pop();
-          this.chat.push({ from: "User", text: response.data.question });
-        }
-        this.chat.push({ from: "Chatbot", text: response.data.answer_chatbot });
-        this.$nextTick(() => {
-          this.$refs.chat.scrollTop =
-            this.$refs.chat.lastElementChild.offsetTop;
-        });
-      } catch (error) {
-        console.log(error)
-      }
-      */
-     
-      console.log(this.ws) 
-      this.ws.send(text)
-      
-
+    
       if (this.timeOutMessage) {
         clearTimeout(this.timeOutMessage);
       }

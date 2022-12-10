@@ -9,6 +9,7 @@
           style="border-color: #0000ff; border-radius: 1rem; color: #0000ff;"
           v-model="email"
           placeholder="Email"
+          @keyup.enter="login"
         />
         <b-form-input
           class="placeholder text-center"
@@ -17,6 +18,7 @@
           size="lg"
           style="border-color: #0000ff; border-radius: 1rem; color: #0000ff;"
           placeholder="Password"
+          @keyup.enter="login"
         />
         <v-btn class="p-0 mt-2" color="#B7B7EA" text>
           <div style="color: #0000ff">Forget your password?</div>
