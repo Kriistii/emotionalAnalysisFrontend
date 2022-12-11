@@ -153,6 +153,7 @@
 <script>
 /* eslint-disable */
 var data = [];
+
 import fixWebmDuration from "webm-duration-fix";
 import Cookies from "js-cookie";
 import RecordRTC from "recordrtc";
@@ -177,6 +178,26 @@ export default {
       timeOutChat: null,
       ws: null,
     };
+  },
+  async beforeRouteLeave(to, from, next) {
+    this.ws.close()
+      try {
+        await axiosPrivate.get("employees/closeChat", {
+        headers: {
+          "X-CSRFToken": Cookies.get("csrftoken"),
+        },
+        withCredentials: true,
+      });
+      if (this.timeOutMessage) {
+        clearTimeout(this.timeOutMessage);
+      }
+
+      if (this.timeOutChat) {
+        clearTimeout(this.timeOutChat);
+      }
+    } catch(err) {
+      console.log(err)
+    }
   },
   async mounted() {
     // I get the stream (audio and video)
@@ -244,27 +265,10 @@ export default {
       });
     },
     async closeChat() {
-      
-      try {
-        await axiosPrivate.get("employees/closeChat", {
-        headers: {
-          "X-CSRFToken": Cookies.get("csrftoken"),
-        },
-        withCredentials: true,
-      });
-      if (this.timeOutMessage) {
-        clearTimeout(this.timeOutMessage);
-      }
-
-      if (this.timeOutChat) {
-        clearTimeout(this.timeOutChat);
-      }
       this.$router.push("/");
-      } catch (error) {
-        console.log(error)
-      }
     },
     async startRecordingVideo() {
+      console.log(data)
       this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
         type: "video",
         timeSlice: 1000,
@@ -281,7 +285,7 @@ export default {
     async stopRecordingVideo() {
       await this.recorderVideo.stopRecording();
       this.recordingVideo = false;
-      this.recorder.onstop = this.sendData(
+      this.recorderVideo.onstop = this.sendData(
         null,
         null,
         new Blob(data, { type: data[0].type })
@@ -308,7 +312,8 @@ export default {
       await this.recorderAudio.stopRecording();
       var blob = await this.recorderAudio.getBlob();
       this.recordingAudio = false;
-      this.recorder.onstop = this.sendData(null, blob, null);
+      this.recorderAudio.onstop = this.sendData(null, blob, null);
+      console.log("Reset data audio")
       data = [];
     },
     sendText(event) {
