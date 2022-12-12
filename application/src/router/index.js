@@ -11,22 +11,26 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: HomeView
+    component: HomeView,
+    meta: {requiresAuth: true}
   },
   {
     path: '/chat',
     name: 'chatbox',
-    component: ChatboxView
+    component: ChatboxView,
+    meta: {requiresAuth: true}
   },
   {
     path: '/fortunewheel',
     name: 'fortunewheel',
-    component: FortuneWheelView
+    component: FortuneWheelView,
+    meta: {requiresAuth: true}
   },
   {
     path: '/login',
     name: 'login',
-    component: LoginView
+    component: LoginView,
+    meta: { guest: true }
   }
 
 ]
@@ -35,6 +39,19 @@ const router = new VueRouter({
   mode: 'history',
   base: process.env.BASE_URL,
   routes
+})
+
+router.beforeEach((to, from, next) => {
+  const employee = localStorage.getItem("employee")
+  if(to.matched.some(record => record.meta.requiresAuth)) {
+    if (employee) {
+      next()
+      return
+    }
+    next('/login')
+  } else {
+    next()
+  }
 })
 
 export default router

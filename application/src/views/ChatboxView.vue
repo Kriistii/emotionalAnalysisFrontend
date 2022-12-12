@@ -13,7 +13,10 @@
       </div>
       <div ref="chat" class="card-text scrollable" style="height: 90%">
         <span ref="messages" v-for="(msg, i) in chat" :key="i">
-          <div class="row d-flex flex-row-reverse" v-if="msg.from == 'User'">
+          <div
+            class="row align-items-center d-flex flex-row-reverse"
+            v-if="msg.from == 'User'"
+          >
             <div class="col-sm-3 col-md-2 col-lg-1">
               <b-img rounded fluid :src="require('../assets/profile.png')" />
             </div>
@@ -157,7 +160,7 @@ var data = [];
 import fixWebmDuration from "webm-duration-fix";
 import Cookies from "js-cookie";
 import RecordRTC from "recordrtc";
-import {axiosPrivate} from '../common/axiosPrivate'
+import { axiosPrivate } from "../common/axiosPrivate";
 export default {
   name: "ChatboxView",
   data() {
@@ -180,9 +183,9 @@ export default {
     };
   },
   async beforeRouteLeave(to, from, next) {
-    this.ws.close()
-      try {
-        await axiosPrivate.get("employees/closeChat", {
+    this.ws.close();
+    try {
+      await axiosPrivate.get("employees/closeChat", {
         headers: {
           "X-CSRFToken": Cookies.get("csrftoken"),
         },
@@ -195,9 +198,10 @@ export default {
       if (this.timeOutChat) {
         clearTimeout(this.timeOutChat);
       }
-    } catch(err) {
-      console.log(err)
+    } catch (err) {
+      console.log(err);
     }
+    next();
   },
   async mounted() {
     // I get the stream (audio and video)
@@ -209,17 +213,21 @@ export default {
     } catch (error) {
       //TODO display an error if they don't have video/audio
     }
-    let idEmployee = JSON.parse(localStorage.getItem("employee")).id
+    let idEmployee = JSON.parse(localStorage.getItem("employee")).id;
     this.ws = new WebSocket(`ws://localhost:8000/chatSession/${idEmployee}`);
 
     this.ws.onmessage = (event) => {
-      let data = JSON.parse(event.data)
-      if(data.type == 'media') {
-        this.chat.pop()
-        this.chat.push({ from: "User", text: data.question })
+      let data = JSON.parse(event.data);
+      if (data.type == "media") {
+        this.chat.pop();
+        this.chat.push({ from: "User", text: data.question });
       }
-      this.appendAnswer(data.answer_chatbot)
-    }
+      this.appendAnswer(data.answer_chatbot);
+      this.$nextTick(() => {
+          this.$refs.chat.scrollTop =
+            this.$refs.chat.lastElementChild.offsetTop;
+        });
+    };
 
     if (this.timeOutMessage) {
       clearTimeout(this.timeOutMessage);
@@ -246,7 +254,7 @@ export default {
   },
   methods: {
     appendAnswer(answer) {
-      this.chat.push({ from: "Chatbot", text: answer })
+      this.chat.push({ from: "Chatbot", text: answer });
     },
     refreshTimeout() {
       if (this.timeOutMessage) {
@@ -268,7 +276,7 @@ export default {
       this.$router.push("/");
     },
     async startRecordingVideo() {
-      console.log(data)
+      console.log(data);
       this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
         type: "video",
         timeSlice: 1000,
@@ -313,7 +321,7 @@ export default {
       var blob = await this.recorderAudio.getBlob();
       this.recordingAudio = false;
       this.recorderAudio.onstop = this.sendData(null, blob, null);
-      console.log("Reset data audio")
+      console.log("Reset data audio");
       data = [];
     },
     sendText(event) {
@@ -327,22 +335,20 @@ export default {
       this.sendData(this.input, null, null);
       this.input = "";
     },
-    /* eslint-disable */
     async sendData(text, audio, video) {
-
       if (text) {
-        this.ws.send(JSON.stringify({data: text}))
+        this.ws.send(JSON.stringify({ data: text }));
       }
       if (audio) {
-        this.ws.send(audio)
+        this.ws.send(audio);
         this.chat.push({ from: "User", text: "..." });
       }
       if (video) {
         var updatedVideo = await fixWebmDuration(video);
-        this.ws.send(updatedVideo)
+        this.ws.send(updatedVideo);
         this.chat.push({ from: "User", text: "..." });
       }
-    
+
       if (this.timeOutMessage) {
         clearTimeout(this.timeOutMessage);
       }
