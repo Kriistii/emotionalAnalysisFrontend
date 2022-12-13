@@ -53,6 +53,14 @@
                     required
                 ></v-text-field>
 
+                <v-text-field
+                    v-model="password"
+                    label="Password"
+                    type="password"
+                    width="200"
+                    required
+                ></v-text-field>
+
                 <v-menu
                     ref="menu"
                     v-model="menu"
@@ -97,7 +105,9 @@
                     Reset
                 </v-btn>
 
-                <p id="errorMessage" hidden></p>
+                <br><br>
+                <v-alert id="alert-success" type="success" style="display:none"></v-alert>
+                <v-alert id="alert-error" type="error" style="display:none"></v-alert>
             </v-form>
         </v-container>
         
@@ -120,6 +130,7 @@
             name: '',
             surname: '',
             email: '',
+            password: '',
             date: null,
             nameRules: [
                 v => !!v || 'Name is required',
@@ -143,6 +154,7 @@
                         name: this.name,
                         surname: this.surname,
                         email: this.email,
+                        password: this.password,
                         birthday: this.date
                     }
                     console.log(data)
@@ -151,25 +163,32 @@
                             if (req.readyState === XMLHttpRequest.DONE) {
                                 let message = req.responseText;
 
+                                let alertSuccess = document.getElementById("alert-success")
+                                let alertError = document.getElementById("alert-error")
+
                                 switch (req.status) {
                                     case 200:
                                         window.location.href = "index.html";
                                         break;
+                                    case 201:
+                                        alertSuccess.textContent = "Employer added successfully!";
+                                        alertSuccess.style.display = "block"
+                                        break;
                                     case 400: // bad request
-                                        document.getElementById("errorMessage").textContent = message;
-                                        document.getElementById("errorMessage").hidden = false;
+                                        alertError.textContent = message;
+                                        alertError.style.display = "block"
                                         break;
                                     case 401: // unauthorized
-                                        document.getElementById("errorMessage").textContent = message;
-                                        document.getElementById("errorMessage").hidden = false;
+                                        alertError.textContent = message;
+                                        alertError.style.display = "block"
                                         break;
                                     case 409: // conflict
-                                        document.getElementById("errorMessage").textContent = message;
-                                        document.getElementById("errorMessage").hidden = false;
+                                        alertError.textContent = message;
+                                        alertError.style.display = "block"
                                         break;
                                     case 500: // server error
-                                        document.getElementById("errorMessage").textContent = message;
-                                        document.getElementById("errorMessage").hidden = false;
+                                        alertError.textContent = message;
+                                        alertError.style.display = "block"
                                         break;
                                 }
                             }
@@ -179,6 +198,8 @@
             },
             reset () {
                 this.$refs.form.reset()
+                document.getElementById("alert-success").style.display = "none"
+                document.getElementById("alert-error").style.display = "none"
             },
             resetValidation () {
                 this.$refs.form.resetValidation()

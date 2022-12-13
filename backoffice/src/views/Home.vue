@@ -26,11 +26,13 @@
         <v-container class="mt-8">
           <v-row>
             <v-col md="4">
-              <p>Stress level</p>
-              <canvas id="myChart" width="250" height="250"></canvas>
-              <p>Total: {{ employees }}</p>
-              <p id="errorPar"></p>
-              <button @click="getData">refresh</button>
+                <div id="div-chart">
+                    <p>Stress level</p>
+                    <canvas id="myChart" width="250" height="250"></canvas>
+                    <p>Total: {{ employees }}</p>
+                </div>
+                <p id="errorPar"></p>
+                <button @click="getData">refresh</button>
             </v-col>
             <v-col md="8" class="ml-auto">
               <p>This month</p>
@@ -89,8 +91,13 @@
                                 this.employees = data.numEmployees;
                                 this.stressedEmployees = data.stressedEmployees;
 
-                                this.chart.data.datasets[0].data = [this.stressedEmployees, this.employees - this.stressedEmployees]
-                                this.chart.update();
+                                if(this.employees == 0){
+                                    document.getElementById("div-chart").style.display = 'none'
+                                    document.getElementById("errorPar").textContent = "Data will be shown here!"
+                                }else{
+                                    this.chart.data.datasets[0].data = [this.stressedEmployees, this.employees - this.stressedEmployees]
+                                    this.chart.update();
+                                }
                             } else {
                                 alert("Error, bad request");
                             }

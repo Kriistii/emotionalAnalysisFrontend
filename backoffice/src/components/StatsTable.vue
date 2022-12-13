@@ -9,7 +9,7 @@
                 :color= "getColor(item.stressLevel)"
                 dark
             >
-                {{ item.stressLevel }}
+                {{ item.stressLevel ? "Yes":"No"  }}
             </v-chip>
         </template>
 
@@ -38,34 +38,34 @@
             sortable: false,
             value: 'name',
           },
-          { text: 'Stress level', value: 'stressLevel' },
+          { text: 'Stressed', value: 'stressLevel' },
           { text: 'Last interaction', value: 'lastInteraction' },
           { text: 'Details', value: 'details'}
         ],
         users: [
           {
             name: 'Mario Rossi',
-            stressLevel: 84,
+            stressLevel: true,
             lastInteraction: '21/11/2022'
           },
           {
             name: 'Luigi Verdi',
-            stressLevel: 62,
+            stressLevel: true,
             lastInteraction: '19/11/2022'
           },
           {
             name: 'Bob Gialli',
-            stressLevel: 17,
+            stressLevel: false,
             lastInteraction: '14/10/2022'
           },
           {
             name: 'Quarto Quarti',
-            stressLevel: 38,
+            stressLevel: false,
             lastInteraction: '21/11/2022'
           },
           {
             name: 'Quinto Quinti',
-            stressLevel: 95,
+            stressLevel: true,
             lastInteraction: '21/11/2022'
           },
         ],
@@ -73,8 +73,7 @@
     },
     methods: {
       getColor (stressLevel) {
-        if (stressLevel > 80) return 'red'
-        else if (stressLevel > 40) return 'orange'
+        if (stressLevel == true) return 'orange'
         else return 'green'
       },
     },

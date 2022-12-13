@@ -21,13 +21,16 @@
             <v-select
               v-model="wheelNumber"
               :items="wheels"
-              label="#"
+              item-value="id"
+              item-text="number"
+              label="1"
               outlined
               single-line
               hide-details
               @change="changeWheel"
-            ></v-select>
-            <v-spacer></v-spacer>
+            >
+            </v-select>
+            
             <v-tooltip bottom>
               <template v-slot:activator="{ on, attrs }">
                 <v-icon
@@ -42,8 +45,38 @@
               </template>
               <span>Add wheel</span>
             </v-tooltip>
+
+            <v-spacer></v-spacer>
+
+            <v-dialog
+                v-model="dialogDeleteWheel"
+                max-width="520px"
+            >
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn
+                    color="error"
+                    dark
+                    class="mb-2"
+                    v-bind="attrs"
+                    v-on="on"
+                >
+                  <v-icon>mdi-delete</v-icon>
+                  Wheel
+                </v-btn>
+              </template>
+              <v-card>
+                <v-card-title class="text-h5">Are you sure you want to delete the wheel?</v-card-title>
+                <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="blue darken-1" text @click="closeDeleteWheel">Cancel</v-btn>
+                <v-btn color="blue darken-1" text @click="deleteWheelConfirm">OK</v-btn>
+                <v-spacer></v-spacer>
+                </v-card-actions>
+              </v-card>
+            </v-dialog>
             
             <v-spacer></v-spacer>
+
             <v-dialog
                 v-model="dialog"
                 max-width="500px"
@@ -92,10 +125,10 @@
                         sm="6"
                         md="4"
                     >
-                        <v-checkbox
-                            v-model="editedItem.rare"
-                            label="Rare"
-                        ></v-checkbox>
+                      <v-checkbox
+                          v-model="editedItem.rare"
+                          label="Rare"
+                      ></v-checkbox>
                     </v-col>
                     </v-row>
                 </v-container>
@@ -120,7 +153,7 @@
                 </v-card-actions>
             </v-card>
             </v-dialog>
-            <v-dialog v-model="dialogDelete" max-width="500px">
+            <v-dialog v-model="dialogDeletePrize" max-width="500px">
             <v-card>
                 <v-card-title class="text-h5">Are you sure you want to delete the prize?</v-card-title>
                 <v-card-actions>
@@ -130,7 +163,7 @@
                 <v-spacer></v-spacer>
                 </v-card-actions>
             </v-card>
-            </v-dialog>
+          </v-dialog>
         </v-toolbar>
         </template>
         <template v-slot:[`item.actions`]="{ item }">
@@ -166,7 +199,8 @@
       wheels: [],
       itemId: -1,
       dialog: false,
-      dialogDelete: false,
+      dialogDeletePrize: false,
+      dialogDeleteWheel: false,
       headers: [
         {
           text: 'Prize',
@@ -181,6 +215,7 @@
       prizes: [],
       editedIndex: -1,
       editedItem: {
+        id: -1,
         name: '',
         description: '',
         rare: false,
@@ -190,6 +225,7 @@
         description: '',
         rare: false,
       },
+      message: '',
     }),
 
     computed: {
@@ -202,8 +238,11 @@
       dialog (val) {
         val || this.close()
       },
-      dialogDelete (val) {
+      dialogDeletePrize (val) {
         val || this.closeDelete()
+      },
+      dialogDeleteWheel (val) {
+        val || this.closeDeleteWheel()
       },
     },
 
@@ -235,11 +274,16 @@
                     let message = req.responseText;
 
                     if (req.status === 200) {
+                        this.wheels = []
                         let data = JSON.parse(message);
 
                         data = data.map(a => a.id)
-                        
-                        this.wheels = data;
+                        data.forEach(element => {
+                          this.wheels.push({
+                            id: element,
+                            number: data.indexOf(element) + 1
+                          })
+                        });
                     } else {
                         alert("Error, bad request - getWheels");
                     }
@@ -259,7 +303,7 @@
       deleteItem (item) {
         this.editedIndex = this.prizes.indexOf(item)
         this.editedItem = Object.assign({}, item)
-        this.dialogDelete = true
+        this.dialogDeletePrize = true
 
         this.itemId = item.id
       },
@@ -283,6 +327,23 @@
         )
       },
 
+      deleteWheelConfirm () {
+        this.closeDeleteWheel()
+
+        makeCall("POST", process.env.VUE_APP_URL + "/api/employees/delWheel/" + this.wheelNumber, null,
+          (req) => {
+            if (req.readyState === 4) {
+              if (req.status === 200) {
+                  this.wheelNumber = 1
+                  this.initialize()
+              } else {
+                  alert("Error, bad request - delWheel");
+              }
+            }
+          }
+        )
+      },
+
       close () {
         this.dialog = false
         this.$nextTick(() => {
@@ -292,24 +353,27 @@
       },
 
       closeDelete () {
-        this.dialogDelete = false
+        this.dialogDeletePrize = false
         this.$nextTick(() => {
           this.editedItem = Object.assign({}, this.defaultItem)
           this.editedIndex = -1
         })
       },
 
+      closeDeleteWheel () {
+        this.dialogDeleteWheel = false
+      },
+
       save () {
         if (this.editedIndex > -1) { // Edit prize
-          Object.assign(this.prizes[this.editedIndex], this.editedItem)
+          let editedItem = this.editedItem
+          let editedIndex = this.editedIndex
 
           makeCall("POST", process.env.VUE_APP_URL + "/api/employees/editPrize/" + this.itemId, this.editedItem,
-            function(req){
+            (req) => {
               if (req.readyState === 4) {
-                let message = req.responseText;
-
                 if (req.status === 200) {
-                    this.message = message;
+                    Object.assign(this.prizes[editedIndex], editedItem)
                 } else {
                     alert("Error, bad request - editPrize");
                 }
@@ -317,15 +381,14 @@
             }
           )
         } else { // Add prize
-          this.prizes.push(this.editedItem)
-
+          console.log(this.wheelNumber)
           makeCall("POST", process.env.VUE_APP_URL + "/api/employees/newPrize/" + this.wheelNumber, this.editedItem,
-            function(req){
+            (req) => {
               if (req.readyState === 4) {
-                let message = req.responseText;
+                let item = JSON.parse(req.responseText);
 
-                if (req.status === 201) {
-                    this.message = message;
+                if (req.status === 200) {
+                    this.prizes.push(item)
                 } else {
                     alert("Error, bad request - newPrize");
                 }
@@ -344,8 +407,9 @@
 
                     if (req.status === 201) {
                       this.message = message;
+                      this.initialize();
                     } else {
-                        alert("Error, bad request - newWheel");
+                      alert("Error, bad request - newWheel");
                     }
                 }
             }
