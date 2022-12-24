@@ -6,6 +6,8 @@
           <h5 style="color: #6464ff" class="card-title mb-0">Cloudia</h5>
         </div>
         <div class="col-6 text-right">
+          <span @click="timerChatOver">{{ chatDuration }}</span>
+
           <v-btn text color="#6464FF" @click="closeChat">
             <v-icon>mdi-close-circle-outline</v-icon>
           </v-btn>
@@ -179,7 +181,9 @@ export default {
       stream: null,
       timeOutMessage: null,
       timeOutChat: null,
+      decreseTimer: null,
       ws: null,
+      chatDuration: 180,
     };
   },
   async beforeRouteLeave(to, from, next) {
@@ -224,9 +228,8 @@ export default {
       }
       this.appendAnswer(data.answer_chatbot);
       this.$nextTick(() => {
-          this.$refs.chat.scrollTop =
-            this.$refs.chat.lastElementChild.offsetTop;
-        });
+        this.$refs.chat.scrollTop = this.$refs.chat.lastElementChild.offsetTop;
+      });
     };
 
     if (this.timeOutMessage) {
@@ -239,6 +242,7 @@ export default {
 
     this.timeOutMessage = setTimeout(async () => {
       this.chat.push({ from: "Chatbot", text: "Hey, you still there?" });
+      this.chatDuration = this.chatDuration + 60;
       this.timeOutChat = setTimeout(() => {
         this.closeChat();
       }, 60000);
@@ -251,8 +255,52 @@ export default {
         this.focusArea();
       }
     },
+    chatDuration: {
+      handler(value) {
+        if (value > 0) {
+          if (this.decreseTimer) {
+            clearTimeout(this.decreseTimer);
+          }
+          this.decreseTimer = setTimeout(() => {
+            this.chatDuration--;
+          }, 1000);
+        } else {
+          this.timerChatOver();
+        }
+      },
+      immediate: true, // This ensures the watcher is triggered upon creation
+    },
   },
   methods: {
+    async timerChatOver() {
+      let response
+      let employee = JSON.parse(localStorage.getItem("employee"));
+      try {
+        response = await axiosPrivate.post(
+          "employees/timerChatOver",
+          {
+            user_id: employee.id,
+          },
+          {
+            headers: {
+              "X-CSRFToken": Cookies.get("csrftoken"),
+            },
+            withCredentials: true,
+          }
+        );
+         
+        this.chat.push({ from: "Chatbot", text: response.data.text1 });
+        this.chat.push({ from: "Chatbot", text: response.data.text2 });
+        if(response.data.coin){
+          employee.coins++
+          console.log(employee.coins)
+          localStorage.setItem("employee", JSON.stringify(employee))
+        }
+      } catch (err) {
+        console.log(err);
+      }
+      console.log(response) 
+    },
     appendAnswer(answer) {
       this.chat.push({ from: "Chatbot", text: answer });
     },
@@ -260,8 +308,12 @@ export default {
       if (this.timeOutMessage) {
         clearTimeout(this.timeOutMessage);
       }
+      if (this.timeOutChat) {
+        clearInterval(this.timeOutChat);
+      }
       this.timeOutMessage = setTimeout(() => {
         this.chat.push({ from: "Chatbot", text: "Hey, you still there?" });
+        this.chatDuration = this.chatDuration + 60;
         this.timeOutChat = setTimeout(() => {
           this.closeChat();
         }, 60000);
@@ -273,7 +325,10 @@ export default {
       });
     },
     async closeChat() {
-      this.$router.push("/");
+      
+      this.$router.push("/")
+      
+      
     },
     async startRecordingVideo() {
       console.log(data);
@@ -321,7 +376,6 @@ export default {
       var blob = await this.recorderAudio.getBlob();
       this.recordingAudio = false;
       this.recorderAudio.onstop = this.sendData(null, blob, null);
-      console.log("Reset data audio");
       data = [];
     },
     sendText(event) {
@@ -359,6 +413,7 @@ export default {
 
       this.timeOutMessage = setTimeout(async () => {
         this.chat.push({ from: "Chatbot", text: "Hey, you still there?" });
+        this.chatDuration = this.chatDuration + 60; //Increse the timer again since the user was afk
         this.timeOutChat = setTimeout(() => {
           this.closeChat();
         }, 60000);

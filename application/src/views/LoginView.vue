@@ -1,8 +1,8 @@
 <template>
-  <div class="background container d-flex align-items-center">
-    <div class="row align-items-center flex-grow-1">
-      <div class="col-1 col-lg-4"></div>
-      <div class="col-10 col-lg-4 text-center">
+  <div class="background container d-flex">
+    <div class="login row flex-grow-1">
+      <div class="col-1 col-lg-3"></div>
+      <div class="col-10 col-lg-6 text-center">
         <b-form-input
           class="placeholder mb-5 text-center"
           size="lg"
@@ -29,7 +29,7 @@
           </v-btn>
         </div>
       </div>
-      <div class="col-1 col-lg-4"></div>
+      <div class="col-1 col-lg-3"></div>
     </div>
   </div>
 </template>
@@ -78,6 +78,7 @@ export default {
       )
       localStorage.setItem('employee', JSON.stringify(employeeData.data.employee))
       this.$router.push('/')
+      this.$router.go(0)
       } catch (error) {
         console.log(error)
       }
@@ -94,11 +95,15 @@ export default {
   color: #0000ff;
 }
 .background {
-  background-image: url("../assets/homepage_b.png");
+  background-image: url("../assets/login-bg.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
   height: 100%;
   max-width: 100% !important;
+}
+
+.login {
+  margin-top: 18%;
 }
 </style>

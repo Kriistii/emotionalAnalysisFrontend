@@ -1,18 +1,27 @@
 <template>
-  <div>
-    <FortuneWheel
-      style="width: 500px"
-      type="image"
-      :useWeight="true"
-      :prizes="prizes"
-      :angleBase="-10"
-      @rotateStart="onImageRotateStart"
-      @rotateEnd="onRotateEnd"
-    >
-      <img slot="wheel" :src="require('../assets/fortuneWheelObjectWords.png')" style="max-width: 500px; max-height: 500px;" />
-      <img slot="button" :src="require('../assets/fortunewheelPointer.png')" style="max-width: 150px; max-height: 150px;" />
-    </FortuneWheel>
-
+  <div class="background container d-flex align-items-center">
+    <div class="div text-center flex-grow-1">
+      <FortuneWheel
+        class="prova"
+        type="image"
+        :useWeight="true"
+        :prizes="prizes"
+        :angleBase="-10"
+        @rotateStart="onImageRotateStart"
+        @rotateEnd="onRotateEnd"
+      >
+        <img
+          slot="wheel"
+          :src="require('../assets/fortuneWheelObjectWords.png')"
+          style="max-width: 500px; max-height: 500px"
+        />
+        <img
+          slot="button"
+          :src="require('../assets/fortunewheelPointer.png')"
+          style="max-width: 150px; max-height: 150px"
+        />
+      </FortuneWheel>
+    </div>
   </div>
 </template>
 
@@ -60,11 +69,11 @@ export default {
   methods: {
     onCanvasRotateStart(rotate) {
       if (this.canvasVerify) {
-        const verified = true; 
+        const verified = true;
         this.DoServiceVerify(verified, 2000).then((verifiedRes) => {
           if (verifiedRes) {
             rotate();
-            this.canvasVerify = false; 
+            this.canvasVerify = false;
           } else {
             alert("Not verified");
           }
@@ -74,17 +83,29 @@ export default {
     },
     onRotateEnd(prize) {
       alert(prize.value);
-    }
+    },
   },
-
 };
 </script>
 
 <style scoped>
 .background {
-  background-image: url("../assets/homepage_b.png");
+  background-image: url("../assets/wheel-bg.png");
+  background-repeat: no-repeat;
   background-size: cover;
-  width: 100%;
+  background-position: center center;
   height: 100%;
+  max-width: 100% !important;
+  position: absolute;
+}
+
+.prova {
+  @media only screen and (max-width: 768px) {
+    width: 400px !important;
+  }
+  @media only screen and (min-width: 992px) {
+    width: 500px !important;
+  }
+  
 }
 </style>
