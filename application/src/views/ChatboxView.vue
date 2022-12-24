@@ -325,10 +325,7 @@ export default {
       });
     },
     async closeChat() {
-      
-      this.$router.push("/")
-      
-      
+      this.$router.push("/").then(() => { this.$router.go() })
     },
     async startRecordingVideo() {
       console.log(data);

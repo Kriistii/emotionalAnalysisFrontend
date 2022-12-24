@@ -46,9 +46,6 @@ export default {
       employee: JSON.parse(localStorage.getItem("employee")),
     };
   },
-  mounted() {
-    
-  },
   methods: {
     goToHome() {
       console.log(this.employee.coins);
