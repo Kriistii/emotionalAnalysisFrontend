@@ -1,30 +1,95 @@
 <template>
   <div class="background container d-flex align-items-center">
     <div class="row align-items-center flex-grow-1">
-      <div class="col-12 col-lg-4 text-center" style="height: fit-content; width: fit-content;">
-        <v-btn class="p-0" color="#F9EAFF" text @click="goToFortuneWheel" style="height: fit-content; width: fit-content;">
+      <div
+        class="col-12 col-lg-4 text-center"
+        style="height: fit-content; width: fit-content"
+      >
+        <v-btn
+          class="p-0"
+          color="#F9EAFF"
+          text
+          @click="goToFortuneWheel"
+          style="height: fit-content; width: fit-content"
+        >
           <b-img
             :src="require('../assets/fortuneWheel.png')"
-            style="max-height: 350px ; max-width: 350px; pointer-events: none;"
+            style="max-height: 350px; max-width: 350px; pointer-events: none"
           />
         </v-btn>
       </div>
-      <div class="col-12 col-lg-4 text-center" style="height: fit-content; width: fit-content;">
-        <v-btn class="p-0" color="#E9E9FF" text @click="goToChat" style="height: fit-content; width: fit-content;">
-          <b-img 
+      <div
+        class="col-12 col-lg-4 text-center"
+        style="height: fit-content; width: fit-content"
+      >
+        <v-btn
+          class="p-0"
+          color="#E9E9FF"
+          text
+          @click="goToChat"
+          style="height: fit-content; width: fit-content"
+        >
+          <b-img
             :src="require('../assets/newChat.png')"
             style="max-height: 350px; max-width: 350px"
           />
         </v-btn>
       </div>
-      <div class="col-12 col-lg-4 text-center" style="height: fit-content; width: fit-content;">
-        <v-btn class="p-0" color="#FFF2E9" text @click="goToHome" style="height: fit-content; width: fit-content;">
+      <div
+        class="col-12 col-lg-4 text-center"
+        style="height: fit-content; width: fit-content"
+      >
+        <v-btn
+          v-b-modal.logsModal
+          class="p-0"
+          color="#FFF2E9"
+          text
+          style="height: fit-content; width: fit-content"
+        >
           <b-img
             :src="require('../assets/chatLogs.png')"
             style="max-height: 350px; max-width: 350px"
           />
         </v-btn>
       </div>
+      <b-modal id="logsModal" scrollable hide-footer>
+        <template #modal-header>
+          <div class="row w-100">
+            <div class="col-11">
+              <h5>Chat logs analyzed</h5>
+            </div>
+            <div class="col-1">
+              <v-btn text class="float-right" color="#FFFFFF">
+                <b-img
+                  class="mr-2"
+                  @click="$bvModal.hide('logsModal')"
+                  rounded
+                  :src="require('../assets/back_button.png')"
+                  style="max-height: 45px; max-width: 45px"
+                />
+              </v-btn>
+            </div>
+          </div>
+        </template>
+        <v-simple-table>
+          <thead>
+            <tr>
+              <th class="text-left">Date</th>
+              <th class="text-left">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="item in interactions" :key="item.id">
+              <td>{{ formatDate(item.date) }}</td>
+              <td>
+                <v-btn class="ma-2" @click="goToLogs(item.id)" small outlined fab color="#281dff">
+                  <v-icon>mdi-format-list-bulleted-square</v-icon>
+                </v-btn>
+              </td>
+            </tr>
+          </tbody>
+        </v-simple-table>
+      </b-modal>
     </div>
   </div>
 </template>
@@ -32,16 +97,26 @@
 <script>
 import { initializeApp } from "firebase/app";
 import { getMessaging, getToken } from "firebase/messaging";
-import {axiosPrivate} from '../common/axiosPrivate'
+import { axiosPrivate } from "../common/axiosPrivate";
 import Cookies from "js-cookie";
+import moment from "moment";
 
 export default {
   name: "HomeView",
-
   data() {
-    return {};
+    return {
+      employee: JSON.parse(localStorage.getItem("employee")),
+      interactions: [],
+    };
   },
   methods: {
+    goToLogs(id) {
+      this.$router.push(`/chatlog/${id}`);
+    },
+    formatDate: function (date) {
+      return moment(date).format("DD/MM/YYYY, H:mm");
+    },
+
     goToChat() {
       this.$router.push("/chat");
     },
@@ -55,10 +130,10 @@ export default {
         user: 3,
       };
       axiosPrivate
-        .post(process.env.VUE_APP_URL + "/api/employees/register-notif-token/", payload, {
+        .post("register-notif-token/", payload, {
           headers: {
             "X-CSRFToken": Cookies.get("csrftoken"),
-            "Authorization": "Bearer " + localStorage.getItem('access_token')
+            Authorization: "Bearer " + localStorage.getItem("access_token"),
           },
         })
         .then((response) => {
@@ -88,7 +163,7 @@ export default {
         });
     },
   },
-  mounted() {
+  async mounted() {
     var config = {
       apiKey: "AIzaSyAGJ4C_QPgnwnxmaxjKvorGL4nTveJC-II",
       authDomain: "stresswork-81987.firebaseapp.com",
@@ -118,6 +193,23 @@ export default {
       .catch((err) => {
         console.log("An error occurred while retrieving token. ", err);
       });
+    try {
+      let response = await axiosPrivate.post(
+        "employees/retrieveChatSessionsEmployee",
+        {
+          user_id: this.employee.id,
+        },
+        {
+          headers: {
+            "X-CSRFToken": Cookies.get("csrftoken"),
+            Authorization: "Bearer " + localStorage.getItem("access_token"),
+          },
+        }
+      );
+      this.interactions = response.data.chats;
+    } catch (error) {
+      console.log(error);
+    }
   },
 };
 </script>

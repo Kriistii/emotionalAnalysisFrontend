@@ -13,48 +13,8 @@
           </v-btn>
         </div>
       </div>
-      <div ref="chat" class="card-text scrollable" style="height: 90%">
-        <span ref="messages" v-for="(msg, i) in chat" :key="i">
-          <div
-            class="row align-items-center d-flex flex-row-reverse"
-            v-if="msg.from == 'User'"
-          >
-            <div class="col-sm-3 col-md-2 col-lg-1">
-              <b-img rounded fluid :src="require('../assets/profile.png')" />
-            </div>
-            <div class="text-right col-sm-4 col-md-10 col-lg-11">
-              <v-chip
-                :color="'#FFC78A'"
-                dark
-                style="height: auto; white-space: normal"
-                class="pa-4 mb-2"
-              >
-                {{ msg.text }}
-              </v-chip>
-            </div>
-          </div>
-          <div class="row align-items-center" v-else>
-            <div class="col-4 col-sm-3 col-md-2 col-lg-1">
-              <b-img
-                rounded
-                fluid
-                size="2rem"
-                :src="require('../assets/cloudia_chat.png')"
-              />
-            </div>
-            <div class="col-8 col-sm-9 col-md-10 col-lg-11">
-              <v-chip
-                :color="'#A1A1E5'"
-                dark
-                style="height: auto; white-space: normal"
-                class="pa-4 mb-2"
-              >
-                {{ msg.text }}
-              </v-chip>
-            </div>
-          </div>
-        </span>
-      </div>
+      <ChatVue ref="chat" :chat="this.chat"/>
+      
     </div>
     <div class="h-10 align-items-center" style="background: #ffedde">
       <div
@@ -162,9 +122,14 @@ var data = [];
 import fixWebmDuration from "webm-duration-fix";
 import Cookies from "js-cookie";
 import RecordRTC from "recordrtc";
+import ChatVue from "@/components/ChatVue.vue";
 import { axiosPrivate } from "../common/axiosPrivate";
+import moment from 'moment';
 export default {
   name: "ChatboxView",
+  components: {
+    ChatVue
+  },
   data() {
     return {
       input: "",
@@ -172,6 +137,7 @@ export default {
         {
           from: "Chatbot",
           text: "Hello Alessio I am Cloudia, the first bot that will make you talk during work hours!",
+          timestamp: moment()
         },
       ],
       recordingVideo: false,
@@ -224,11 +190,11 @@ export default {
       let data = JSON.parse(event.data);
       if (data.type == "media") {
         this.chat.pop();
-        this.chat.push({ from: "User", text: data.question });
+        this.chat.push({ from: "User", text: data.question, timestamp: moment() });
       }
       this.appendAnswer(data.answer_chatbot);
       this.$nextTick(() => {
-        this.$refs.chat.scrollTop = this.$refs.chat.lastElementChild.offsetTop;
+        this.$refs.chat.scrollChatTop()
       });
     };
 
@@ -241,7 +207,7 @@ export default {
     }
 
     this.timeOutMessage = setTimeout(async () => {
-      this.chat.push({ from: "Chatbot", text: "Hey, you still there?" });
+      this.chat.push({ from: "Chatbot", text: "Hey, you still there?", timestamp: moment() });
       this.chatDuration = this.chatDuration + 60;
       this.timeOutChat = setTimeout(() => {
         this.closeChat();
@@ -289,8 +255,8 @@ export default {
           }
         );
          
-        this.chat.push({ from: "Chatbot", text: response.data.text1 });
-        this.chat.push({ from: "Chatbot", text: response.data.text2 });
+        this.chat.push({ from: "Chatbot", text: response.data.text1, timestamp: moment() });
+        this.chat.push({ from: "Chatbot", text: response.data.text2, timestamp: moment() });
         if(response.data.coin){
           employee.coins++
           console.log(employee.coins)
@@ -302,7 +268,7 @@ export default {
       console.log(response) 
     },
     appendAnswer(answer) {
-      this.chat.push({ from: "Chatbot", text: answer });
+      this.chat.push({ from: "Chatbot", text: answer, timestamp: moment() });
     },
     refreshTimeout() {
       if (this.timeOutMessage) {
@@ -312,7 +278,7 @@ export default {
         clearInterval(this.timeOutChat);
       }
       this.timeOutMessage = setTimeout(() => {
-        this.chat.push({ from: "Chatbot", text: "Hey, you still there?" });
+        this.chat.push({ from: "Chatbot", text: "Hey, you still there?", timestamp: moment()});
         this.chatDuration = this.chatDuration + 60;
         this.timeOutChat = setTimeout(() => {
           this.closeChat();
@@ -379,9 +345,9 @@ export default {
       if (event) {
         event.preventDefault();
       }
-      this.chat.push({ from: "User", text: this.input });
+      this.chat.push({ from: "User", text: this.input, timestamp: moment() });
       this.$nextTick(() => {
-        this.$refs.chat.scrollTop = this.$refs.chat.lastElementChild.offsetTop;
+        this.$refs.chat.scrollChatTop()
       });
       this.sendData(this.input, null, null);
       this.input = "";
@@ -421,12 +387,6 @@ export default {
 </script>
 
 <style scoped>
-.scrollable {
-  overflow-y: auto;
-  overflow-x: hidden;
-  background-image: url("../assets/background.png");
-  background-size: cover;
-}
 .blink {
   animation: blinker 1.5s linear infinite;
 }

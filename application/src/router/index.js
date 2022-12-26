@@ -4,6 +4,7 @@ import HomeView from '../views/HomeView.vue'
 import ChatboxView from '../views/ChatboxView.vue'
 import FortuneWheelView from '../views/FortuneWheelView.vue'
 import LoginView from '../views/LoginView.vue'
+import ChatLogsView from '../views/ChatLogsView.vue'
 
 Vue.use(VueRouter)
 
@@ -27,11 +28,19 @@ const routes = [
     meta: {requiresAuth: true}
   },
   {
+    path: '/chatlog/:idChat',
+    name: 'chatlogs',
+    component: ChatLogsView,
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/login',
     name: 'login',
     component: LoginView,
     meta: { guest: true }
-  }
+  },
+  
+  
 
 ]
 

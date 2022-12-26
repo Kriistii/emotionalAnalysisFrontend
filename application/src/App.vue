@@ -12,12 +12,12 @@
       </v-btn>
       <v-spacer />
 
-      <h5 v-if="employee" class="my-0 mr-2" style="font-weight: 5000">
+      <h5 v-if="employee" class="my-0 mr-lg-2" style="font-weight: 5000">
         {{ employee.coins }}
       </h5>
       <b-avatar
         v-if="employee"
-        size="2.2rem"
+        size="1.5rem"
         :src="require('./assets/coin.png')"
       />
 

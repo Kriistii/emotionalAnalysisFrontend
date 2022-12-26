@@ -6,7 +6,8 @@
         <b-form-input
           class="placeholder mb-5 text-center"
           size="lg"
-          style="border-color: #0000ff; border-radius: 1rem; color: #0000ff;"
+          autocomplete="off"
+          style="border-color: #0000ff; border-radius: 1rem; color: #0000ff !important;"
           v-model="email"
           placeholder="Email"
           @keyup.enter="login"
