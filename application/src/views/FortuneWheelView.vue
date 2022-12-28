@@ -21,6 +21,14 @@
           style="max-width: 150px; max-height: 150px"
         />
       </FortuneWheel>
+      <b-modal ref="my-modal" hide-footer centered title="No coins" no-close-on-esc no-close-on-backdrop hide-header-close >
+        <div class="d-block">
+          <h5>You need to have at least one coin in order to spin the wheel, you can obtain them by talking for 3 minutes with the chatbot! (maximum twice a day)</h5>
+        </div>
+        <b-button class="mt-3" variant="outline-danger" block @click="hideModal"
+          >Go to chat</b-button
+        >
+      </b-modal>
     </div>
   </div>
 </template>
@@ -28,6 +36,8 @@
 <script>
 import FortuneWheel from "vue-fortune-wheel";
 import "vue-fortune-wheel/lib/vue-fortune-wheel.css";
+import { axiosPrivate } from "../common/axiosPrivate";
+import Cookies from "js-cookie";
 export default {
   name: "HomeView",
   components: {
@@ -67,23 +77,57 @@ export default {
     };
   },
   methods: {
-    onCanvasRotateStart(rotate) {
-      if (this.canvasVerify) {
-        const verified = true;
-        this.DoServiceVerify(verified, 2000).then((verifiedRes) => {
-          if (verifiedRes) {
-            rotate();
-            this.canvasVerify = false;
-          } else {
-            alert("Not verified");
+    async onImageRotateStart() {
+      try {
+        let response = await axiosPrivate.post(
+          "employees/spinTheWheel",
+          {
+            user_id: JSON.parse(localStorage.getItem("employee")).id,
+          },
+          {
+            headers: {
+              "X-CSRFToken": Cookies.get("csrftoken"),
+              Authorization: "Bearer " + localStorage.getItem("access_token"),
+            },
           }
-        });
-        return;
+        );
+        localStorage.setItem(
+          "employee",
+          JSON.stringify(response.data.employee)
+        );
+      } catch (error) {
+        console.log(error);
       }
     },
     onRotateEnd(prize) {
       alert(prize.value);
+      this.checkCoins()
     },
+    hideModal() {
+      this.$router.push("/chat")
+      this.$refs["my-modal"].hide();
+    },
+    async checkCoins() {
+      try {
+        await axiosPrivate.post(
+          "employees/checkCoins",
+          {
+            user_id: JSON.parse(localStorage.getItem("employee")).id,
+          },
+          {
+            headers: {
+              "X-CSRFToken": Cookies.get("csrftoken"),
+              Authorization: "Bearer " + localStorage.getItem("access_token"),
+            },
+          }
+        );
+      } catch (error) {
+        this.$refs["my-modal"].show();
+      }
+    },
+  },
+  async mounted() {
+    this.checkCoins()
   },
 };
 </script>
@@ -106,6 +150,5 @@ export default {
   @media only screen and (min-width: 992px) {
     width: 500px !important;
   }
-  
 }
 </style>
