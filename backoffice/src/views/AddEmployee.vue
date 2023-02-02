@@ -1,6 +1,6 @@
 <template>
     <v-app>
-      <MenuDrawerVue/>
+      <MenuDrawerVue :employer="this.employer"/>
       <v-app-bar
         app
         color="primary"
@@ -21,7 +21,7 @@
       </v-app-bar>
   
       <v-main>
-        <h1>Add Employer</h1>
+        <h1>Add Employee</h1>
         
         <v-container style="max-width: 400px;">
             <v-form
@@ -119,7 +119,7 @@
     import MenuDrawerVue from '@/components/MenuDrawer.vue';
 
     export default {
-        name: 'AddEmployer',
+        name: 'AddEmployee',
 
         components: {
             MenuDrawerVue
@@ -144,7 +144,12 @@
                 v => !!v || 'Birthday is required',
             ],
             menu: false,
+            employer: '',
         }),
+
+        created() {
+            this.employer = JSON.parse(localStorage.getItem('employer'))
+        }, 
 
         methods: {
             validate () {
@@ -158,7 +163,7 @@
                         birthday: this.date
                     }
                     console.log(data)
-                    makeCall("POST", process.env.VUE_APP_URL + "/api/employees/newEmployer", data,
+                    makeCall("POST", process.env.VUE_APP_URL + "/api/employees/newEmployee", data,
                         function(req) {
                             if (req.readyState === XMLHttpRequest.DONE) {
                                 let message = req.responseText;
@@ -171,7 +176,7 @@
                                         window.location.href = "index.html";
                                         break;
                                     case 201:
-                                        alertSuccess.textContent = "Employer added successfully!";
+                                        alertSuccess.textContent = "Employee added successfully!";
                                         alertSuccess.style.display = "block"
                                         break;
                                     case 400: // bad request
@@ -209,6 +214,7 @@
 
     function makeCall(method, url, data, cback) {
         var req = new XMLHttpRequest(); // visible by closure
+        req.withCredentials = true;
         req.onreadystatechange = function() {
             cback(req)
         }; // closure

@@ -18,7 +18,7 @@
                 :color= "getColor(item.stressLevel)"
                 dark
             >
-                <InteractionDialogueVue/>
+              <InteractionDialogueVue :set-employee-id="item.employee__id" :employee_name="item.employee__name"/>
             </v-chip>
         </template>
     
@@ -36,10 +36,10 @@
             text: 'User',
             align: 'start',
             sortable: false,
-            value: 'name',
+            value: 'fullname',
           },
-          { text: 'Stressed', value: 'stressLevel' },
-          { text: 'Last interaction', value: 'lastInteraction' },
+          { text: 'Stressed', value: 'employee__stressed' },
+          { text: 'Last interaction', value: 'lastDate' },
           { text: 'Details', value: 'details'}
         ],
         users: [
@@ -71,14 +71,73 @@
         ],
       }
     },
+
+    created () {
+      this.getData()
+    },
+
     methods: {
       getColor (stressLevel) {
         if (stressLevel == true) return 'orange'
         else return 'green'
       },
+
+      getData: function() {
+        makeCall("GET", process.env.VUE_APP_URL + "/api/employees/getInteractionSummary", null, 
+            (req) => {
+                if (req.readyState === 4) {
+                    let message = req.responseText;
+
+                    if (req.status === 200) {
+                        let data = JSON.parse(message);
+
+                        data.forEach(entry => {
+                          entry['fullname'] = entry['employee__name'] + ' ' + entry['employee__surname']
+                        });
+
+                        data.forEach(element => {
+                            var date = new Date(element.lastDate)
+                            element.lastDate = date.toLocaleDateString("it-IT")
+                        })
+
+                        this.users = data
+
+                        /*
+                        if(this.employees == 0){
+                            document.getElementById("div-chart").style.display = 'none'
+                            document.getElementById("errorPar").textContent = "Data will be shown here!"
+                        }else{
+                            this.chart.data.datasets[0].data = [this.stressedEmployees, this.employees - this.stressedEmployees]
+                            this.chart.update();
+                        }
+                        */
+                    } else {
+                        alert("Error, bad request");
+                    }
+                }
+            }
+        )
+      },
     },
     components: {
         InteractionDialogueVue
+    }
+  }
+
+  function makeCall(method, url, formElement, cback, reset = true) {
+    var req = new XMLHttpRequest(); // visible by closure
+    req.withCredentials = true;
+    req.onreadystatechange = function() {
+      cback(req)
+    }; // closure
+    req.open(method, url);
+    if (formElement == null) {
+      req.send();
+    } else {
+      req.send(new FormData(formElement));
+    }
+    if (formElement !== null && reset === true) {
+      formElement.reset();
     }
   }
 </script>

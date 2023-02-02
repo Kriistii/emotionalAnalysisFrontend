@@ -1,6 +1,6 @@
 <template>
     <v-app>
-      <MenuDrawerVue/>
+      <MenuDrawerVue :employer="this.employer"/>
       <v-app-bar
         app
         color="primary"
@@ -35,13 +35,15 @@
                 <button @click="getData">refresh</button>
             </v-col>
             <v-col md="8" class="ml-auto">
-              <p>This month</p>
-              <StressSparklineVue/>
+              <v-btn v-on:click="setTime('year')" :class="{activeButtonClass: activeButton === 'year'}">This year</v-btn>
+              <v-btn v-on:click="setTime('month')" :class="{activeButtonClass: activeButton === 'month'}">This month</v-btn>
+              <v-btn v-on:click="setTime('week')" :class="{activeButtonClass: activeButton === 'week'}">This week</v-btn>
+              <br><br>
+              <StressSparklineVue :change-timespan="timespan"/>
             </v-col>
           </v-row>
           <v-row class="mt-15">
             <v-col>
-              <!-- TODO: add list of interaction info -->
               <StatsTableVue/>
             </v-col>
           </v-row>
@@ -63,13 +65,17 @@
             return {
             employees: -1,
             stressedEmployees: -1,
-            chart: null
+            chart: null,
+            timespan: 'month',
+            activeButton: 'month',
+            employer: '',
             };
         },
 
         mounted() {
             this.renderPieChart();
             this.getData();
+            this.employer = JSON.parse(localStorage.getItem('employer'));
         },
 
         components: {
@@ -79,6 +85,11 @@
         },
 
         methods: {
+            setTime(timespan){
+                this.activeButton = timespan;
+                this.timespan = timespan;
+            },
+
             getData: function() {
                 makeCall("GET", process.env.VUE_APP_URL + "/api/employees/backoffice", null, 
                     (req) => {
@@ -147,6 +158,7 @@
 
     function makeCall(method, url, formElement, cback, reset = true) {
         var req = new XMLHttpRequest(); // visible by closure
+        req.withCredentials = true;
         req.onreadystatechange = function() {
             cback(req)
         }; // closure
@@ -162,7 +174,7 @@
     }
 </script>
   
-<style>
+<style scoped>
     #app {
         font-family: Avenir, Helvetica, Arial, sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -175,5 +187,9 @@
     #myChart{
         display: block;
         margin: 0 auto;
+    }
+
+    .activeButtonClass {
+        background-color: cornflowerblue!important;
     }
 </style>
