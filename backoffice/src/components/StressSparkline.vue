@@ -26,14 +26,6 @@
       </v-row>
 
       <v-spacer></v-spacer>
-
-      <v-btn
-        icon
-        class="align-self-start"
-        size="28"
-      >
-        <v-icon>mdi-arrow-right-thick</v-icon>
-      </v-btn>
     </v-card-title>
 
     <v-sheet color="transparent">
@@ -73,6 +65,7 @@ export default {
     fill: false,
     type: 'trend',
     autoLineWidth: false,
+    timespan: 'month',
   }),
 
   computed: {
@@ -90,9 +83,18 @@ export default {
     this.getData()
   },
 
+  props: ['changeTimespan'],
+
+  watch: { 
+    changeTimespan: function(newVal) {
+      this.timespan = newVal;
+      this.getData()
+    }
+  },
+
   methods: {
     getData: function() {
-      makeCall("GET", process.env.VUE_APP_URL + "/api/employees/trend/month", null, 
+      makeCall("GET", process.env.VUE_APP_URL + "/api/employees/trend/" + this.timespan, null, 
         (req) => {
           if (req.readyState === 4) {
             let message = req.responseText;
@@ -114,6 +116,7 @@ export default {
 
 function makeCall(method, url, formElement, cback, reset = true) {
   var req = new XMLHttpRequest(); // visible by closure
+  req.withCredentials = true;
   req.onreadystatechange = function() {
     cback(req)
   }; // closure

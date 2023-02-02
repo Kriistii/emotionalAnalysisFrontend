@@ -1,6 +1,6 @@
 <template>
     <v-app>
-      <MenuDrawerVue/>
+      <MenuDrawerVue :employer="this.employer"/>
       <v-app-bar
         app
         color="primary"
@@ -46,7 +46,12 @@
         data: () => ({
             prizes: [],
             checkbox: false,
+            employer: '',
         }),
+
+        created() {
+            this.employer = JSON.parse(localStorage.getItem('employer'))
+        }, 
 
         methods: {
             validate () {
@@ -101,6 +106,7 @@
 
     function makeCall(method, url, data, cback) {
         var req = new XMLHttpRequest(); // visible by closure
+        req.withCredentials = true;
         req.onreadystatechange = function() {
             cback(req)
         }; // closure

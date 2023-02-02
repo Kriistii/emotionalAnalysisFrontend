@@ -47,6 +47,7 @@ import VueApexCharts from 'vue-apexcharts'
 
 export default {
   name: 'MyChart',
+  props: [''],
   data () {
     return {
       dialog: false,

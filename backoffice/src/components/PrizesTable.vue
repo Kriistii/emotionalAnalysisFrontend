@@ -438,6 +438,7 @@
 
   function makeCall(method, url, element, cback) {
       var req = new XMLHttpRequest(); // visible by closure
+      req.withCredentials = true;
       req.onreadystatechange = function() {
           cback(req)
       }; // closure
