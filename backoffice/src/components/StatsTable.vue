@@ -18,7 +18,7 @@
                 :color= "getColor(item.stressLevel)"
                 dark
             >
-              <InteractionDialogueVue :set-employee-id="item.employee__id" :employee_name="item.employee__name"/>
+              <InteractionDialogueVue :set-employee-id="item.employee__id" :employee_name="item.employee__name" :employee_surname="item.employee__surname"/>
             </v-chip>
         </template>
     

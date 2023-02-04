@@ -18,7 +18,7 @@
             <v-card>
                 <v-card-title>{{ this.employee_name }}'s interactions</v-card-title>
                 <v-divider></v-divider>
-                <InteractionsTableVue :interactions="this.interactions"/>
+                <InteractionsTableVue :interactions="this.interactions" :name="this.employee_name" :surname="this.employee_surname" />
                 <v-divider></v-divider>
                 <v-card-actions>
                 <v-btn
@@ -36,6 +36,7 @@
 
 <script>
   import InteractionsTableVue from './InteractionsTable.vue';
+  import moment from 'moment';
 
   export default {
     data () {
@@ -51,7 +52,7 @@
         InteractionsTableVue,
     },
 
-    props: ['setEmployeeId', 'employee_name'],
+    props: ['setEmployeeId', 'employee_name', 'employee_surname'],
 
     watch: {
         setEmployeeId: function(newVal){
@@ -71,21 +72,13 @@
                             let data = JSON.parse(message);
 
                             data.forEach(element => {
-                              var date = new Date(element.date)
-                              element['date'] = date.toLocaleDateString("it-IT")
+  
+                              element['date'] =  moment(element['date']).format("DD/MM/YYYY, H:mm")
                             })
                             
                             this.interactions = data
 
-                            /*
-                            if(this.employees == 0){
-                                document.getElementById("div-chart").style.display = 'none'
-                                document.getElementById("errorPar").textContent = "Data will be shown here!"
-                            }else{
-                                this.chart.data.datasets[0].data = [this.stressedEmployees, this.employees - this.stressedEmployees]
-                                this.chart.update();
-                            }
-                            */
+                    
                         } else {
                             alert("Error, bad request");
                         }

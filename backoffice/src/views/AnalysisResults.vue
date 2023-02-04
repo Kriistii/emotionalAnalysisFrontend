@@ -1,0 +1,223 @@
+<template>
+  <v-card>
+    <v-toolbar dark color="primary">
+      <v-btn icon dark @click="this.goHome">
+        <v-icon>mdi-close</v-icon>
+      </v-btn>
+      <v-toolbar-title
+        >Interaction {{ FormatDate(this.analysisResult.date) }} -
+        {{ this.employee_info.name }} {{ this.employee_info.surname }}
+      </v-toolbar-title>
+    </v-toolbar>
+
+    <div class="pa-6">
+      <h1>Details</h1>
+      <h2>
+        Prevailing emotion:
+        {{
+          this.analysisResult.first_prevailing_emotion
+            ? this.analysisResult.first_prevailing_emotion
+            : "-"
+        }}
+      </h2>
+      <h3>
+        Second:
+        {{
+          this.analysisResult.second_prevailing_emotion
+            ? this.analysisResult.second_prevailing_emotion
+            : "-"
+        }}
+      </h3>
+    </div>
+    <div id="chart" class="center">
+      <apexchart
+        type="line"
+        height="500"
+        :options="chartOptions"
+        :series="series"
+      ></apexchart>
+    </div>
+  </v-card>
+</template>
+
+<script>
+import VueApexCharts from "vue-apexcharts";
+import moment from "moment";
+
+export default {
+  name: "InteractionDetailsDialog",
+  props: ["name", "surname"],
+  mounted: function () {
+    this.getData();
+    console.log(this.name);
+  },
+  data() {
+    return {
+      analysisResult: null,
+      employee_info: null,
+      csvResults: null,
+      notifications: false,
+      chat_session_id: this.$route.params.chat_session_id, //this is the id from the browser
+      sound: true,
+      widgets: false,
+      series: [],
+      chartOptions: {
+        chart: {
+          height: 500,
+          type: "line",
+          dropShadow: {
+            enabled: true,
+            color: "#000",
+            top: 18,
+            left: 7,
+            blur: 10,
+            opacity: 0.2,
+          },
+          toolbar: {
+            show: false,
+          },
+        },
+        colors: [
+          "#c7bf4a",
+          "#2c6bad",
+          "#41bc31",
+          "#ba2727",
+          "#ec9d22",
+          "#f0c09c",
+        ],
+        dataLabels: {
+          enabled: false,
+        },
+        stroke: {
+          curve: "smooth",
+        },
+        title: {
+          text: "Emotion analysis",
+          align: "left",
+        },
+        grid: {
+          borderColor: "#e7e7e7",
+          row: {
+            colors: ["#f3f3f3", "transparent"], // takes an array which will be repeated on columns
+            opacity: 0.5,
+          },
+        },
+        markers: {
+          size: 1,
+        },
+        xaxis: {
+          min: 0,
+          max: 100,
+          tickAmount: 9,
+          title: {
+            text: "Time",
+            offsetY: 90
+          },
+        },
+        yaxis: {
+          title: {
+            text: "Intensity",
+          },
+          min: 0,
+          max: 60,
+          decimalsInFloat: 1
+        },
+        legend: {
+          position: "top",
+          horizontalAlign: "right",
+          floating: true,
+          offsetY: -25,
+          offsetX: -5,
+        },
+      },
+    };
+  },
+  methods: {
+    getData: function () {
+      makeCall(
+        "GET",
+        process.env.VUE_APP_URL +
+          "/api/employees/getAnalysis/" +
+          this.chat_session_id,
+        null,
+        (req) => {
+          if (req.readyState === 4) {
+            let message = req.responseText;
+
+            if (req.status === 200) {
+              let data = JSON.parse(message);
+              this.analysisResult = data.analysis;
+              this.employee_info = data.empl_info;
+              this.csvResults = data.csv_results;
+
+              this.chartOptions.xaxis.max = this.csvResults.length_conversation
+
+
+              this.series = [
+                {
+                  name: "Happiness",
+                  data: this.csvResults['Sadness'],
+                },
+                {
+                  name: "Anger",
+                  data: this.csvResults['Anger'],
+                },
+                {
+                  name: "Fear",
+                  data: this.csvResults['Fear'],
+                },
+                {
+                  name: "Sadness",
+                  data: this.csvResults['Sadness'],
+                },
+                {
+                  name: "Surprise",
+                  data: this.csvResults['Surprise'],
+                }    
+              ];
+            } else {
+              alert("Error, bad request");
+            }
+          }
+        }
+      );
+    },
+    goHome: function () {
+      this.$router.push("/");
+    },
+    FormatDate: function (date) {
+      return moment(date).format("DD/MM/YYYY, H:mm");
+    },
+  },
+
+  components: {
+    apexchart: VueApexCharts,
+  },
+};
+
+function makeCall(method, url, formElement, cback, reset = true) {
+  var req = new XMLHttpRequest(); // visible by closure
+  req.withCredentials = true;
+  req.onreadystatechange = function () {
+    cback(req);
+  }; // closure
+  req.open(method, url);
+  if (formElement == null) {
+    req.send();
+  } else {
+    req.send(new FormData(formElement));
+  }
+  if (formElement !== null && reset === true) {
+    formElement.reset();
+  }
+}
+</script>
+
+<style>
+.center {
+  margin: auto;
+  width: 80%;
+  border: 3px solid black;
+  padding: 10px;
+}
+</style>

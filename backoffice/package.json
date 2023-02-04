@@ -15,6 +15,7 @@
     "chart.js": "^3.9.1",
     "core-js": "^3.8.3",
     "js-cookie": "^3.0.1",
+    "moment": "^2.29.4",
     "vue": "^2.7.14",
     "vue-apexcharts": "^1.6.2",
     "vue-chartjs": "^4.1.2",

@@ -4,6 +4,7 @@ import Home from '@/views/Home.vue'
 import AddEmployee from '@/views/AddEmployee.vue'
 import ManageWheel from '@/views/ManageWheel'
 import LoginView from '@/views/LoginView'
+import AnalysisResults from '@/views/AnalysisResults'
 
 Vue.use(VueRouter)
 
@@ -24,6 +25,12 @@ const routes = [
     path: '/ManageWheel',
     name: 'manageWheel',
     component: ManageWheel,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/analysisResult/:chat_session_id',
+    name: 'analysisResult',
+    component: AnalysisResults,
     meta: {requiresAuth: true}
   },
   {
