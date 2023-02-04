@@ -29,7 +29,7 @@
         }}
       </h3>
     </div>
-    <div id="chart" class="center">
+    <div id="chart" class="center" v-if="this.analysisResult.hasGraph">
       <apexchart
         type="line"
         height="500"
@@ -45,11 +45,9 @@ import VueApexCharts from "vue-apexcharts";
 import moment from "moment";
 
 export default {
-  name: "InteractionDetailsDialog",
-  props: ["name", "surname"],
+  name: "AnalysisResults",
   mounted: function () {
     this.getData();
-    console.log(this.name);
   },
   data() {
     return {
@@ -111,7 +109,7 @@ export default {
           tickAmount: 9,
           title: {
             text: "Time",
-            offsetY: 90
+            offsetY: 90,
           },
         },
         yaxis: {
@@ -120,7 +118,7 @@ export default {
           },
           min: 0,
           max: 60,
-          decimalsInFloat: 1
+          decimalsInFloat: 1,
         },
         legend: {
           position: "top",
@@ -149,32 +147,33 @@ export default {
               this.analysisResult = data.analysis;
               this.employee_info = data.empl_info;
               this.csvResults = data.csv_results;
+              if (this.analysisResult.hasGraph) {
+                this.chartOptions.xaxis.max =
+                  this.csvResults.length_conversation;
 
-              this.chartOptions.xaxis.max = this.csvResults.length_conversation
-
-
-              this.series = [
-                {
-                  name: "Happiness",
-                  data: this.csvResults['Sadness'],
-                },
-                {
-                  name: "Anger",
-                  data: this.csvResults['Anger'],
-                },
-                {
-                  name: "Fear",
-                  data: this.csvResults['Fear'],
-                },
-                {
-                  name: "Sadness",
-                  data: this.csvResults['Sadness'],
-                },
-                {
-                  name: "Surprise",
-                  data: this.csvResults['Surprise'],
-                }    
-              ];
+                this.series = [
+                  {
+                    name: "Happiness",
+                    data: this.csvResults["Sadness"],
+                  },
+                  {
+                    name: "Anger",
+                    data: this.csvResults["Anger"],
+                  },
+                  {
+                    name: "Fear",
+                    data: this.csvResults["Fear"],
+                  },
+                  {
+                    name: "Sadness",
+                    data: this.csvResults["Sadness"],
+                  },
+                  {
+                    name: "Surprise",
+                    data: this.csvResults["Surprise"],
+                  },
+                ];
+              }
             } else {
               alert("Error, bad request");
             }
