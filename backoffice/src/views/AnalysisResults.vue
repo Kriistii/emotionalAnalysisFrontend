@@ -28,6 +28,7 @@
             : "-"
         }}
       </h3>
+      <button @click="goToLogs"> Check conversation</button>
     </div>
     <div id="chart" class="center" v-if="this.analysisResult.hasGraph">
       <apexchart
@@ -187,6 +188,9 @@ export default {
     FormatDate: function (date) {
       return moment(date).format("DD/MM/YYYY, H:mm");
     },
+    goToLogs: function() {
+      this.$router.push('/chatLogs/' + this.chat_session_id)
+    }
   },
 
   components: {

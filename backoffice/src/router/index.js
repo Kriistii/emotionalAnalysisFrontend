@@ -5,6 +5,7 @@ import AddEmployee from '@/views/AddEmployee.vue'
 import ManageWheel from '@/views/ManageWheel'
 import LoginView from '@/views/LoginView'
 import AnalysisResults from '@/views/AnalysisResults'
+import ChatLogs from '@/views/ChatLogsView'
 
 Vue.use(VueRouter)
 
@@ -31,6 +32,12 @@ const routes = [
     path: '/analysisResult/:chat_session_id',
     name: 'analysisResult',
     component: AnalysisResults,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/chatLogs/:chat_session_id',
+    name: 'chatLogs',
+    component: ChatLogs,
     meta: {requiresAuth: true}
   },
   {
