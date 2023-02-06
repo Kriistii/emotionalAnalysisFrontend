@@ -99,11 +99,12 @@ export default {
         console.log(error);
       }
     },
-    onRotateEnd(prize) {
-      alert(prize.value);
+    onRotateEnd() {
+      alert("Check the email and contact your boss to receive the prize");
       this.checkCoins()
     },
     hideModal() {
+      this.$router.go(0)
       this.$router.push("/chat")
       this.$refs["my-modal"].hide();
     },

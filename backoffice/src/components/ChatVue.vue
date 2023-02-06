@@ -13,7 +13,7 @@
               :src="require('../assets/profile.png')"
             />
           </div>
-          <div class="text-right col-8 col-sm-9 col-md-10 col-lg-11">
+          <div class="text-end col-8 col-sm-9 col-md-10 col-lg-11">
             <v-chip
               :color="'#FFC78A'"
               dark

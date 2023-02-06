@@ -1,6 +1,6 @@
 <template>
-  <v-card>
-    <v-toolbar dark color="primary">
+  <div>
+    <v-toolbar dark style="background-color: #1976d2">
       <v-btn icon dark @click="this.goHome">
         <v-icon>mdi-close</v-icon>
       </v-btn>
@@ -10,25 +10,38 @@
       </v-toolbar-title>
     </v-toolbar>
 
-    <div class="pa-6">
-      <h1>Details</h1>
-      <h2>
-        Prevailing emotion:
-        {{
-          this.analysisResult.first_prevailing_emotion
-            ? this.analysisResult.first_prevailing_emotion
-            : "-"
-        }}
-      </h2>
-      <h3>
-        Second:
-        {{
-          this.analysisResult.second_prevailing_emotion
-            ? this.analysisResult.second_prevailing_emotion
-            : "-"
-        }}
-      </h3>
-      <button @click="goToLogs"> Check conversation</button>
+    <div>
+      <div class="text-center mt-2">
+        <h2>Results of the interaction</h2>
+      </div>
+      <div class="p-2">
+        <h4>
+          Prevailing emotion:
+          {{
+            this.analysisResult.first_prevailing_emotion
+              ? this.analysisResult.first_prevailing_emotion
+              : "-"
+          }}
+        </h4>
+        <h5>
+          Second emotion:
+          {{
+            this.analysisResult.second_prevailing_emotion
+              ? this.analysisResult.second_prevailing_emotion
+              : "-"
+          }}
+        </h5>
+      </div>
+      <div class="text-end p-2">
+        <v-btn
+          class="mb-3"
+          @click="goToLogs"
+          style="background-color: #1976d2; color: white"
+        >
+          Check conversation
+          <v-icon right dark> mdi-book-open </v-icon>
+        </v-btn>
+      </div>
     </div>
     <div id="chart" class="center" v-if="this.analysisResult.hasGraph">
       <apexchart
@@ -38,7 +51,7 @@
         :series="series"
       ></apexchart>
     </div>
-  </v-card>
+  </div>
 </template>
 
 <script>
@@ -151,11 +164,13 @@ export default {
               if (this.analysisResult.hasGraph) {
                 this.chartOptions.xaxis.max =
                   this.csvResults.length_conversation;
+                this.chartOptions.yaxis.max =
+                  this.csvResults.maximum_emotion_score + 5;
 
                 this.series = [
                   {
                     name: "Happiness",
-                    data: this.csvResults["Sadness"],
+                    data: this.csvResults["Happiness"],
                   },
                   {
                     name: "Anger",
@@ -188,9 +203,9 @@ export default {
     FormatDate: function (date) {
       return moment(date).format("DD/MM/YYYY, H:mm");
     },
-    goToLogs: function() {
-      this.$router.push('/chatLogs/' + this.chat_session_id)
-    }
+    goToLogs: function () {
+      this.$router.push("/chatLogs/" + this.chat_session_id);
+    },
   },
 
   components: {
