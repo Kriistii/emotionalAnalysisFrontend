@@ -1,24 +1,37 @@
-# stresswork
+# Advanced User Interface - Stress@Work
 
-## Project setup
-```
-npm install
-```
+## Build Setup
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+### Build setup for application:
 
-### Compiles and minifies for production
-```
-npm run build
-```
+```bash
 
-### Lints and fixes files
-```
-npm run lint
+#move to folder
+$ cd application
+
+# install dependencies
+$ npm install
+
+# serve at localhost:8000
+$ npm run serve
+
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+### Build setup for backoffice:
+
+```bash
+
+#move to folder
+$ cd backoffice
+
+# install dependencies
+$ npm install
+
+# serve at localhost:8001(if you are also running the application, otherwise the port that the terminal will show)
+$ npm run serve
+
+```
+
+Futher documentation can be found in the following pdf file TODO insert link
+
+
