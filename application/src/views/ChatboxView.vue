@@ -259,7 +259,6 @@ export default {
         this.chat.push({ from: "Chatbot", text: response.data.text2, timestamp: moment() });
         if(response.data.coin){
           employee.coins++
-          console.log(employee.coins)
           localStorage.setItem("employee", JSON.stringify(employee))
         }
       } catch (err) {

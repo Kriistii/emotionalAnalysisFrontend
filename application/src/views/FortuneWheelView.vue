@@ -21,9 +21,21 @@
           style="max-width: 150px; max-height: 150px"
         />
       </FortuneWheel>
-      <b-modal ref="my-modal" hide-footer centered title="No coins" no-close-on-esc no-close-on-backdrop hide-header-close >
+      <b-modal
+        ref="my-modal"
+        hide-footer
+        centered
+        title="No coins"
+        no-close-on-esc
+        no-close-on-backdrop
+        hide-header-close
+      >
         <div class="d-block">
-          <h5>You need to have at least one coin in order to spin the wheel, you can obtain them by talking for 3 minutes with the chatbot! (maximum twice a day)</h5>
+          <h5>
+            You need to have at least one coin in order to spin the wheel, you
+            can obtain them by talking for 3 minutes with the chatbot! (maximum
+            twice a day)
+          </h5>
         </div>
         <b-button class="mt-3" variant="outline-danger" block @click="hideModal"
           >Go to chat</b-button
@@ -101,11 +113,12 @@ export default {
     },
     onRotateEnd() {
       alert("Check the email and contact your boss to receive the prize");
-      this.checkCoins()
+      this.checkCoins();
     },
     hideModal() {
-      this.$router.go(0)
-      this.$router.push("/chat")
+      this.$router.push("/chat").then(() => {
+        this.$router.go();
+      });
       this.$refs["my-modal"].hide();
     },
     async checkCoins() {
@@ -128,7 +141,7 @@ export default {
     },
   },
   async mounted() {
-    this.checkCoins()
+    this.checkCoins();
   },
 };
 </script>
