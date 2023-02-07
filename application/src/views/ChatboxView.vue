@@ -136,7 +136,7 @@ export default {
       chat: [
         {
           from: "Chatbot",
-          text: "Hello Alessio I am Cloudia, the first bot that will make you talk during work hours!",
+          text: "Hello " + JSON.parse(localStorage.getItem("employee")).name + "! I am Cloudia, the first bot that will make you talk during work hours!",
           timestamp: moment()
         },
       ],

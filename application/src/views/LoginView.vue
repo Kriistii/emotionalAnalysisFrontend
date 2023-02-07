@@ -21,9 +21,6 @@
           placeholder="Password"
           @keyup.enter="login"
         />
-        <v-btn class="p-0 mt-2" color="#B7B7EA" text>
-          <div style="color: #0000ff">Forget your password?</div>
-        </v-btn>
         <div class="mt-4">
           <v-btn size="lg" style="border-radius: 1rem;"  color="#6262B7" @click="login">
             <h4 class="my-0" style="color: white; border-radius: 1rem;">LOGIN</h4>
