@@ -26,17 +26,11 @@
 </template>
 
 <script>
-
 export default {
   name: "InteractionsTable",
   props: ["interactions", "name", "surname"],
-  mounted: function () {
-    console.log(this.interactions);
-    console.log(this.surname);
-  },
   methods: {
     seeAnalysis: function(chat_session_id) {
-
       this.$router.push('/analysisResult/' + chat_session_id)
     }
   }

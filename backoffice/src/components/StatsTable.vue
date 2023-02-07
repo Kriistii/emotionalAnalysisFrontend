@@ -4,18 +4,18 @@
         :items="users"
         class="elevation-1"
     >   
-        <template v-slot:[`item.stressLevel`]= "{ item }">
+        <template v-slot:[`item.employee__stressed`]= "{ item }">
             <v-chip
-                :color= "getColor(item.stressLevel)"
+                :color= "getColor(item.employee__stressed)"
                 dark
             >
-                {{ item.stressLevel ? "Yes":"No"  }}
+                {{ item.employee__stressed ? "Yes":"No"  }}
             </v-chip>
         </template>
 
         <template v-slot:[`item.details`]= "{ item }">
             <v-chip
-                :color= "getColor(item.stressLevel)"
+                :color= "getColor(item.employee__stressed)"
                 dark
             >
               <InteractionDialogueVue :set-employee-id="item.employee__id" :employee_name="item.employee__name" :employee_surname="item.employee__surname"/>
@@ -112,7 +112,7 @@
                         }
                         */
                     } else {
-                        alert("Error, bad request");
+                        alert("Error, couldn't retrieve interaction list");
                     }
                 }
             }

@@ -1,9 +1,10 @@
 <template>
   <div id="body-div" class="text-center">
     <div class="form-signin wrapper">
-      <img class="mb-4" src="@/assets/cloudia_chat.png" alt="" width="240" height="auto">
+      <img class="mb-4" src="@/assets/cloudia.png" alt="" width="240" height="auto">
       <br><br>
-      <h1 class="h3 mb-3 font-weight-normal">Login</h1>
+      <h1 class="font-weight-bold">Stress@Work</h1>
+      <h3 class="mb-3 font-weight-bold">Backoffice login</h3>
 
       <div class="form-signin">
         <v-text-field type="email" 
@@ -11,11 +12,10 @@
           placeholder="Email"
           @keyup.enter="login" 
           name="email" 
-          class="form-control" required
-        ></v-text-field><br>
+          required
+        ></v-text-field>
         <v-text-field type="password" 
-          name="password" 
-          class="form-control" 
+          name="password"
           v-model="password"
           placeholder="Password" required
           @keyup.enter="login"
@@ -84,17 +84,12 @@ export default {
 </script>
 
 <style scoped>
-div {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-}
-
 html,
 #body-div {
-    height: 100%;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
 }
 
 #body-div {
@@ -104,13 +99,22 @@ html,
     align-items: center;
     padding-top: 40px;
     padding-bottom: 40px;
-    background-color: #0091ff;
+}
+
+#body-div {
+  background-image: url("../assets/background.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  height: 100%;
+  max-width: 100% !important;
 }
 
 .wrapper {
     margin: auto;
-    background-color: #ffc800;
-    border: 5px solid #ff9100;
+    background-color: #b7b7ea;
+    border: 8px solid #0000ff;
+    border-radius: 15px;
     width: 400px;
 }
 

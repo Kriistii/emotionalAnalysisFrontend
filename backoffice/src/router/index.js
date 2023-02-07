@@ -55,6 +55,7 @@ const router = new VueRouter({
 
 router.beforeEach((to, from, next) => {
   const employer = localStorage.getItem("employer")
+
   if(to.matched.some(record => record.meta.requiresAuth)) {
     if (employer) {
       next()
