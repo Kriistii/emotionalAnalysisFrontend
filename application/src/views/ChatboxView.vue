@@ -13,8 +13,7 @@
           </v-btn>
         </div>
       </div>
-      <ChatVue ref="chat" :chat="this.chat"/>
-      
+      <ChatVue ref="chat" :chat="this.chat" />
     </div>
     <div class="h-10 align-items-center" style="background: #ffedde">
       <div
@@ -124,11 +123,11 @@ import Cookies from "js-cookie";
 import RecordRTC from "recordrtc";
 import ChatVue from "@/components/ChatVue.vue";
 import { axiosPrivate } from "../common/axiosPrivate";
-import moment from 'moment';
+import moment from "moment";
 export default {
   name: "ChatboxView",
   components: {
-    ChatVue
+    ChatVue,
   },
   data() {
     return {
@@ -136,8 +135,11 @@ export default {
       chat: [
         {
           from: "Chatbot",
-          text: "Hello " + JSON.parse(localStorage.getItem("employee")).name + "! I am Cloudia, the first bot that will make you talk during work hours!",
-          timestamp: moment()
+          text:
+            "Hello " +
+            JSON.parse(localStorage.getItem("employee")).name +
+            "! I am Cloudia, the first bot that will make you talk during work hours!",
+          timestamp: moment(),
         },
       ],
       recordingVideo: false,
@@ -190,11 +192,15 @@ export default {
       let data = JSON.parse(event.data);
       if (data.type == "media") {
         this.chat.pop();
-        this.chat.push({ from: "User", text: data.question, timestamp: moment() });
+        this.chat.push({
+          from: "User",
+          text: data.question,
+          timestamp: moment(),
+        });
       }
       this.appendAnswer(data.answer_chatbot);
       this.$nextTick(() => {
-        this.$refs.chat.scrollChatTop()
+        this.$refs.chat.scrollChatTop();
       });
     };
 
@@ -207,7 +213,11 @@ export default {
     }
 
     this.timeOutMessage = setTimeout(async () => {
-      this.chat.push({ from: "Chatbot", text: "Hey, you still there?", timestamp: moment() });
+      this.chat.push({
+        from: "Chatbot",
+        text: "Hey, you still there?",
+        timestamp: moment(),
+      });
       this.chatDuration = this.chatDuration + 60;
       this.timeOutChat = setTimeout(() => {
         this.closeChat();
@@ -239,7 +249,7 @@ export default {
   },
   methods: {
     async timerChatOver() {
-      let response
+      let response;
       let employee = JSON.parse(localStorage.getItem("employee"));
       try {
         response = await axiosPrivate.post(
@@ -254,17 +264,19 @@ export default {
             withCredentials: true,
           }
         );
-         
-        this.chat.push({ from: "Chatbot", text: response.data.text1, timestamp: moment() });
-        this.chat.push({ from: "Chatbot", text: response.data.text2, timestamp: moment() });
-        if(response.data.coin){
-          employee.coins++
-          localStorage.setItem("employee", JSON.stringify(employee))
+        this.appendAnswer(response.data.text1);
+        this.appendAnswer(response.data.text2);
+        this.$nextTick(() => {
+          this.$refs.chat.scrollChatTop();
+        });
+        if (response.data.coin) {
+          employee.coins++;
+          localStorage.setItem("employee", JSON.stringify(employee));
         }
       } catch (err) {
         console.log(err);
       }
-      console.log(response) 
+      console.log(response);
     },
     appendAnswer(answer) {
       this.chat.push({ from: "Chatbot", text: answer, timestamp: moment() });
@@ -277,7 +289,11 @@ export default {
         clearInterval(this.timeOutChat);
       }
       this.timeOutMessage = setTimeout(() => {
-        this.chat.push({ from: "Chatbot", text: "Hey, you still there?", timestamp: moment()});
+        this.chat.push({
+          from: "Chatbot",
+          text: "Hey, you still there?",
+          timestamp: moment(),
+        });
         this.chatDuration = this.chatDuration + 60;
         this.timeOutChat = setTimeout(() => {
           this.closeChat();
@@ -290,7 +306,9 @@ export default {
       });
     },
     async closeChat() {
-      this.$router.push("/").then(() => { this.$router.go() })
+      this.$router.push("/").then(() => {
+        this.$router.go();
+      });
     },
     async startRecordingVideo() {
       console.log(data);
@@ -346,7 +364,7 @@ export default {
       }
       this.chat.push({ from: "User", text: this.input, timestamp: moment() });
       this.$nextTick(() => {
-        this.$refs.chat.scrollChatTop()
+        this.$refs.chat.scrollChatTop();
       });
       this.sendData(this.input, null, null);
       this.input = "";
