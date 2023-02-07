@@ -16,12 +16,12 @@
             width="80"
           />
   
-          <h1>Stress@Work</h1>
+          <h2 class="font-weight-bold mb-0">Stress@Work</h2>
         </div>
       </v-app-bar>
   
       <v-main>
-        <h1>Add Employee</h1>
+        <h1 class="font-weight-bold">Add Employee</h1>
         
         <v-container style="max-width: 400px;">
             <v-form
@@ -162,12 +162,10 @@
                         password: this.password,
                         birthday: this.date
                     }
-                    console.log(data)
+                    
                     makeCall("POST", process.env.VUE_APP_URL + "/api/employees/newEmployee", data,
                         function(req) {
                             if (req.readyState === XMLHttpRequest.DONE) {
-                                let message = req.responseText;
-
                                 let alertSuccess = document.getElementById("alert-success")
                                 let alertError = document.getElementById("alert-error")
 
@@ -180,19 +178,19 @@
                                         alertSuccess.style.display = "block"
                                         break;
                                     case 400: // bad request
-                                        alertError.textContent = message;
+                                        alertError.textContent = "Error 400 - Bad request";
                                         alertError.style.display = "block"
                                         break;
                                     case 401: // unauthorized
-                                        alertError.textContent = message;
+                                        alertError.textContent = "Error 401 - Unauthorized";
                                         alertError.style.display = "block"
                                         break;
                                     case 409: // conflict
-                                        alertError.textContent = message;
+                                        alertError.textContent = "Error 409 - Conflict";
                                         alertError.style.display = "block"
                                         break;
                                     case 500: // server error
-                                        alertError.textContent = message;
+                                        alertError.textContent = "Error 500 - Server error";
                                         alertError.style.display = "block"
                                         break;
                                 }

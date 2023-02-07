@@ -16,14 +16,14 @@
             width="80"
           />
   
-          <h1>Stress@Work</h1>
+          <h2 class="font-weight-bold mb-0">Stress@Work</h2>
         </div>
       </v-app-bar>
   
       <v-main>
-        <h1>Manage Wheel</h1>
+        <h1 class="font-weight-bold">Manage Wheel</h1>
         
-        <v-container style="max-width: 800px;">
+        <v-container class="mt-5" style="max-width: 800px;">
             <PrizesTableVue/>
         </v-container>
         
@@ -63,7 +63,6 @@
                         email: this.email,
                         birthday: this.date
                     }
-                    console.log(data)
                     makeCall("POST", process.env.VUE_APP_URL + "/api/employees/newPrize", data,
                         function(req) {
                             if (req.readyState === XMLHttpRequest.DONE) {

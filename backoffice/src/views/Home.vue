@@ -16,12 +16,12 @@
             width="80"
           />
   
-          <h1>Stress@Work</h1>
+          <h2 class="font-weight-bold mb-0">Stress@Work</h2>
         </div>
       </v-app-bar>
   
       <v-main>
-        <h1>Dashboard</h1>
+        <h1 class="font-weight-bold">Dashboard</h1>
   
         <v-container class="mt-8">
           <v-row>
@@ -110,7 +110,7 @@
                                     this.chart.update();
                                 }
                             } else {
-                                alert("Error, bad request");
+                                alert("Error, couldn't load pieChart data");
                             }
                         }
                     }

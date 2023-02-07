@@ -105,7 +105,7 @@ export default {
                 // eslint-disable-next-line
                 this.stats = data.map(({data, stressedUsers}) => stressedUsers)
             } else {
-                alert("Error, bad request");
+                alert("Error, couldn't retrieve sparkline data");
             }
           }
         }

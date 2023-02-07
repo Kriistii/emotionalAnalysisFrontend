@@ -381,7 +381,6 @@
             }
           )
         } else { // Add prize
-          console.log(this.wheelNumber)
           makeCall("POST", process.env.VUE_APP_URL + "/api/employees/newPrize/" + this.wheelNumber, this.editedItem,
             (req) => {
               if (req.readyState === 4) {
