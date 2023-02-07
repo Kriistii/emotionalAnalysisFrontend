@@ -32,6 +32,6 @@ $ npm run serve
 
 ```
 
-Futher documentation can be found in the following pdf file TODO insert link
+Further documentation can be found in the following pdf [file]()
 
 

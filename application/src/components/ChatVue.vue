@@ -13,7 +13,7 @@
             :src="require('../assets/profile.png')"
           />
         </div>
-        <div class="text-right col-8 col-sm-9 col-md-10 col-lg-11">
+        <div class="text-right col-6 col-sm-7 col-md-8 col-lg-9">
           <v-chip
             :color="'#FFC78A'"
             dark
@@ -35,7 +35,7 @@
             :src="require('../assets/cloudia_chat.png')"
           />
         </div>
-        <div class="col-8 col-sm-9 col-md-10 col-lg-11">
+        <div class="col-6 col-sm-7 col-md-8 col-lg-9">
           <v-chip
             :color="'#A1A1E5'"
             dark
