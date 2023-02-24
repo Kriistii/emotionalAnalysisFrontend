@@ -1,5 +1,4 @@
 /* eslint-disable no-console */
-/*kristina */
 
 import { register } from 'register-service-worker'
 
