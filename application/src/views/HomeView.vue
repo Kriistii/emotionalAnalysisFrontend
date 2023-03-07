@@ -2,24 +2,7 @@
   <div class="background container d-flex align-items-center">
     <div class="row align-items-center flex-grow-1">
       <div
-        class="col-12 col-lg-4 text-center"
-        style="height: fit-content; width: fit-content"
-      >
-        <v-btn
-          class="p-0"
-          color="#F9EAFF"
-          text
-          @click="goToFortuneWheel"
-          style="height: fit-content; width: fit-content"
-        >
-          <b-img
-            :src="require('../assets/fortuneWheel.png')"
-            style="max-height: 350px; max-width: 350px; pointer-events: none"
-          />
-        </v-btn>
-      </div>
-      <div
-        class="col-12 col-lg-4 text-center"
+        class="col-12 col-lg-6 text-center"
         style="height: fit-content; width: fit-content"
       >
         <v-btn
@@ -36,7 +19,7 @@
         </v-btn>
       </div>
       <div
-        class="col-12 col-lg-4 text-center"
+        class="col-12 col-lg-6 text-center"
         style="height: fit-content; width: fit-content"
       >
         <v-btn
