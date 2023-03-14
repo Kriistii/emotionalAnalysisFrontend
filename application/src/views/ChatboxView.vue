@@ -101,7 +101,7 @@ export default {
         audio: true,
       });
     } catch (error) {
-      //TODO display an error if they don't have video/audio
+      //TODO display an error if they don't have video/audio todo
     }
     let idEmployee = JSON.parse(localStorage.getItem("employee")).id;
 ;
