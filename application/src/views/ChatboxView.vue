@@ -13,7 +13,7 @@
           </v-btn>
         </div>
       </div>
-      <ChatVue ref="chat" :chat="this.chat" />
+      <ChatVue />
     </div>
     <div class="h-10 align-items-center" style="background: #ffedde">
       <div
@@ -93,27 +93,6 @@ export default {
       chatDuration: 180,
     };
   },
-  async beforeRouteLeave(to, from, next) {
-    this.ws.close();
-    try {
-      await axiosPrivate.get("employees/closeChat", {
-        headers: {
-          "X-CSRFToken": Cookies.get("csrftoken"),
-        },
-        withCredentials: true,
-      });
-      if (this.timeOutMessage) {
-        clearTimeout(this.timeOutMessage);
-      }
-
-      if (this.timeOutChat) {
-        clearTimeout(this.timeOutChat);
-      }
-    } catch (err) {
-      console.log(err);
-    }
-    next();
-  },
   async mounted() {
     // I get the stream (audio and video)
     try {
@@ -125,19 +104,7 @@ export default {
       //TODO display an error if they don't have video/audio
     }
     let idEmployee = JSON.parse(localStorage.getItem("employee")).id;
-    this.ws = new WebSocket(`ws://localhost:8000/chatSession/${idEmployee}`);
-
-    this.ws.onmessage = (event) => {
-      let data = JSON.parse(event.data);
-      if (data.type == "media") {
-        this.chat.pop();
-        this.chat.push({
-          from: "User",
-          text: data.question,
-          timestamp: moment(),
-        });
-      }
-    };
+;
 
     if (this.timeOutMessage) {
       clearTimeout(this.timeOutMessage);
@@ -148,12 +115,6 @@ export default {
     }
   },
   watch: {
-    input(newValue) {
-      //do something if toggleElement changes
-      if (newValue.length) {
-        this.focusArea();
-      }
-    },
     chatDuration: {
       handler(value) {
         if (value > 0) {
@@ -222,33 +183,24 @@ export default {
       await this.recorderVideo.stopRecording();
       this.recordingVideo = false;
       this.recorderVideo.onstop = this.sendData(
-        null,
-        null,
         new Blob(data, { type: data[0].type })
       );
       data = [];
     },
-    async startRecordingAudio() {
-      this.recorderAudio = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
-        type: "audio",
-        mimeType: "audio/wav",
-        recorderType: RecordRTC.StereoAudioRecorder,
-        numberOfAudioChannels: 1,
-        ondataavailable: (e) => console.log(e),
-      });
-      await this.recorderAudio.startRecording();
-      this.recordingAudio = true;
-    },
-    async sendData(text, audio, video) {
-      
-      var updatedVideo = await fixWebmDuration(video);
-      this.ws.send(updatedVideo);
-
-      if (this.timeOutChat) {
-        clearTimeout(this.timeOutChat);
-      }
-    
-    },
+    async sendData(blob){
+      let formData = new FormData();
+      let file = new File([blob], 'video.webm');
+      formData.append('file', file, fileName);
+      formData.append('session', 1);//todo
+      formData.append('request', 1);//todo
+      formData.append('employee_id', JSON.parse(localStorage.getItem("employee")).id)
+      return axiosPrivate.post(`employees/newSession`,
+      formData, {
+          headers: {
+            'Content-Type': `multipart/form-data`,
+          },
+      })
+  }
   },
 };
 </script>

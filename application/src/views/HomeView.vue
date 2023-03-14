@@ -178,7 +178,7 @@ export default {
       });
     try {
       let response = await axiosPrivate.post(
-        "employees/retrieveChatSessionsEmployee",
+        "employees/retrieveSessionsEmployee",
         {
           user_id: this.employee.id,
         },
