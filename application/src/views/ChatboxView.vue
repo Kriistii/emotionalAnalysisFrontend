@@ -187,10 +187,10 @@ export default {
       );
       data = [];
     },
-    async sendData(blob){
+    async sendData(video){
       let formData = new FormData();
-      let file = new File([blob], 'video.webm');
-      formData.append('file', file, fileName);
+      var updatedVideo = await fixWebmDuration(video);
+      formData.append("video-blob", updatedVideo, "original_video.webm");
       formData.append('session', 1);//todo
       formData.append('request', 1);//todo
       formData.append('employee_id', JSON.parse(localStorage.getItem("employee")).id)
