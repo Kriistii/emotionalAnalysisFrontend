@@ -12,15 +12,6 @@
       </v-btn>
       <v-spacer />
 
-      <h5 v-if="employee" class="my-0 mr-lg-2" style="font-weight: 5000">
-        {{ employee.coins }}
-      </h5>
-      <b-avatar
-        v-if="employee"
-        size="1.5rem"
-        :src="require('./assets/coin.png')"
-      />
-
       <div v-if="employee" class="ml-md-2 mr-md-5" style="color: #281dff">
         {{ employee.surname }} {{ employee.name }}
       </div>
