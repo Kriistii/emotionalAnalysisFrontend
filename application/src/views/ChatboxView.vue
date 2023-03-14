@@ -102,6 +102,7 @@ export default {
       });
     } catch (error) {
       //TODO display an error if they don't have video/audio
+      //useless
     }
     let idEmployee = JSON.parse(localStorage.getItem("employee")).id;
 ;
