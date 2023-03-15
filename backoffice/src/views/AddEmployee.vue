@@ -21,7 +21,7 @@
       </v-app-bar>
   
       <v-main>
-        <h1 class="font-weight-bold">Add Employee</h1>
+        <h1 class="font-weight-bold">Add User</h1>
         
         <v-container style="max-width: 400px;">
             <v-form
