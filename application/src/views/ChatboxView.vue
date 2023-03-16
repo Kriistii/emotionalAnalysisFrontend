@@ -14,6 +14,9 @@
         </div>
       </div>
       <ChatVue />
+      <div class="col-6 col-sm-6 col-md-8 col-lg-10 text-center">
+        <h2 style="color:#0106b8">{{ text }}</h2>
+       </div>
     </div>
     <div class="h-10 align-items-center" style="background: #ffedde">
       <div
@@ -31,7 +34,6 @@
         </div>
         <div class="col-6 col-sm-6 col-md-8 col-lg-10 text-center">
           <h2 style="color:#0106b8">Press the camera button and start recording!</h2>
-          <h2 style="color:#0106b8">{{ text }}</h2>
         </div>
       </div>
       <div
@@ -78,7 +80,6 @@ import router from "@/router";
 
 export default {
   name: "ChatboxView",
-  props: ['text'],
   components: {
     ChatVue,
   },
@@ -94,7 +95,9 @@ export default {
       timeOutChat: null,
       decreseTimer: null,
       ws: null,
-      chatDuration: 180
+      chatDuration: 180,
+      text: '',
+      request_id:0
     };
   },
   async mounted() {
@@ -104,8 +107,9 @@ export default {
           {
             employee_id: JSON.parse(localStorage.getItem("employee")).id,
           },
-      ).then(function (response) {
-              let text = response.data
+      ).then( response => {
+              this.text = response.data.text
+              this.request_id = response.data.id 
             })
 
       this.stream = await navigator.mediaDevices.getUserMedia({
@@ -203,8 +207,7 @@ export default {
       let formData = new FormData();
       var updatedVideo = await fixWebmDuration(video);
       formData.append("video-blob", updatedVideo, "original_video.webm");
-      formData.append('session', 1);//todo
-      formData.append('request', 1);//todo
+      formData.append('request_id', this.request_id);
       formData.append('employee_id', JSON.parse(localStorage.getItem("employee")).id)
       return axiosPrivate.post(`employees/newSession`,
       formData, {
