@@ -2,6 +2,7 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import Home from '@/views/Home.vue'
 import AddEmployee from '@/views/AddEmployee.vue'
+import AddRequest from '@/views/AddRequest.vue'
 import ManageWheel from '@/views/ManageWheel'
 import LoginView from '@/views/LoginView'
 import AnalysisResults from '@/views/AnalysisResults'
@@ -20,6 +21,12 @@ const routes = [
     path: '/AddEmployee',
     name: 'addEmployee',
     component: AddEmployee,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/AddRequest',
+    name: 'addRequest',
+    component: AddRequest,
     meta: {requiresAuth: true}
   },
   {

@@ -31,7 +31,7 @@
             >
                 <v-text-field
                     v-model="text"
-                    :counter="20"
+                    :counter="200"
                     :rules="textRules"
                     label="Text"
                     width="200"
@@ -78,14 +78,10 @@
 
         data: () => ({
             valid: true,
-            name: '',
-            surname: '',
-            email: '',
-            password: '',
-            date: null,
+            text: '',
             textRules: [
                 v => !!v || 'Text is required',
-                v => (v && v.length <= 200) || 'Name must be less than 200 characters',
+                v => (v && v.length <= 500) || 'Name must be less than 500 characters',
             ],
             employer: '',
         }),
@@ -99,11 +95,8 @@
                 if(this.$refs.form.validate()){
 
                     let data = {
-                        name: this.name,
-                        surname: this.surname,
-                        email: this.email,
-                        password: this.password,
-                        birthday: this.date
+                        text: this.text,
+                        employer_id: this.employer
                     }
                     
                     makeCall("POST", process.env.VUE_APP_URL + "/api/employees/newRequest", data,
@@ -114,9 +107,6 @@
 
                                 switch (req.status) {
                                     case 200:
-                                        window.location.href = "index.html";
-                                        break;
-                                    case 201:
                                         alertSuccess.textContent = "Request added successfully!";
                                         alertSuccess.style.display = "block"
                                         break;
