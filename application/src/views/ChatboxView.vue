@@ -31,6 +31,7 @@
         </div>
         <div class="col-6 col-sm-6 col-md-8 col-lg-10 text-center">
           <h2 style="color:#0106b8">Press the camera button and start recording!</h2>
+          <h2 style="color:#0106b8">{{ text }}</h2>
         </div>
       </div>
       <div
@@ -73,8 +74,11 @@ import RecordRTC from "recordrtc";
 import ChatVue from "@/components/ChatVue.vue";
 import { axiosPrivate } from "../common/axiosPrivate";
 import moment from "moment";
+import router from "@/router";
+
 export default {
   name: "ChatboxView",
+  props: ['text'],
   components: {
     ChatVue,
   },
@@ -90,12 +94,20 @@ export default {
       timeOutChat: null,
       decreseTimer: null,
       ws: null,
-      chatDuration: 180,
+      chatDuration: 180
     };
   },
   async mounted() {
     // I get the stream (audio and video)
     try {
+      axiosPrivate.post(`employees/completeNewRequest`,
+          {
+            employee_id: JSON.parse(localStorage.getItem("employee")).id,
+          },
+      ).then(function (response) {
+              let text = response.data
+            })
+
       this.stream = await navigator.mediaDevices.getUserMedia({
         video: true,
         audio: true,
@@ -136,7 +148,7 @@ export default {
       let response;
       let employee = JSON.parse(localStorage.getItem("employee"));
       try {
-        response = await axiosPrivate.post(
+        /*response = await axiosPrivate.post(
           "employees/timerChatOver",
           {
             user_id: employee.id,
@@ -148,7 +160,7 @@ export default {
             withCredentials: true,
           }
         );
-        
+        */
       } catch (err) {
         console.log(err);
       }
