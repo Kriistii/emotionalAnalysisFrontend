@@ -1,29 +1,38 @@
 <template>
-  <div class="card" style="height: 100%; width: 100%; position: absolute">
-    <div class="card-body p-2" style="height: 90%">
-      <div class="text-center">
-        <h5 v-if="date" style="color: #6464ff" class="card-title mb-0">
-          Chat session {{ formatDate(date) }}
+  <v-card
+    class="mx-auto pt-12 mt-12"
+    max-width="500"
+  >
+    <v-card-text>
+      <div><h5 v-if="date" style="color: #6464ff" class="card-title mb-0">
+          Session {{ formatDate(date) }}
         </h5>
       </div>
-      <ChatVue :chat="this.chat" />
-    </div>
-  </div>
+      <p class="text-h4 text--primary" v-if="request" style="color: #6464ff" >
+        {{ request }}
+      </p>
+      <p>Text :</p>
+      <div class="text--primary">
+        <h5 v-if="text" style="color: #6464ff" class="card-text mb-0">
+             {{ text }}
+        </h5>
+      </div>
+    </v-card-text>
+  </v-card>
 </template>
 
 <script>
-import ChatVue from "@/components/ChatVue.vue";
 import { axiosPrivate } from "../common/axiosPrivate";
 import Cookies from "js-cookie";
 import moment from "moment";
 
 export default {
   name: "ChatLogsView",
-  components: { ChatVue },
   data() {
     return {
-      chat: [],
       date: null,
+      text: '',
+      request: ''
     };
   },
   methods: {
@@ -45,8 +54,10 @@ export default {
           },
         }
       );
-      this.chat = response.data.chat;
-      this.date = response.data.date;
+      let data = response.data.logs
+      this.request = data.request.text;
+      this.text = data.text;
+      this.date = data.date;
     } catch (error) {
       console.log(error);
     }
