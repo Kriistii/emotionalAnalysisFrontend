@@ -14,58 +14,53 @@
                     <label for="formControlRange">
                         Happiness
                     </label>
-                    <input type="range" min="0" max="10" value="5" style="background: #FBDE88;" class="form-control-range range-slider" id="myRange1">
+                    <b-form-input id="range-1" class="h" v-model="happiness" type="range" min="0" max="10"></b-form-input>
+                  
                 </div>
-                <div class="col-md-3">
-                    <span id="demo1">0</span>
-                </div>
-            </div>
-            <div class="form-group row">
+                  <div  class="col-md-3">{{ happiness }}</div>
+              </div>
+              <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
                         Sadness
                     </label>
-                    <input type="range" min="0" max="10" value="5" style="background: #CDE3B4;" class="form-control-range range-slider" id="myRange2">
+                    <b-form-input id="range-1" class="s" v-model="sadness" type="range" min="0" max="10"></b-form-input>
+                  
                 </div>
-                <div class="col-md-3">
-                    <span id="demo2">0</span>
-                </div>
-            </div>
-            <div class="form-group row">
+                  <div  class="col-md-3">{{ sadness }}</div>
+              </div>
+              <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
                         Anger
                     </label>
-                    <input type="range" min="0" max="10" value="5" style="background: #ED9B99;" class="form-control-range range-slider" id="myRange3">
+                    <b-form-input id="range-1" class="a" v-model="anger" type="range" min="0" max="10"></b-form-input>
+                  
                 </div>
-                <div class="col-md-3">
-                    <span id="demo3">0</span>
-                </div>
-            </div>
-            <div class="form-group row">
+                  <div  class="col-md-3">{{ anger }}</div>
+              </div>
+              <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
                         Fear
                     </label>
-                    <input type="range" min="0" max="10" value="5" style="background: #AAB1DC;" class="form-control-range range-slider" id="myRange4">
+                    <b-form-input id="range-1" class="f" v-model="fear" type="range" min="0" max="10"></b-form-input>
+                  
                 </div>
-                <div class="col-md-3">
-                    <span id="demo4">0</span>
-                </div>
-            </div>
-            <div class="form-group row">
+                  <div  class="col-md-3">{{ fear }}</div>
+              </div>
+              <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
                         Surprise
                     </label>
-                    <input type="range" min="0" max="10" value="5" style="background: #B7E7EE;" class="form-control-range range-slider" id="myRange5">
+                    <b-form-input id="range-1" class="su" v-model="surprise" type="range" min="0" max="10"></b-form-input>
+                  
                 </div>
-                <div class="col-md-3">
-                    <span id="demo5">0</span>
-                </div>
-            </div>
+                  <div  class="col-md-3">{{ surprise }}</div>
+              </div>
             <div class="float-right">
-                <button type="button" class="btn btn-primary" style="background-color: #0000ff !important; color: #ffff;">Submit</button>
+                <button type="button" @click="submitForm" class="btn btn-primary" style="background-color: #b7b7ea !important; border-color: #b7b7ea; color: white;">Submit</button>
             </div> 
     </form>
       </div>
@@ -82,14 +77,20 @@
     },
     data() {
       return {
-        text: "Describe one of your favorite memories from childhood"
+        text: "",
+        request_id:0,
+        happiness:5,
+        anger:5,
+        sadness:5,
+        fear:5,
+        surprise:5
       };
     },
     methods: {
-      async checkCoins() {
+      async getRequest() {
         try {
-          await axiosPrivate.post(
-            "employees/checkCoins",
+          let response = await axiosPrivate.post(
+            "employees/questionnaireRequest",
             {
               user_id: JSON.parse(localStorage.getItem("employee")).id,
             },
@@ -100,53 +101,86 @@
               },
             }
           );
+          console.log(response)
+          let data = response.data
+          this.text = data.text;
+          this.request_id = data.id;
         } catch (error) {
             console.log(error);
         }
+        
       },
+      async submitForm(){
+      try {
+           await axiosPrivate.post(
+            "employees/fillInQuestionnaire",
+            {
+              employee_id: JSON.parse(localStorage.getItem("employee")).id,
+              request_id : this.request_id,
+              happiness : this.happiness,
+              sadness : this.sadness,
+              anger : this.anger,
+              fear : this.fear,
+              surprise : this.surprise
+            },
+            {
+              headers: {
+                "X-CSRFToken": Cookies.get("csrftoken"),
+                Authorization: "Bearer " + localStorage.getItem("access_token"),
+              },
+            }
+          );
+          this.$router.push("/");
+        } catch (error) {
+            console.log(error);
+        }
+    }
     },
     async mounted() {
-        var slider1 = document.getElementById("myRange1");
-        var output1 = document.getElementById("demo1");
-        output1.innerHTML = slider1.value; 
-        slider1.oninput = function() {
-                output1.innerHTML = this.value;
-                slider1.value = this.value;
-            }
-        var slider2 = document.getElementById("myRange2");
-        var output2 = document.getElementById("demo2");
-        output2.innerHTML = slider2.value; 
-        slider2.oninput = function() {
-                output2.innerHTML = this.value;
-                slider2.value = this.value;
-            }
-        var slider3 = document.getElementById("myRange3");
-        var output3 = document.getElementById("demo3");
-        output3.innerHTML = slider3.value; 
-        slider3.oninput = function() {
-                output3.innerHTML = this.value;
-                slider3.value = this.value;
-            }
-        var slider4 = document.getElementById("myRange4");
-        var output4 = document.getElementById("demo4");
-        output4.innerHTML = slider4.value; 
-        slider4.oninput = function() {
-                output4.innerHTML = this.value;
-                slider4.value = this.value;
-            }
-        var slider5 = document.getElementById("myRange5");
-        var output5 = document.getElementById("demo5");
-        output5.innerHTML = slider5.value; 
-        slider5.oninput = function() {
-                output5.innerHTML = this.value;
-                slider5.value = this.value;
-            }
-      this.checkCoins();
+      this.getRequest();
     },
   };
   </script>
   
   <style scoped>
+  #range-1::-webkit-slider-thumb {
+  background: white;
+  border: 1px #b1aaaa;
+}
+#range-1::-moz-range-track {
+  height: 11px;
+}
+
+.h::-moz-range-track {
+  background: #FBDE88 !important;
+}
+
+.s::-moz-range-track {
+  background: #CDE3B4 !important;
+}
+
+.a::-moz-range-track {
+  background: #ED9B99 !important;
+}
+
+.f::-moz-range-track {
+  background: #AAB1DC !important;
+}
+
+.su::-moz-range-track {
+  background: #B7E7EE !important;
+}
+
+
+#range-1::-moz-range-thumb {
+  background: white;
+  border: 1px solid #b1aaaa;
+}
+
+#range-1::-ms-thumb {
+  background: white;
+  border: 1px solid #b1aaaa;
+}
   .background {
     background-image: url("../assets/bg.jpeg");
     background-repeat: no-repeat;
@@ -169,19 +203,6 @@
   .range-form {
   width: 400px;
   margin: auto;
-  padding: 50px;
-}
-
-.range-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 10px;
-  border-radius: 5px;
-  outline: none;
-  opacity: 0.7;
-  -webkit-transition: .2s;
-  transition: opacity .2s;
 }
 
  </style>
