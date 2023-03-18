@@ -69,7 +69,6 @@
           { title: 'Home', icon: 'mdi-home', href: '/' },
           { title: 'Add Employee', icon: 'mdi-plus', href: 'AddEmployee' },
           { title: 'Add Request', icon: 'mdi-plus', href: 'AddRequest' },
-          { title: 'Manage Wheel', icon: 'mdi-gift', href: 'ManageWheel' },
         ],
         logout: [
           { title: 'Logout', icon: 'mdi-logout'}
