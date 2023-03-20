@@ -1,5 +1,5 @@
 <template>
-  <div class="card" style="height: 100%; width: 100%; position: absolute">
+  <div class="card" style="height: 100%; width: 100%; position: absolute;">
     <div class="card-body p-2" style="height: 90%">
       <div class="row align-items-center">
         <div class="col-6">
@@ -13,12 +13,13 @@
           </v-btn>
         </div>
       </div>
-      <ChatVue />
-      <div class="col-6 col-sm-6 col-md-8 col-lg-10 text-center">
+      <div class="col-12 text-center">
         <h2 style="color:#0106b8">{{ text }}</h2>
        </div>
+      <ChatVue />
+      
     </div>
-    <div class="h-10 align-items-center" style="background: #ffedde">
+    <div class="h-10 align-items-center" style="background: #ffedde;">
       <div
         class="row align-items-center"
         v-if="input.length == 0 && !(recordingVideo || recordingAudio)"

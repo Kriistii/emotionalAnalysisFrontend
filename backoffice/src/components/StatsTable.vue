@@ -4,13 +4,10 @@
         :items="users"
         class="elevation-1"
     >   
-        <template v-slot:[`item.employee__stressed`]= "{ item }">
-            <v-chip
-                :color= "getColor(item.employee__stressed)"
-                dark
-            >
-                {{ item.employee__stressed ? "Yes":"No"  }}
-            </v-chip>
+        <template v-slot:[`item.sessions`]= "{ item }">
+            
+                {{ item.sessions  }}
+  
         </template>
 
         <template v-slot:[`item.details`]= "{ item }">
@@ -38,7 +35,7 @@
             sortable: false,
             value: 'fullname',
           },
-          { text: 'Stressed', value: 'employee__stressed' },
+          { text: 'Number of Sessions', value: 'sessions' },
           { text: 'Last interaction', value: 'lastDate' },
           { text: 'Details', value: 'details'}
         ],

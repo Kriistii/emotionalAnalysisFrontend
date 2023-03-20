@@ -2,7 +2,7 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import ChatboxView from '../views/ChatboxView.vue'
-import FortuneWheelView from '../views/FortuneWheelView.vue'
+import QuestionnaireView from '../views/QuestionnaireView.vue'
 import LoginView from '../views/LoginView.vue'
 import ChatLogsView from '../views/ChatLogsView.vue'
 
@@ -22,9 +22,9 @@ const routes = [
     meta: {requiresAuth: true}
   },
   {
-    path: '/fortunewheel',
-    name: 'fortunewheel',
-    component: FortuneWheelView,
+    path: '/questionnaire',
+    name: 'questionnaire',
+    component: QuestionnaireView,
     meta: {requiresAuth: true}
   },
   {
