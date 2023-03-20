@@ -2,12 +2,18 @@
   <div class="card">
     <div class="card-body justify-content-center p-2">
       <div class="row align-items-center">
-        <div class="col-12">
+        <div class="col-3">
+         
+        </div>
+        <div class="col-3">
           <b-img
               class="rounded mx-auto d-block"
               rounded
               :src="require('../assets/cloudia_chat.png')"
             />
+        </div>
+        <div class="col-3">
+          
         </div>
       </div>
     </div>
