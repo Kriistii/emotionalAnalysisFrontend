@@ -1,21 +1,18 @@
 <template>
-  <div class="card">
-    <div class="card-body justify-content-center p-2">
+  <div class="card mx-auto" style="width: 30rem; height: 30rem;">
+    <div class="card-body justify-content-center" >
       <div class="row align-items-center">
-        <div class="col-3">
-         
-        </div>
-        <div class="col-3">
           <b-img
-              class="rounded mx-auto d-block"
+              class="rounded mx-auto d-block my-auto pt-12"
               rounded
               :src="require('../assets/cloudia_chat.png')"
+              height="300"
+              width="300"
             />
-        </div>
-        <div class="col-3">
-          
-        </div>
       </div>
+    </div>
+    <div class="card-footer" style="background-color: #6464ff;">
+      <h5 class="text-white text-center">Cloudia</h5>
     </div>
   </div>
 </template>
@@ -40,7 +37,6 @@ export default {
 .scrollable {
   overflow-y: auto;
   overflow-x: hidden;
-  background-image: url("../assets/background.png");
   background-size: cover;
 }
 </style>

@@ -1,19 +1,17 @@
 <template>
-  <div class="card" style="height: 100%; width: 100%; position: absolute;">
+  <div class="card" style="height: 100%; width: 100%; position: absolute; background-color: #e9e9f9;">
     <div class="card-body p-2" style="height: 90%">
       <div class="row align-items-center">
         <div class="col-6">
-          <h5 style="color: #6464ff" class="card-title mb-0">Cloudia</h5>
+          <h5 style="color: #6464ff" class="card-title"></h5>
         </div>
         <div class="col-6 text-right">
-          <span @click="timerChatOver">{{ chatDuration }}</span>
-
           <v-btn text color="#6464FF" @click="closeChat">
             <v-icon>mdi-close-circle-outline</v-icon>
           </v-btn>
         </div>
       </div>
-      <div class="col-12 text-center">
+      <div class="col-12 text-center pb-4 mb-4">
         <h2 style="color:#0106b8">{{ text }}</h2>
        </div>
       <ChatVue />
@@ -64,6 +62,39 @@
       >
     </div>
   </div>
+      <b-modal
+            ref="no-requests"
+            hide-footer
+            centered
+            no-close-on-esc
+            no-close-on-backdrop
+            hide-header-close
+          >
+        <div class="d-block">
+          <h5 class="text-info">
+            You have no requests left!
+          </h5>
+        </div>
+        <b-button class="mt-3" variant="outline-info" block @click="hideModalNo">Back to Home</b-button>
+      </b-modal>
+      <b-modal
+            ref="my-modal"
+            hide-footer
+            centered
+            no-close-on-esc
+            no-close-on-backdrop
+            hide-header-close
+          >
+        <div class="d-block">
+          <h5 class="text-success">
+            Your video is 5 minutes long, if you want you can stop here or continue talking!
+          </h5>
+        </div>
+        <div class="row">
+          <b-button class="col cols-6 mt-3 p-auto" variant="outline-success" block @click="hideModal">Continue</b-button>
+          <b-button class="col cols-6 mt-3 p-auto" variant="outline-danger" block @click="hideModalStop">Stop recording</b-button>
+        </div>
+      </b-modal>
   </div>
 </template>
 
@@ -96,7 +127,7 @@ export default {
       timeOutChat: null,
       decreseTimer: null,
       ws: null,
-      chatDuration: 180,
+      chatDuration: null,
       text: '',
       request_id:0
     };
@@ -109,8 +140,13 @@ export default {
             employee_id: JSON.parse(localStorage.getItem("employee")).id,
           },
       ).then( response => {
-              this.text = response.data.text
-              this.request_id = response.data.id 
+              if(response.data == 400){
+                 this.$refs["no-requests"].show();
+              }
+              else{
+                this.text = response.data.text
+                this.request_id = response.data.id 
+              }
             })
 
       this.stream = await navigator.mediaDevices.getUserMedia({
@@ -118,7 +154,7 @@ export default {
         audio: true,
       });
     } catch (error) {
-      //TODO display an error if they don't have video/audio
+      console.log(error)
     }
     let idEmployee = JSON.parse(localStorage.getItem("employee")).id;
 ;
@@ -134,7 +170,7 @@ export default {
   watch: {
     chatDuration: {
       handler(value) {
-        if (value > 0) {
+        if (value > 0 && value != null) {
           if (this.decreseTimer) {
             clearTimeout(this.decreseTimer);
           }
@@ -142,7 +178,9 @@ export default {
             this.chatDuration--;
           }, 1000);
         } else {
-          this.timerChatOver();
+          if (value == 0) {
+            this.timerChatOver();
+          }
         }
       },
       immediate: true, // This ensures the watcher is triggered upon creation
@@ -150,30 +188,18 @@ export default {
   },
   methods: {
     async timerChatOver() {
-      let response;
-      let employee = JSON.parse(localStorage.getItem("employee"));
-      try {
-        /*response = await axiosPrivate.post(
-          "employees/timerChatOver",
-          {
-            user_id: employee.id,
-          },
-          {
-            headers: {
-              "X-CSRFToken": Cookies.get("csrftoken"),
-            },
-            withCredentials: true,
-          }
-        );
-        */
-      } catch (err) {
-        console.log(err);
-      }
-      console.log(response);
+      this.$refs["my-modal"].show();
     },
-    focusArea() {
-      this.$nextTick(() => {
-        this.$refs.inputArea.focus();
+    hideModal() {
+      this.$refs["my-modal"].hide();
+    },
+    hideModalStop() {
+      this.stopRecordingVideo();
+    },
+    hideModalNo() {
+      this.$refs["no-requests"].hide();
+      this.$router.push("/").then(() => {
+        this.$router.go();
       });
     },
     async closeChat() {
@@ -182,7 +208,7 @@ export default {
       });
     },
     async startRecordingVideo() {
-      console.log(data);
+      this.chatDuration = 300
       this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
         type: "video",
         timeSlice: 1000,
@@ -192,6 +218,7 @@ export default {
       this.recordingVideo = true;
     },
     async deleteRecordingVideo() {
+      this.chatDuration = null
       await this.recorderVideo.stopRecording();
       this.recordingVideo = false;
       data = [];
@@ -210,12 +237,21 @@ export default {
       formData.append("video-blob", updatedVideo, "original_video.webm");
       formData.append('request_id', this.request_id);
       formData.append('employee_id', JSON.parse(localStorage.getItem("employee")).id)
-      return axiosPrivate.post(`employees/newSession`,
+      try {
+      axiosPrivate.post(`employees/newSession`,
       formData, {
           headers: {
             'Content-Type': `multipart/form-data`,
           },
-      })
+      }).then( response => {
+        this.$router.push("/").then(() => {
+        this.$router.go();
+      });
+            })
+    } catch (error) {
+      console.log(error)
+    }
+      
   }
   },
 };
@@ -229,5 +265,8 @@ export default {
   50% {
     opacity: 0;
   }
+}
+.card{
+  background-color: "";
 }
 </style>

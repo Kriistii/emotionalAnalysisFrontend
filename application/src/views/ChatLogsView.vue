@@ -1,12 +1,20 @@
 <template>
-  <v-card
-    class="mx-auto pt-12 mt-12"
-    max-width="500"
-  >
+  <div class="background container d-flex align-items-center">
+      <v-card
+        class="mx-auto pt-12 mt-12"
+        max-width="700"
+      >
     <v-card-text>
       <div><h5 v-if="date" style="color: #6464ff" class="card-title mb-0">
           Session {{ formatDate(date) }}
         </h5>
+        <b-img
+              class="rounded mx-auto d-block"
+              rounded
+              :src="require('../assets/cloudia_logs.png')"
+              height="300"
+              width="300"
+            />
       </div>
       <p class="text-h4 text--primary" v-if="request" style="color: #6464ff" >
         {{ request }}
@@ -19,6 +27,8 @@
       </div>
     </v-card-text>
   </v-card>
+  </div>
+ 
 </template>
 
 <script>
@@ -64,3 +74,13 @@ export default {
   },
 };
 </script>
+<style>
+ .background {
+  background-image: url("../assets/log-bg.jpeg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  height: 100%;
+  max-width: 100% !important;
+}
+</style>
