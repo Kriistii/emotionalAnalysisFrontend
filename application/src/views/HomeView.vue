@@ -194,17 +194,9 @@ export default {
         console.log("An error occurred while retrieving token. ", err);
       });
     try {
-      let response = await axiosPrivate.post(
-        "employees/retrieveSessionsEmployee",
-        {
-          user_id: this.employee.id,
-        },
-        {
-          headers: {
-            "X-CSRFToken": Cookies.get("csrftoken"),
-            Authorization: "Bearer " + localStorage.getItem("access_token"),
-          },
-        }
+      let response = await axiosPrivate.get(
+        "employees/getSessions/" +
+          this.employee.id
       );
       this.interactions = response.data.chats;
     } catch (error) {

@@ -64,6 +64,23 @@
             </div> 
     </form>
       </div>
+      <b-modal
+        ref="my-modal"
+        hide-footer
+        centered
+        no-close-on-esc
+        no-close-on-backdrop
+        hide-header-close
+      >
+        <div class="d-block">
+          <h5 class="text-success">
+            Thank you for completing this questionnaire!
+          </h5>
+        </div>
+        <b-button class="mt-3" variant="outline-success" block @click="hideModal"
+          >Go to homepage</b-button
+        >
+      </b-modal>
     </div>
   </template>
   
@@ -92,7 +109,7 @@
           let response = await axiosPrivate.post(
             "employees/questionnaireRequest",
             {
-              user_id: JSON.parse(localStorage.getItem("employee")).id,
+              employee_id: JSON.parse(localStorage.getItem("employee")).id,
             },
             {
               headers: {
@@ -110,6 +127,10 @@
         }
         
       },
+    hideModal() {
+      this.$router.push("/");
+      this.$refs["my-modal"].hide();
+    },
       async submitForm(){
       try {
            await axiosPrivate.post(
@@ -130,7 +151,7 @@
               },
             }
           );
-          this.$router.push("/");
+          this.$refs["my-modal"].show();
         } catch (error) {
             console.log(error);
         }

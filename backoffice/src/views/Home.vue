@@ -16,7 +16,7 @@
             width="80"
           />
   
-          <h2 class="font-weight-bold mb-0">Stress@Work</h2>
+          <h2 class="font-weight-bold mb-0">Emotional Analysis</h2>
         </div>
       </v-app-bar>
   
@@ -27,12 +27,11 @@
           <v-row>
             <v-col md="4">
                 <div id="div-chart">
-                    <p>Stress level</p>
+                    <p>Active Users</p>
                     <canvas id="myChart" width="250" height="250"></canvas>
                     <p>Total: {{ employees }}</p>
                 </div>
                 <p id="errorPar"></p>
-                <button @click="getData">refresh</button>
             </v-col>
             <v-col md="8" class="ml-auto">
               <v-btn v-on:click="setTime('year')" :class="{activeButtonClass: activeButton === 'year'}">This year</v-btn>
@@ -64,7 +63,7 @@
         data() {
             return {
             employees: -1,
-            stressedEmployees: -1,
+            activeEmployees: -1,
             chart: null,
             timespan: 'month',
             activeButton: 'month',
@@ -100,13 +99,13 @@
                                 let data = JSON.parse(message);
 
                                 this.employees = data.numEmployees;
-                                this.stressedEmployees = data.stressedEmployees;
+                                this.activeEmployees = data.activeEmployees;
 
                                 if(this.employees == 0){
                                     document.getElementById("div-chart").style.display = 'none'
                                     document.getElementById("errorPar").textContent = "Data will be shown here!"
                                 }else{
-                                    this.chart.data.datasets[0].data = [this.stressedEmployees, this.employees - this.stressedEmployees]
+                                    this.chart.data.datasets[0].data = [this.activeEmployees, this.employees - this.activeEmployees]
                                     this.chart.update();
                                 }
                             } else {
@@ -122,11 +121,11 @@
 
             const data = {
                 labels: [
-                    'Stressed',
-                    'Not stressed'
+                    'Active',
+                    'Not active'
                 ],
                 datasets: [{
-                    label: 'Employees status',
+                    label: 'User status',
                     data: [],
                     backgroundColor: [
                         'rgb(255, 99, 132)',
@@ -147,7 +146,7 @@
                         },
                         title: {
                             display: false,
-                            text: 'Stress level'
+                            text: 'Active users'
                         }
                     }
                 },

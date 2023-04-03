@@ -32,13 +32,44 @@
           }}
         </h5>
       </div>
-      <div class="text-end p-2">
+      <div class="row col-12 center">
+      <div class="col-3">
+        <h5>TEXT RESULTS</h5>
+        <ul>
+          <li class="h">Happiness: {{this.text.happiness}}</li>
+          <li class="a">Anger: {{this.text.anger}}</li>
+          <li class="f">Fear: {{this.text.fear}}</li>
+          <li class="s">Sadness: {{this.text.sadness}}</li>
+          <li class="su">Surprise: {{this.text.surprise}}</li>
+        </ul> 
+      </div>
+      <div class="col-3">
+          <h5>AUDIO RESULTS</h5>
+          <ul>
+              <li class="h">Happiness: {{this.audio.happiness}}</li>
+              <li class="a">Anger: {{this.audio.anger}}</li>
+              <li class="f">Fear: {{this.audio.fear}}</li>
+              <li class="s">Sadness: {{this.audio.sadness}}</li>
+              <li class="su">Surprise: {{this.audio.surprise}}</li>
+          </ul> 
+      </div>
+      <div class="col-3">
+          <h5>VIDEO RESULTS</h5>
+          <ul>
+              <li class="h">Happiness: {{this.video.happiness}}</li>
+              <li class="a">Anger: {{this.video.anger}}</li>
+              <li class="f">Fear: {{this.video.fear}}</li>
+              <li class="s">Sadness: {{this.video.sadness}}</li>
+              <li class="su">Surprise: {{this.video.surprise}}</li>
+          </ul>
+      </div> 
+  </div>
+      <div class="text-center p-2">
         <v-btn
           class="mb-3"
-          @click="goToLogs"
           style="background-color: #1976d2; color: white"
         >
-          Check conversation
+          Check logs
           <v-icon right dark> mdi-book-open </v-icon>
         </v-btn>
       </div>
@@ -52,6 +83,7 @@
       ></apexchart>
     </div>
   </div>
+  
 </template>
 
 <script>
@@ -70,6 +102,9 @@ export default {
       csvResults: null,
       notifications: false,
       chat_session_id: this.$route.params.chat_session_id, //this is the id from the browser
+      text:null,
+      audio:null,
+      video:null,
       sound: true,
       widgets: false,
       series: [],
@@ -90,12 +125,12 @@ export default {
           },
         },
         colors: [
-          "#c7bf4a",
-          "#2c6bad",
-          "#41bc31",
-          "#ba2727",
-          "#ec9d22",
-          "#f0c09c",
+          '#FBDE88',
+          '#ED9B99',
+          '#AAB1DC',
+          '#CDE3B4',
+          '#B7E7EE',
+
         ],
         dataLabels: {
           enabled: false,
@@ -104,7 +139,7 @@ export default {
           curve: "smooth",
         },
         title: {
-          text: "Emotion analysis",
+          text: "Emotion analysis: Video results",
           align: "left",
         },
         grid: {
@@ -161,6 +196,11 @@ export default {
               this.analysisResult = data.analysis;
               this.employee_info = data.empl_info;
               this.csvResults = data.csv_results;
+              this.text = data.text;
+              this.audio = data.audio;
+              this.video = data.video;
+
+              console.log(data)
               if (this.analysisResult.hasGraph) {
                 this.chartOptions.xaxis.max =
                   this.csvResults.length_conversation;
@@ -238,4 +278,36 @@ function makeCall(method, url, formElement, cback, reset = true) {
   border: 3px solid black;
   padding: 10px;
 }
+ul {
+  list-style: none; /* Remove default bullets */
+}
+
+ul li::before {
+  content: "\2022"; 
+  font-weight: bold; 
+  display: inline-block; 
+  width: 1em; 
+  margin-left: -1em; 
+}
+
+.h::before {
+  color: #FBDE88 !important;
+}
+
+.s::before {
+  color: #CDE3B4 !important;
+}
+
+.a::before {
+  color: #ED9B99 !important;
+}
+
+.f::before {
+  color: #AAB1DC !important;
+}
+
+.su::before  {
+  color: #B7E7EE !important;
+}
+
 </style>
