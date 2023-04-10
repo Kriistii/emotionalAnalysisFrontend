@@ -5,6 +5,7 @@ import ChatboxView from '../views/ChatboxView.vue'
 import QuestionnaireView from '../views/QuestionnaireView.vue'
 import LoginView from '../views/LoginView.vue'
 import ChatLogsView from '../views/ChatLogsView.vue'
+import TASView from '../views/TASView.vue'
 
 Vue.use(VueRouter)
 
@@ -25,6 +26,12 @@ const routes = [
     path: '/questionnaire',
     name: 'questionnaire',
     component: QuestionnaireView,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/tas',
+    name: 'tas',
+    component: TASView,
     meta: {requiresAuth: true}
   },
   {
