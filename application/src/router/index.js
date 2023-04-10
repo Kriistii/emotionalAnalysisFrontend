@@ -35,6 +35,12 @@ const routes = [
     meta: {requiresAuth: true}
   },
   {
+    path: '/first',
+    name: 'first',
+    component: TASView,
+    meta: {requiresAuth: true}
+  },
+  {
     path: '/chatlog/:idChat',
     name: 'chatlogs',
     component: ChatLogsView,
