@@ -121,7 +121,7 @@ export default {
       this.$router.push("/chat");
     },
     goToQuestionnaire() {
-      this.$router.push("/questionnaire");
+      this.$router.push("/tas");
     },
     saveNotificationToken(token) {
       const payload = {
