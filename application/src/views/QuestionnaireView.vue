@@ -105,7 +105,7 @@
     },
     methods: {
       async getRequest() {
-        try {
+        /*try {
           let response = await axiosPrivate.post(
             "employees/questionnaireRequest",
             {
@@ -124,7 +124,8 @@
           this.request_id = data.id;
         } catch (error) {
             console.log(error);
-        }
+        }*/
+      
         
       },
     hideModal() {

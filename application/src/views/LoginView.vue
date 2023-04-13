@@ -75,7 +75,14 @@ export default {
         }
       )
       localStorage.setItem('employee', JSON.stringify(employeeData.data.employee))
-      this.$router.push('/')
+
+      if(employeeData.data.employee.step == 0){
+        this.$router.push('/first')
+      }
+      else{
+        this.$router.push('/')
+      }
+      
       this.$router.go(0)
       } catch (error) {
         console.log(error)

@@ -5,7 +5,13 @@ import ChatboxView from '../views/ChatboxView.vue'
 import QuestionnaireView from '../views/QuestionnaireView.vue'
 import LoginView from '../views/LoginView.vue'
 import ChatLogsView from '../views/ChatLogsView.vue'
-import TASView from '../views/TASView.vue'
+import TASQuestionnaireView from '../views/TASQuestionnaireView.vue'
+import DERSQuestionnaireView from '../views/DERSQuestionnaireView.vue'
+import FirstQuestionnaireView from '../views/FirstQuestionnaireView.vue'
+import BAIQuestionnaireView from '../views/BAIQuestionnaireView.vue'
+import BDIQuestionnaireView from '../views/BDIQuestionnaireView.vue'
+import WashoutView from '../views/WashoutView.vue'
+
 
 Vue.use(VueRouter)
 
@@ -29,15 +35,39 @@ const routes = [
     meta: {requiresAuth: true}
   },
   {
+    path: '/washout',
+    name: 'washout',
+    component: WashoutView,
+    meta: {requiresAuth: true}
+  },
+  {
     path: '/tas',
     name: 'tas',
-    component: TASView,
+    component: TASQuestionnaireView,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/bai',
+    name: 'bai',
+    component: BAIQuestionnaireView,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/bdi',
+    name: 'bdi',
+    component: BDIQuestionnaireView,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/ders',
+    name: 'ders',
+    component: DERSQuestionnaireView,
     meta: {requiresAuth: true}
   },
   {
     path: '/first',
     name: 'first',
-    component: TASView,
+    component: FirstQuestionnaireView,
     meta: {requiresAuth: true}
   },
   {
