@@ -1,11 +1,11 @@
 <template>
   <div class="background container d-flex align-items-center">
     <div class="row align-items-center flex-grow-1">
-      <div
+      <div v-if="step === 5"
         class="col-12 col-lg-4 text-center"
         style="height: fit-content; width: fit-content"
       >
-        <v-btn
+        <v-btn 
           class="p-0"
           color="#E9E9FF"
           text
@@ -18,7 +18,7 @@
           />
         </v-btn>
       </div>
-      <div
+      <div v-if="step === 5"
         class="col-12 col-lg-4 text-center"
         style="height: fit-content; width: fit-content"
       >
@@ -35,7 +35,7 @@
           />
         </v-btn>
       </div>
-      <div
+      <div v-if="step === 1"
         class="col-12 col-lg-4 text-center"
         style="height: fit-content; width: fit-content"
       >
@@ -106,6 +106,7 @@ export default {
   data() {
     return {
       employee: JSON.parse(localStorage.getItem("employee")),
+      step : JSON.parse(localStorage.getItem("step")),
       interactions: [],
     };
   },
@@ -121,7 +122,7 @@ export default {
       this.$router.push("/chat");
     },
     goToQuestionnaire() {
-      this.$router.push("/bai");
+      this.$router.push("/tas");
     },
     saveNotificationToken(token) {
       const payload = {
