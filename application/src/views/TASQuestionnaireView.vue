@@ -11,7 +11,7 @@
           <div class="field-label">{{ question.text }}</div>
           <div class="option-labels-container">
             <label v-for="option in options" :key="option.value" class="option-label">
-              <input type="radio" :name="'question-' + index" :value="option.value" v-model="question.answer">
+              <input type="radio" :name="'question-' + index" :value="option.value" v-model="question.answer" required>
               {{ option.text }}
               <span class="radio-button"></span>
             </label>
@@ -77,9 +77,10 @@ export default {
           Authorization: "Bearer " + localStorage.getItem("access_token"),
         }
       }).then(response => {
-        console.log(response.data);
-        //localStorage.setItem('step', 2)
-        //this.$refs["my-modal"].show();
+        console.log(response);
+        localStorage.setItem('step', 2)
+        this.$router.push('/bdi')
+        window.scrollTo(0, 0)
       })
       .catch(error => {
         console.error(error);

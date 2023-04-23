@@ -11,17 +11,6 @@
                             troppo su ogni affermazione: la prima risposta è spesso la più
                             accurata. Grazie. </h6> 
       </div>
-      <div class="card" style="margin-bottom: 30px;">
-        <h6 class="text-center">
-                            Scoring:
-                sommare i punteggi ottenuti ai 21 item (ogni item ha un punteggio da 0 a 3) - le risposte
-                a e b ottengono lo stesso punteggio (ad esempio 1a e 1b valgono sempre 1).
-                Punteggi 0-13 indicano un’assenza di contenuti depressivi;
-                punteggi compresi tra 14-19: una depressione lieve
-                punteggi 27-29 una depressione di grado moderato;
-                punteggi 30- 63: una depressione di grado severo. 
-        </h6>
-      </div>
       <div class="card">
         <form @submit.prevent="submitForm">
             <h3>Tristezza</h3>
@@ -81,54 +70,54 @@
 
              <h3>Perdita di piacere</h3>
             <div>
-                <input type="radio" id="piacere_0" value="0" v-model="piacere">
+                <input type="radio" id="piacere_0" value="0" v-model="perdita_di_piacere">
                 <label for="piacere_0">Traggo lo stesso piacere di sempre dalle cose che faccio.</label>
             </div>
             <div>
-                <input type="radio" id="piacere_1" value="1" v-model="piacere">
+                <input type="radio" id="piacere_1" value="1" v-model="perdita_di_piacere">
                 <label for="piacere_1">Non traggo più piacere dalle cose come un tempo.</label>
             </div>
             <div>
-                <input type="radio" id="piacere_2" value="2" v-model="piacere">
+                <input type="radio" id="piacere_2" value="2" v-model="perdita_di_piacere">
                 <label for="piacere_2">Traggo molto poco piacere dalle cose che di solito mi divertivano.</label>
             </div>
             <div>
-                <input type="radio" id="piacere_3" value="3" v-model="piacere">
+                <input type="radio" id="piacere_3" value="3" v-model="perdita_di_piacere">
                 <label for="piacere_3">Non riesco a trarre alcun piacere dalle cose che una volta mi piacevano.</label>
             </div>
 
             <h3>Senso di colpa</h3>
             <div>
-            <input type="radio" id="colpa_0" value="0" v-model="sensoColpa">
+            <input type="radio" id="colpa_0" value="0" v-model="senso_di_colpa">
             <label for="colpa_0">Non mi sento particolarmente in colpa</label>
             </div>
             <div>
-            <input type="radio" id="colpa_1" value="1" v-model="sensoColpa">
+            <input type="radio" id="colpa_1" value="1" v-model="senso_di_colpa">
             <label for="colpa_1">Mi sento in colpa per molte cose che ho fatto o che avrei dovuto fare</label>
             </div>
             <div>
-            <input type="radio" id="colpa_2" value="2" v-model="sensoColpa">
+            <input type="radio" id="colpa_2" value="2" v-model="senso_di_colpa">
             <label for="colpa_2">Mi sento molto spesso in colpa</label>
             </div>
             <div>
-            <input type="radio" id="colpa_3" value="3" v-model="sensoColpa">
+            <input type="radio" id="colpa_3" value="3" v-model="senso_di_colpa">
             <label for="colpa_3">Mi sento sempre in colpa</label>
             </div>
             <h3>Sentimenti di punizione</h3>
             <div>
-            <input type="radio" id="punizione_0" value="0" v-model="punizione">
+            <input type="radio" id="punizione_0" value="0" v-model="sentimenti_di_punizione">
             <label for="punizione_0">Non mi sento come se stessi subendo una punizione</label>
             </div>
             <div>
-            <input type="radio" id="punizione_1" value="1" v-model="punizione">
+            <input type="radio" id="punizione_1" value="1" v-model="sentimenti_di_punizione">
             <label for="punizione_1">Sento che potrei essere punito</label>
             </div>
             <div>
-            <input type="radio" id="punizione_2" value="2" v-model="punizione">
+            <input type="radio" id="punizione_2" value="2" v-model="sentimenti_di_punizione">
             <label for="punizione_2">Mi aspetto di essere punito</label>
             </div>
             <div>
-            <input type="radio" id="punizione_3" value="3" v-model="punizione">
+            <input type="radio" id="punizione_3" value="3" v-model="sentimenti_di_punizione">
             <label for="punizione_3">Mi sento come se stessi subendo una punizione</label>
             </div>
             <h3>Autostima</h3>
@@ -167,19 +156,19 @@
             </div>
             <h3>Suicidio</h3>
             <div>
-            <input type="radio" id="su_0" value="0" v-model="su">
+            <input type="radio" id="su_0" value="0" v-model="suicidio">
             <label for="su_0">Non ho alcun pensiero suicida</label>
             </div>
             <div>
-            <input type="radio" id="su_1" value="1" v-model="su">
+            <input type="radio" id="su_1" value="1" v-model="suicidio">
             <label for="su_1">Ho pensieri suicidi ma non li realizzerei</label>
             </div>
             <div>
-            <input type="radio" id="su_2" value="2" v-model="su">
+            <input type="radio" id="su_2" value="2" v-model="suicidio">
             <label for="su_2">Sento che starei meglio se morissi</label>
             </div>
             <div>
-            <input type="radio" id="su_3" value="3" v-model="su">
+            <input type="radio" id="su_3" value="3" v-model="suicidio">
             <label for="su_3">Se mi si presentasse l’occasione, non esiterei ad uccidermi</label>
             </div>
             <h3>Pianto</h3>
@@ -199,7 +188,7 @@
                 <input type="radio" id="pianto_3" value="3" v-model="pianto">
                 <label for="pianto_3">Ho spesso voglia di piangere ma non ci riesco</label>
             </div>
-<h3>Agitazione</h3>
+            <h3>Agitazione</h3>
             <div>
                 <input type="radio" id="agitazione_0" value="0" v-model="agitazione">
                 <label for="agitazione_0">Non mi sento più agitato o teso del solito</label>
@@ -218,19 +207,19 @@
             </div>
             <h3>Perdita di interessi</h3>
             <div>
-                <input type="radio" id="interessi_0" value="0" v-model="interessi">
+                <input type="radio" id="interessi_0" value="0" v-model="perdita_di_interessi">
                 <label for="interessi_0">Non ho perso interesse verso le altre persone o verso le attività</label>
             </div>
             <div>
-                <input type="radio" id="interessi_1" value="1" v-model="interessi">
+                <input type="radio" id="interessi_1" value="1" v-model="perdita_di_interessi">
                 <label for="interessi_1">Sono meno interessato agli altri o alle cose rispetto a prima</label>
             </div>
             <div>
-                <input type="radio" id="interessi_2" value="2" v-model="interessi">
+                <input type="radio" id="interessi_2" value="2" v-model="perdita_di_interessi">
                 <label for="interessi_2">Ho perso la maggior parte dell’interesse verso le altre persone o cose</label>
             </div>
             <div>
-                <input type="radio" id="interessi_3" value="3" v-model="interessi">
+                <input type="radio" id="interessi_3" value="3" v-model="perdita_di_interessi">
                 <label for="interessi_3">Mi risulta difficile interessarmi a qualsiasi cosa</label>
             </div>
             <h3>Indecisione</h3>
@@ -252,36 +241,36 @@
             </div>
             <h3>Senso di inutilità</h3>
             <div>
-            <input type="radio" id="inutilità_0" value="0" v-model="inutilità">
+            <input type="radio" id="inutilità_0" value="0" v-model="senso_di_inutilità">
             <label for="inutilità_0">Non mi sento inutile.</label>
             </div>
             <div>
-            <input type="radio" id="inutilità_1" value="1" v-model="inutilità">
+            <input type="radio" id="inutilità_1" value="1" v-model="senso_di_inutilità">
             <label for="inutilità_1">Non mi sento valido e utile come un tempo.</label>
             </div>
             <div>
-            <input type="radio" id="inutilità_2" value="2" v-model="inutilità">
+            <input type="radio" id="inutilità_2" value="2" v-model="senso_di_inutilità">
             <label for="inutilità_2">Mi sento più inutile delle altre persone.</label>
             </div>
             <div>
-            <input type="radio" id="inutilità_3" value="3" v-model="inutilità">
+            <input type="radio" id="inutilità_3" value="3" v-model="senso_di_inutilità">
             <label for="inutilità_3">Mi sento completamente inutile su qualsiasi cosa.</label>
             </div>
             <h3>Perdita di energia</h3>
             <div>
-            <input type="radio" id="energia_0" value="0" v-model="energia">
+            <input type="radio" id="energia_0" value="0" v-model="perdita_di_energia">
             <label for="energia_0">Ho la stessa energia di sempre.</label>
             </div>
             <div>
-            <input type="radio" id="energia_1" value="1" v-model="energia">
+            <input type="radio" id="energia_1" value="1" v-model="perdita_di_energia">
             <label for="energia_1">Ho meno energia del solito.</label>
             </div>
             <div>
-            <input type="radio" id="energia_2" value="2" v-model="energia">
+            <input type="radio" id="energia_2" value="2" v-model="perdita_di_energia">
             <label for="energia_2">Non ho energia sufficiente per fare la maggior parte delle cose.</label>
             </div>
             <div>
-            <input type="radio" id="energia_3" value="3" v-model="energia">
+            <input type="radio" id="energia_3" value="3" v-model="perdita_di_energia">
             <label for="energia_3">Ho così poca energia che non riesco a fare nulla.</label>
             </div>
             <h3>Sonno</h3>
@@ -290,27 +279,27 @@
             <label for="sonno_0">Non ho notato alcun cambiamento nel mio modo di dormire.</label>
             </div>
             <div>
-            <input type="radio" id="sonno_1a" value="1a" v-model="sonno">
+            <input type="radio" id="sonno_1a" value="1" v-model="sonno">
             <label for="sonno_1a">Dormo un po’ più del solito.</label>
             </div>
             <div>
-            <input type="radio" id="sonno_1b" value="1b" v-model="sonno">
+            <input type="radio" id="sonno_1b" value="2" v-model="sonno">
             <label for="sonno_1b">Dormo un po’ meno del solito.</label>
             </div>
             <div>
-            <input type="radio" id="sonno_2a" value="2a" v-model="sonno">
+            <input type="radio" id="sonno_2a" value="3" v-model="sonno">
             <label for="sonno_2a">Dormo molto più del solito.</label>
             </div>
             <div>
-            <input type="radio" id="sonno_2b" value="2b" v-model="sonno">
+            <input type="radio" id="sonno_2b" value="4" v-model="sonno">
             <label for="sonno_2b">Dormo molto meno del solito.</label>
             </div>
             <div>
-            <input type="radio" id="sonno_3a" value="3a" v-model="sonno">
+            <input type="radio" id="sonno_3a" value="5" v-model="sonno">
             <label for="sonno_3a">Dormo quasi tutto il giorno.</label>
             </div>
             <div>
-            <input type="radio" id="sonno_3b" value="3b" v-model="sonno">
+            <input type="radio" id="sonno_3b" value="6" v-model="sonno">
             <label for="sonno_3b">Mi sveglio 1-2 ore prima e non riesco a riaddormentarmi.</label>
             </div>
             <h3>Appetito</h3>
@@ -319,27 +308,27 @@
             <label for="appetito_0">Non ho notato alcun cambiamento nel mio appetito.</label>
             </div>
             <div>
-            <input type="radio" id="appetito_1a" value="1a" v-model="appetito">
+            <input type="radio" id="appetito_1a" value="1" v-model="appetito">
             <label for="appetito_1a">Il mio appetito è un po’ diminuito rispetto al solito.</label>
             </div>
             <div>
-            <input type="radio" id="appetito_1b" value="1b" v-model="appetito">
+            <input type="radio" id="appetito_1b" value="2" v-model="appetito">
             <label for="appetito_1b">Il mio appetito è un po’ aumentato rispetto al solito.</label>
             </div>
             <div>
-            <input type="radio" id="appetito_2a" value="2a" v-model="appetito">
+            <input type="radio" id="appetito_2a" value="3" v-model="appetito">
             <label for="appetito_2a">Il mio appetito è molto diminuito rispetto al solito.</label>
             </div>
             <div>
-            <input type="radio" id="appetito_2b" value="2b" v-model="appetito">
+            <input type="radio" id="appetito_2b" value="4" v-model="appetito">
             <label for="appetito_2b">Il mio appetito è molto aumentato rispetto al solito.</label>
             </div>
             <div>
-            <input type="radio" id="appetito_3a" value="3a" v-model="appetito">
+            <input type="radio" id="appetito_3a" value="5" v-model="appetito">
             <label for="appetito_3a">Non ho per niente appetito.</label>
             </div>
             <div>
-            <input type="radio" id="appetito_3b" value="3b" v-model="appetito">
+            <input type="radio" id="appetito_3b" value="6" v-model="appetito">
             <label for="appetito_3b">Mangerei in qualsiasi momento.</label>
             </div>
             <h3>Concentrazione</h3>
@@ -376,7 +365,7 @@
             <input type="radio" id="fatica_3" value="3" v-model="fatica">
             <label for="fatica_3">Sono talmente stanco e affaticato che non riesco più a fare nessuna delle cose che facevo prima.</label>
             </div>
-            <h3>sesso</h3>
+            <h3>Sesso</h3>
             <div>
             <input type="radio" id="sesso_0" value="0" v-model="sesso">
             <label for="sesso_0">Non ho notato alcun cambiamento recente nel mio interesse verso il sesso.</label>
@@ -403,30 +392,81 @@
   
   
   <script>
-  import axios from 'axios';
+  import axiosPrivate from 'axios'
   export default {
-      name: "DERSQuestionnaireView",
+      name: "BDIQuestionnaireView",
     data() {
         return {
-        
+          tristezza: 0,
+          pessimismo: 0,
+          fallimento: 0,
+          perdita_di_piacere: 0,
+          senso_di_colpa: 0,
+          sentimenti_di_punizione: 0,
+          autostima: 0,
+          autocritica: 0,
+          suicidio: 0,
+          pianto: 0,
+          agitazione: 0,
+          perdita_di_interessi: 0,
+          indecisione: 0,
+          senso_di_inutilità: 0,
+          perdita_di_energia: 0,
+          sonno: 0,
+          appetito: 0,
+          concentrazione: 0,
+          fatica: 0,
+          sesso: 0,
         }
         },
     methods: {
+      mounted(){
+        window.scrollTo(0, 0)
+      },
       submitForm() {
-      this.$router.push("/ders");
-        const formData = new FormData();
-        this.questions.forEach(question => {
-          formData.append('question', question.answer);
-        });
-        axios.post('https://your-api-url.com/endpoint', formData)
-      .then(response => {
-        // handle success response
-        console.log(response.data);
+        {
+      const formData = new FormData();
+    
+      formData.append( 'question', this.tristezza);
+      formData.append( 'question',this.pessimismo);
+      formData.append( 'question',this.fallimento);
+      formData.append( 'question',this.perdita_di_piacere);
+      formData.append( 'question',this.senso_di_colpa);
+      formData.append( 'question',this.sentimenti_di_punizione);
+      formData.append( 'question',this.autostima);
+      formData.append( 'question',this.autocritica);
+      formData.append( 'question',this.suicidio);
+      formData.append( 'question',this.pianto);
+      formData.append( 'question',this.agitazione);
+      formData.append( 'question',this.perdita_di_interessi);
+      formData.append( 'question',this.indecisione);
+      formData.append( 'question',this.senso_di_inutilità);
+      formData.append( 'question',this.perdita_di_energia);
+      formData.append( 'question',this.sonno);
+      formData.append( 'question',this.appetito);
+      formData.append( 'question',this.concentrazione);
+      formData.append( 'question',this.fatica);
+      formData.append( 'question',this.sesso);
+      formData.append('employee', JSON.parse(localStorage.getItem("employee")).id)
+      axiosPrivate.post('/employees/bdi', 
+        formData
+      ,
+      {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("access_token"),
+        }
+      }).then(response => {
+        console.log(response);
+        localStorage.setItem('step', 3)
+        this.$router.push('/bai')
+        window.scrollTo(0, 0)
       })
       .catch(error => {
-        // handle error response
-        console.log(error.response.data);
+        console.error(error);
+        // handle error response from backend
       });
+    
+    }
       }
     }
   }
