@@ -28,9 +28,9 @@ nello spazio corrispondente a ciascun sintomo.</h6>
   
   
   <script>
-  import axios from 'axios';
+  import axiosPrivate from 'axios';
   export default {
-      name: "DERSQuestionnaireView",
+      name: "BAISQuestionnaireView",
     data() {
       return {
         questions: [
@@ -64,24 +64,32 @@ nello spazio corrispondente a ciascun sintomo.</h6>
       ]
     }
     },
-    methods: {
+    methods: { 
       submitForm() {
-        const formData = new FormData();
-        this.questions.forEach(question => {
-          formData.append('question', question.answer);
-        });
-        axios.post('https://your-api-url.com/endpoint', formData)
-      .then(response => {
-        // handle success response
-        console.log(response.data);
+      const formData = new FormData();
+      this.questions.forEach(question => {
+        formData.append('question', question.answer);
+      });
+      formData.append('employee', JSON.parse(localStorage.getItem("employee")).id)
+      axiosPrivate.post('/employees/bai', 
+        formData
+      ,
+      {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("access_token"),
+        }
+      }).then(response => {
+        console.log(response);
+        localStorage.setItem('step', 4)
+        this.$router.push('/ders')
+        window.scrollTo(0, 0)
       })
       .catch(error => {
-        // handle error response
-        console.log(error.response.data);
+        console.error(error);
+        // handle error response from backend
       });
-      this.$router.push("/bdi");
-      }
     }
+  }
   }
   </script>
   <style scoped>

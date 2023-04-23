@@ -37,7 +37,7 @@
   
   
   <script>
-  import axios from 'axios';
+  import axiosPrivate from 'axios';
   export default {
       name: "DERSQuestionnaireView",
     data() {
@@ -89,21 +89,29 @@
     },
     methods: {
       submitForm() {
-        const formData = new FormData();
-        this.questions.forEach(question => {
-          formData.append('question', question.answer);
-        });
-        axios.post('https://your-api-url.com/endpoint', formData)
-      .then(response => {
-        // handle success response
-        console.log(response.data);
+      const formData = new FormData();
+      this.questions.forEach(question => {
+        formData.append('question', question.answer);
+      });
+      formData.append('employee', JSON.parse(localStorage.getItem("employee")).id)
+      axiosPrivate.post('/employees/ders', 
+        formData
+      ,
+      {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("access_token"),
+        }
+      }).then(response => {
+        console.log(response);
+        localStorage.setItem('step', 5)
+        this.$router.push('/')
+        window.scrollTo(0, 0)
       })
       .catch(error => {
-        // handle error response
-        console.log(error.response.data);
+        console.error(error);
+        // handle error response from backend
       });
-      this.$router.push("/tas");
-      }
+    }
     }
   }
   </script>
