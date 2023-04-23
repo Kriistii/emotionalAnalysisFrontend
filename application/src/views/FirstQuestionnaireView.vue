@@ -1,40 +1,67 @@
 <template>
   <div class="background">
     <div class="card">
+      <h4 class="card-title">Informazioni Generali</h4>
       <form @submit.prevent="submitForm">
         <div class="form-group">
-          <label for="name">Username:</label>
-          <input id="name" v-model="form.name" type="text" class="form-control" required>
-        </div>
-
-        <div class="form-group">
-          <label for="surname">Occupation:</label>
-          <input id="surname" v-model="form.surname" type="text" class="form-control" required>
-        </div>
-
-        <div class="form-group">
-          <label for="birthday">Birthday:</label>
+          <label for="age">Età:</label>
           <div class="d-flex justify-content-center">
-            <input id="birthday" v-model="form.birthday" type="date" class="form-control" required>
+            <input id="age" v-model.number="form.age" type="number" class="form-control" required>
           </div>
+      </div>
+
+      <div class="form-group">
+          <label>Educazione:</label>
+          <select v-model="form.education" class="form-control" required>
+            <option value="" disabled selected>Seleziona Educazione</option>
+            <option value="licenza media">Licenza Media</option>
+            <option value="diploma di istituto superiore">Diploma di Istituto Superiore</option>
+            <option value="laurea triennale">Laurea Triennale</option>
+            <option value="laurea magistrale">Laurea Magistrale</option>
+            <option value="specializzazioni post laurea magistrale">Specializzazioni post laurea magistrale (e.g., Master, Dottorato)</option>
+          </select>
+      </div>
+
+      <div class="form-group">
+          <label>Facoltà:</label>
+          <select  v-model="form.faculty" class="form-control" required >
+            <option value="" disabled selected>Seleziona Facoltà</option>
+            <option value="Economia">Economia</option>
+            <option value="Statistica">Statistica</option>
+            <option value="Giurisprudenza">Giurisprudenza</option>
+            <option value="Medicina">Medicina</option>
+            <option value="Psicologia">Psicologia</option>
+            <option value="Scienze naturali">Scienze naturali</option>
+            <option value="Scienze della formazione">Scienze della formazione</option>
+            <option value="Sociologia">Sociologia</option>
+            <option value="Storia">Storia</option>
+            <option value="Filosofia">Filosofia</option>
+            <option value="Lettere">Lettere</option>
+            <option value="Ingegneria">Ingegneria</option>
+            <option value="Architettura">Architettura</option>
+            <option value="Altro">Altro</option>
+          </select>
         </div>
+
 
         <div class="form-group">
           <label>Gender:</label>
           <div class="d-flex justify-content-between">
             <label for="male">
-              <input id="male" v-model="form.gender" type="radio" value="Male" required> Male
+              <input id="gender" v-model="form.gender" type="radio" value="M" required> Maschio
             </label>
             <label for="female">
-              <input id="female" v-model="form.gender" type="radio" value="Female" required> Female
+              <input id="gender" v-model="form.gender" type="radio" value="F" required> Femmina
             </label>
             <label for="other">
-              <input id="other" v-model="form.gender" type="radio" value="Other" required> Other
+              <input id="gender" v-model="form.gender" type="radio" value="O" required> Altro
             </label>
           </div>
         </div>
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary center" @click="submitForm">Invia</button>
+        </div>
 
-        <button type="submit" class="btn btn-primary">Submit</button>
       </form>
     </div>
 
@@ -48,10 +75,10 @@
     >
       <div class="d-block">
         <h5 class="text-success">
-          Thank you for completing this questionnaire!
+          Grazie per aver completato questo questionario!
         </h5>
       </div>
-      <b-button class="mt-3" variant="outline-success" block @click="hideModal">Go to homepage</b-button>
+      <b-button class="mt-3" variant="outline-success" block @click="hideModal">Homepage</b-button>
     </b-modal>
   </div>
 </template>
@@ -61,45 +88,62 @@ import { axiosPrivate } from "../common/axiosPrivate";
 
 export default {
   data() {
-    return {
-      form: {
-        name: '',
-        surname: '',
-        birthday: '',
-        gender: ''
-      }
-    }
-  },
+  return {
+    form: {
+      gender: '',
+      age: '',
+      education: '',
+      faculty: '',
+    },
+    errors: {
+      gender: '',
+      age: '',
+      education: '',
+      faculty: '',
+    },
+  }
+},
   methods: {
     async mounted() {
-    let employee = JSON.parse(localStorage.getItem("employee"));
-    if(employee.step != 0) {
-      this.router.push('/')
+    let step = JSON.parse(localStorage.getItem("step"));
+    if(step != 0) {
+      this.$router.push('/')
     }
   },
   hideModal() {
+      this.$router.push('/')
       this.$refs["my-modal"].hide();
     },
     submitForm() {
-      axiosPrivate.post('/employees/registrationForm',
-       {'employee' : JSON.parse(localStorage.getItem("employee")).id})
-        .then(response => {
-          console.log(response.data);
-          // handle successful response from backend
-        })
-        .catch(error => {
-          console.error(error);
-          // handle error response from backend
-        });
-      this.$refs["my-modal"].show();
-    }
+  if (this.form.age && this.form.education && this.form.faculty && this.form.gender) {
+    axiosPrivate.post('/employees/registrationForm', {
+        'employee' : JSON.parse(localStorage.getItem("employee")).id,
+        'data' : this.form
+      },
+      {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("access_token"),
+        }
+      })
+      .then(response => {
+        console.log(response.data);
+        localStorage.setItem('step', 1)
+        this.$refs["my-modal"].show();
+      })
+      .catch(error => {
+        console.error(error);
+        // handle error response from backend
+      });
+  } else {
+    alert("Please fill in all fields.");
+  }
+}
   }
 }
 </script>
 
 <style scoped>
 .background {
-  background-color: blue;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -143,5 +187,23 @@ button[type="submit"] {
   border-radius: 5px;
   cursor: pointer;
 }
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 5px 30px 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' width='16' height='16'><path d='M8 12.5l5-7h-10l5 7z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333;
+}
+
 
 </style>
