@@ -121,7 +121,7 @@ export default {
       this.$router.push("/chat");
     },
     goToQuestionnaire() {
-      this.$router.push("/tas");
+      this.$router.push("/bai");
     },
     saveNotificationToken(token) {
       const payload = {
@@ -193,6 +193,20 @@ export default {
       .catch((err) => {
         console.log("An error occurred while retrieving token. ", err);
       });
+      
+      let employeeData = await axiosPrivate.post(
+        process.env.VUE_APP_URL + "/api/employees/retrieveEmployeeInformation",
+        {
+          user_id: this.employee.id
+        },
+        {
+          headers: {
+            "X-CSRFToken": Cookies.get("csrftoken"),
+          },
+          withCredentials: true,
+        }
+      )
+      localStorage.setItem('employee', JSON.stringify(employeeData.data.employee))
     try {
       let response = await axiosPrivate.get(
         "employees/getSessions/" +
