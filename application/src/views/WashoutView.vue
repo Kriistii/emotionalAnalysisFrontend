@@ -1,20 +1,36 @@
 <template>
-    <div class="background">
-      <div class="card">
-        <iframe
-        width="600"
-          height="350"
-          src="https://www.youtube.com/embed/CFtql0yI7v8?autoplay=1&mute=1"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+  <div class="background">
+    <div class="card">
+      <div class="video-container">
+        <video autoplay muted :src="videoPath" type="video/mp4" @ended="redirectToHomePage"></video>
       </div>
     </div>
-  </template>
-  
-  <style scoped>
-  .background {
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      videos: ["video1.mp4", "video2.mp4", "video3.mp4"],
+    };
+  },
+  computed: {
+    videoPath() {
+      const randomIndex = Math.floor(Math.random() * this.videos.length);
+      return require(`@/assets/videos/${this.videos[randomIndex]}`);
+    },
+  },
+  methods: {
+    redirectToHomePage() {
+      this.$router.push('/');
+    },
+  },
+};
+</script>
+
+<style scoped>
+.background {
   background-color: #fff;
   display: flex;
   justify-content: center;
@@ -40,5 +56,10 @@
   width: 100%;
   height: 100%;
 }
-  </style>
-  
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>

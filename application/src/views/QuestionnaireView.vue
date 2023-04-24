@@ -1,8 +1,8 @@
 <template>
     <div class="background container d-flex align-items-center">
-      <div class="div text-center flex-grow-1 ml-10 pl-10">
-        <div class="div text-center flex-grow-1">
-                <p>Rate on a scale 0-10 the emotions you felt during the following request : </p>
+      <div class="card div text-center  mx-auto pl-10 pr-10 pt-10 pb-10">
+        <div class="div text-center">
+                <p>Mentre ripensavi all’episodio quanto ti sei sentito :</p>
             </div>
         <form class="range-form">
             
@@ -12,7 +12,7 @@
             <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
-                        Happiness
+                        Felice
                     </label>
                     <b-form-input id="range-1" class="h" v-model="happiness" type="range" min="0" max="10"></b-form-input>
                   
@@ -22,7 +22,7 @@
               <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
-                        Sadness
+                        Triste
                     </label>
                     <b-form-input id="range-1" class="s" v-model="sadness" type="range" min="0" max="10"></b-form-input>
                   
@@ -32,7 +32,7 @@
               <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
-                        Anger
+                        Arrabiato/a
                     </label>
                     <b-form-input id="range-1" class="a" v-model="anger" type="range" min="0" max="10"></b-form-input>
                   
@@ -42,7 +42,7 @@
               <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
-                        Fear
+                        Spaventato/a
                     </label>
                     <b-form-input id="range-1" class="f" v-model="fear" type="range" min="0" max="10"></b-form-input>
                   
@@ -52,13 +52,22 @@
               <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
-                        Surprise
+                        Sorpreso/a
                     </label>
                     <b-form-input id="range-1" class="su" v-model="surprise" type="range" min="0" max="10"></b-form-input>
                   
                 </div>
                   <div  class="col-md-3">{{ surprise }}</div>
               </div>
+              <b-form-group label="Hai provato qualche altra emozione? Se si, quale e l’intensità" label-for="text-input">
+                <b-form-input id="text-input" v-model="new_emotion"></b-form-input>
+              </b-form-group>
+              <div class="form-group row">
+                <div class="col-md-9">
+                    <b-form-input id="range-1" class="f" v-model="new_emotion_score" type="range" min="0" max="10"></b-form-input>
+                  </div>
+                  <div  class="col-md-3">{{ new_emotion_score }}</div>
+                </div>
             <div class="float-right">
                 <button type="button" @click="submitForm" class="btn btn-primary" style="background-color: #b7b7ea !important; border-color: #b7b7ea; color: white;">Submit</button>
             </div> 
@@ -100,38 +109,13 @@
         anger:5,
         sadness:5,
         fear:5,
-        surprise:5
+        surprise:5,
+        neutrality:5,
+        new_emotion:"",
+        new_emotion_score:5,
       };
     },
     methods: {
-      async getRequest() {
-        /*try {
-          let response = await axiosPrivate.post(
-            "employees/questionnaireRequest",
-            {
-              employee_id: JSON.parse(localStorage.getItem("employee")).id,
-            },
-            {
-              headers: {
-                "X-CSRFToken": Cookies.get("csrftoken"),
-                Authorization: "Bearer " + localStorage.getItem("access_token"),
-              },
-            }
-          );
-          console.log(response)
-          let data = response.data
-          this.text = data.text;
-          this.request_id = data.id;
-        } catch (error) {
-            console.log(error);
-        }*/
-      
-        
-      },
-    hideModal() {
-      this.$router.push("/");
-      this.$refs["my-modal"].hide();
-    },
       async submitForm(){
       try {
            await axiosPrivate.post(
@@ -143,7 +127,10 @@
               sadness : this.sadness,
               anger : this.anger,
               fear : this.fear,
-              surprise : this.surprise
+              surprise : this.surprise,
+              neutrality : this.neutrality,
+              new_emotion : this.new_emotion,
+              new_emotion_score : this.new_emotion_score,
             },
             {
               headers: {
@@ -152,14 +139,12 @@
               },
             }
           );
-          this.$refs["my-modal"].show();
+          this.$router.push('/washout')
+          window.scrollTo(0, 0)
         } catch (error) {
             console.log(error);
         }
     }
-    },
-    async mounted() {
-      this.getRequest();
     },
   };
   </script>
@@ -169,27 +154,37 @@
   background: white;
   border: 1px #b1aaaa;
 }
-#range-1::-moz-range-track {
+
+#range-1::-moz-range-thumb {
+  background: white;
+  border: 1px #b1aaaa;
+}
+
+#range-1::-ms-thumb {
+  background: white;
+  border: 1px #b1aaaa;
+}
+#range-1::-webkit-slider-runnable-track {
   height: 11px;
 }
 
-.h::-moz-range-track {
+.h::-webkit-slider-runnable-track {
   background: #FBDE88 !important;
 }
 
-.s::-moz-range-track {
+.s::-webkit-slider-runnable-track {
   background: #CDE3B4 !important;
 }
 
-.a::-moz-range-track {
+.a::-webkit-slider-runnable-track {
   background: #ED9B99 !important;
 }
 
-.f::-moz-range-track {
+.f::-webkit-slider-runnable-track {
   background: #AAB1DC !important;
 }
 
-.su::-moz-range-track {
+.su::-webkit-slider-runnable-track {
   background: #B7E7EE !important;
 }
 
@@ -212,18 +207,15 @@
     max-width: 100% !important;
     position: absolute;
   }
-  
-  .prova {
-    @media only screen and (max-width: 768px) {
-      width: 400px !important;
-    }
-    @media only screen and (min-width: 992px) {
-      width: 500px !important;
-    }
+
+  .card{
+    max-width: 50% !important;
+    max-height: 95% !important;
   }
+  
 
   .range-form {
-  width: 400px;
+  width: 500px;
   margin: auto;
 }
 

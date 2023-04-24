@@ -30,7 +30,7 @@
           />
         </div>
         <div class="col-6 col-sm-6 col-md-8 col-lg-10 text-center">
-          <h4 style="color:#0106b8">Press the camera button and start recording!</h4>
+          <h4 style="color:#0106b8">Premi l'icona della fotocamera e inizia a registrare!</h4>
         </div>
       </div>
       <div
@@ -154,7 +154,6 @@ export default {
     } catch (error) {
       console.log(error)
     }
-    let idEmployee = JSON.parse(localStorage.getItem("employee")).id;
 ;
 
     if (this.timeOutMessage) {
@@ -242,10 +241,17 @@ export default {
             'Content-Type': `multipart/form-data`,
           },
       }).then( response => {
-        this.$router.push("/").then(() => {
-        this.$router.go();
-      });
-            })
+        
+          let idEmployee = JSON.parse(localStorage.getItem("employee")).id;
+          let session = JSON.parse(localStorage.getItem("session"));    
+          let step = JSON.parse(localStorage.getItem("step"));
+          localStorage.setItem('step', parseInt(step) + 1);
+          if(session == 1 && step == 5){
+            this.$router.push("/firstvas")
+            }
+          else{
+            this.$router.push("/vas")
+          }})
     } catch (error) {
       console.log(error)
     }
@@ -271,4 +277,5 @@ export default {
   display: flex;
   justify-content: center;
 }
+
 </style>
