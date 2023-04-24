@@ -11,7 +11,7 @@
           <div class="field-label">{{ question.text }}</div>
           <div class="option-labels-container">
             <label v-for="option in options" :key="option.value" class="option-label">
-              <input type="radio" :name="'question-' + index" :value="option.value" v-model="question.answer">
+              <input type="radio" :name="'question-' + index" :value="option.value" v-model="question.answer" required>
               {{ option.text }}
               <span class="radio-button"></span>
             </label>
@@ -27,7 +27,7 @@
 
 
 <script>
-import axios from 'axios';
+import axiosPrivate from 'axios';
 export default {
     name: "TASQuestionnaireView",
   data() {
@@ -64,20 +64,28 @@ export default {
   },
   methods: {
     submitForm() {
-      this.$router.push('/')
       const formData = new FormData();
       this.questions.forEach(question => {
         formData.append('question', question.answer);
       });
-      axios.post('https://your-api-url.com/endpoint', formData)
-    .then(response => {
-      // handle success response
-      console.log(response.data);
-    })
-    .catch(error => {
-      // handle error response
-      console.log(error.response.data);
-    });
+      formData.append('employee', JSON.parse(localStorage.getItem("employee")).id)
+      axiosPrivate.post('/employees/tas', 
+        formData
+      ,
+      {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("access_token"),
+        }
+      }).then(response => {
+        console.log(response);
+        localStorage.setItem('step', 2)
+        this.$router.push('/bdi')
+        window.scrollTo(0, 0)
+      })
+      .catch(error => {
+        console.error(error);
+        // handle error response from backend
+      });
     }
   }
 }

@@ -75,7 +75,9 @@ export default {
         }
       )
       localStorage.setItem('employee', JSON.stringify(employeeData.data.employee))
-
+      let employee = JSON.parse(localStorage.getItem('employee'))
+      let step = employee.step
+      localStorage.setItem('step', JSON.stringify(step))
       if(employeeData.data.employee.step == 0){
         this.$router.push('/first')
       }

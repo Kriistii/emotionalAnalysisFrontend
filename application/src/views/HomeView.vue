@@ -1,11 +1,36 @@
 <template>
   <div class="background container d-flex align-items-center">
     <div class="row align-items-center flex-grow-1">
-      <div
+      <div v-if="step >= 5"
+        class="col-12 col-lg-8"
+        style="height: fit-content; width: fit-content"
+      >
+      <div class="card">
+        
+        <h6 class="text-center">
+          Buongiorno e grazie per aver deciso di partecipare a questo esperimento. In questo studio ti verrà chiesto di rievocare degli episodi della tua vita in cui hai provato una determinata emozione. Ti chiediamo di ripensare all’episodio nel dettaglio e provare a riviverlo in maniera vivida, lasciandoti guidare da queste domande:<br>    
+        </h6>
+        <ul>
+        <li>Prova ad immergerti nel ricordo, pensando a dove ti trovi e con chi sei, se senti rumori o odori particolari e a che cosa sta succedendo in quel momento</li>
+        <li>Nel tuo ricordo come ti senti? Quali emozioni provi e che intensità hanno?</li>
+        <li>Cosa ti è passato per la mente durante l’evento che hai ricordato?</li>
+        <li>Durante il ricordo quale è stata la cosa più importante per te? Cosa avresti voluto in quel momento? Come ti sei comportato?</li>
+      </ul> 
+      <h6 class="text-center">
+        Quando sei pronto premi <strong style="color:blue;">"New Chat"</strong> e racconta l’episodio che hai rievocato.
+Se non ti viene in mente un episodio in cui hai provato questa emozione, prova a immaginarne uno in cui pensi che ti sentiresti così.
+<br>Per lo studio abbiamo bisogno di qualche minuto di registrazione. Quando la durata sarà sufficiente comparirà un simbolo sullo schermo. Se vuoi sei libero di continuare a raccontare, altrimenti puoi proseguire con lo step successivo. 
+<br>Facciamo ora una prova!
+
+      </h6>
+        </div>
+       
+      </div>
+      <div v-if="step >= 5"
         class="col-12 col-lg-4 text-center"
         style="height: fit-content; width: fit-content"
       >
-        <v-btn
+        <v-btn 
           class="p-0"
           color="#E9E9FF"
           text
@@ -18,7 +43,7 @@
           />
         </v-btn>
       </div>
-      <div
+      <div v-if="step === 10"
         class="col-12 col-lg-4 text-center"
         style="height: fit-content; width: fit-content"
       >
@@ -35,7 +60,7 @@
           />
         </v-btn>
       </div>
-      <div
+      <div v-if="step < 5"
         class="col-12 col-lg-4 text-center"
         style="height: fit-content; width: fit-content"
       >
@@ -106,6 +131,7 @@ export default {
   data() {
     return {
       employee: JSON.parse(localStorage.getItem("employee")),
+      step : JSON.parse(localStorage.getItem("step")),
       interactions: [],
     };
   },
@@ -121,7 +147,7 @@ export default {
       this.$router.push("/chat");
     },
     goToQuestionnaire() {
-      this.$router.push("/bai");
+      this.$router.push("/tas");
     },
     saveNotificationToken(token) {
       const payload = {
@@ -229,4 +255,12 @@ export default {
   height: 100%;
   max-width: 100% !important;
 }
+.card {
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    max-width: 710px; 
+    padding: 10px;
+    margin-top: 70px;
+  }
 </style>
