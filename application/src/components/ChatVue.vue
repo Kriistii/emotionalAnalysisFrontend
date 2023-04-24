@@ -1,18 +1,11 @@
+
 <template>
-  <div class="card mx-auto" style="width: 30rem; height: 30rem;">
-    <div class="card-body justify-content-center" >
-      <div class="row align-items-center">
-          <b-img
-              class="rounded mx-auto d-block my-auto pt-12"
-              rounded
-              :src="require('../assets/cloudia_chat.png')"
-              height="300"
-              width="300"
-            />
-      </div>
+    <div class="card">
+    <div class="card-image">
+      <img :src="require('../assets/cloudia_chat.png')" alt="Card Image" />
     </div>
-    <div class="card-footer" style="background-color: #6464ff;">
-      <h5 class="text-white text-center">Cloudia</h5>
+    <div class="card-text">
+      <p v-html="text"></p>
     </div>
   </div>
 </template>
@@ -22,8 +15,11 @@ import moment from 'moment';
 export default {
   name: "ChatVue",
   props: {
-    chat: Array,
-  },
+  text: {
+    type: String,
+    required: true
+  }
+},
   methods: {
     formatHours: function (date) {
       console.log(moment(date).format("H:mm:ss"))
@@ -39,4 +35,28 @@ export default {
   overflow-x: hidden;
   background-size: cover;
 }
+.card {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.card-image {
+  flex: 1;
+  margin-right: 40px; /* Increase the right margin to add more space */
+}
+
+.card-image img {
+  max-width: 100%;
+}
+
+.card-text {
+  flex: 2;
+}
+
 </style>

@@ -11,11 +11,9 @@
           </v-btn>
         </div>
       </div>
-      <div class="col-12 text-center pb-4 mb-4">
-        <h2 style="color:#0106b8">{{ text }}</h2>
-       </div>
-      <ChatVue />
-      
+    <div class="card-wrapper">
+      <ChatVue :text=text />
+    </div>
     </div>
     <div class="h-10 align-items-center" style="background: #ffedde;">
       <div
@@ -32,7 +30,7 @@
           />
         </div>
         <div class="col-6 col-sm-6 col-md-8 col-lg-10 text-center">
-          <h2 style="color:#0106b8">Press the camera button and start recording!</h2>
+          <h4 style="color:#0106b8">Press the camera button and start recording!</h4>
         </div>
       </div>
       <div
@@ -268,5 +266,9 @@ export default {
 }
 .card{
   background-color: "";
+}
+.card-wrapper {
+  display: flex;
+  justify-content: center;
 }
 </style>
