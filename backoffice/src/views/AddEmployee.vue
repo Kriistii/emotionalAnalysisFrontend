@@ -29,22 +29,6 @@
                 v-model="valid"
                 lazy-validation
             >
-                <v-text-field
-                    v-model="name"
-                    :counter="20"
-                    :rules="nameRules"
-                    label="Name"
-                    width="200"
-                    required
-                ></v-text-field>
-
-                <v-text-field
-                    v-model="surname"
-                    :counter="20"
-                    :rules="nameRules"
-                    label="Surname"
-                    required
-                ></v-text-field>
 
                 <v-text-field
                     v-model="email"
@@ -60,31 +44,6 @@
                     width="200"
                     required
                 ></v-text-field>
-
-                <v-menu
-                    ref="menu"
-                    v-model="menu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                >
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-text-field
-                            v-model="date"
-                            label="Birthday date"
-                            prepend-icon="mdi-calendar"
-                            readonly
-                            v-bind="attrs"
-                            v-on="on"
-                        ></v-text-field>
-                    </template>
-                    <v-date-picker
-                        v-model="date"
-                        :max="(new Date(Date.now() - (new Date()).getTimezoneOffset() * 60000)).toISOString().substr(0, 10)"
-                        min="1950-01-01"
-                    ></v-date-picker>
-                </v-menu>
 
                 <br>
 
@@ -127,23 +86,12 @@
 
         data: () => ({
             valid: true,
-            name: '',
-            surname: '',
             email: '',
             password: '',
-            date: null,
-            nameRules: [
-                v => !!v || 'Name is required',
-                v => (v && v.length <= 10) || 'Name must be less than 10 characters',
-            ],
             emailRules: [
                 v => !!v || 'E-mail is required',
                 v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
             ],
-            dateRules: [
-                v => !!v || 'Birthday is required',
-            ],
-            menu: false,
             employer: '',
         }),
 
@@ -156,11 +104,8 @@
                 if(this.$refs.form.validate()){
 
                     let data = {
-                        name: this.name,
-                        surname: this.surname,
                         email: this.email,
-                        password: this.password,
-                        birthday: this.date
+                        password: this.password
                     }
                     
                     makeCall("POST", process.env.VUE_APP_URL + "/api/employees/newEmployee", data,

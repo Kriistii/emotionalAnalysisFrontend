@@ -34,12 +34,36 @@
                 <p id="errorPar"></p>
             </v-col>
             <v-col md="8" class="ml-auto">
-              <v-btn v-on:click="setTime('year')" :class="{activeButtonClass: activeButton === 'year'}">This year</v-btn>
-              <v-btn v-on:click="setTime('month')" :class="{activeButtonClass: activeButton === 'month'}">This month</v-btn>
-              <v-btn v-on:click="setTime('week')" :class="{activeButtonClass: activeButton === 'week'}">This week</v-btn>
-              <br><br>
-              <StressSparklineVue :change-timespan="timespan"/>
-            </v-col>
+                <v-row>
+                    <v-col>
+                    <b-button class="text-white" style="width:200px" variant="success" size="lg" block @click="downloadTas">
+                        Download TASS
+                    </b-button>
+                    </v-col>
+                </v-row>
+                <v-row>
+                    <v-col>
+                    <b-button class="text-white" style="width:200px" variant="success" size="lg" block @click="downloadBdi">
+                        Download BDI II
+                    </b-button>
+                    </v-col>
+                </v-row>
+                <v-row>
+                    <v-col>
+                    <b-button class="text-white" style="width:200px" variant="success" size="lg" block @click="downloadBai">
+                        Download  BAI 
+                    </b-button>
+                    </v-col>
+                </v-row>
+                <v-row>
+                    <v-col>
+                    <b-button class="text-white" style="width:200px" variant="success" size="lg" block @click="downloadDers">
+                        Download DERS
+                    </b-button>
+                    </v-col>
+                </v-row>
+                </v-col>
+
           </v-row>
           <v-row class="mt-15">
             <v-col>
@@ -53,9 +77,10 @@
   
 <script>
     import Chart from 'chart.js/auto';
-    import StressSparklineVue from '@/components/StressSparkline.vue';
     import StatsTableVue from '@/components/StatsTable.vue';
     import MenuDrawerVue from '@/components/MenuDrawer.vue';
+    import axios from 'axios';
+    
 
     export default {
         name: 'BackOffice',
@@ -78,12 +103,39 @@
         },
 
         components: {
-            StressSparklineVue,
             StatsTableVue,
             MenuDrawerVue
         },
 
         methods: {
+            downloadDers(){
+                this.downloadExcel('ders')
+            },
+            downloadBdi(){
+                this.downloadExcel('bdi')
+            },
+            downloadBai(){
+                this.downloadExcel('bai')
+            },
+            downloadTas(){
+                this.downloadExcel('tas')
+            },
+            downloadExcel(name) {
+      const url = process.env.VUE_APP_URL + '/api/employees/'+ name +'Download'; // replace with the actual URL of your Django view function
+                axios({
+                    url: url,
+                    method: 'GET',
+                    responseType: 'blob',
+                }).then(response => {
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download', name + '.xlsx');
+                    document.body.appendChild(link);
+                    link.click();
+                }).catch(error => console.log(error));
+                }
+            ,
             setTime(timespan){
                 this.activeButton = timespan;
                 this.timespan = timespan;
@@ -191,4 +243,15 @@
     .activeButtonClass {
         background-color: cornflowerblue!important;
     }
+
+  .b-button {
+    border-radius: 20px;
+    box-shadow: 0px 5px 10px rgba(0,0,0,0.3);
+    font-weight: bold;
+  }
+  .b-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 7px 15px rgba(0,0,0,0.5);
+  }
+
 </style>
