@@ -11,6 +11,7 @@ import FirstQuestionnaireView from '../views/FirstQuestionnaireView.vue'
 import BAIQuestionnaireView from '../views/BAIQuestionnaireView.vue'
 import BDIQuestionnaireView from '../views/BDIQuestionnaireView.vue'
 import WashoutView from '../views/WashoutView.vue'
+import FirstVASQuestionnaireView from '../views/FirstVASQuestionnaireView.vue'
 
 
 Vue.use(VueRouter)
@@ -32,6 +33,12 @@ const routes = [
     path: '/questionnaire',
     name: 'questionnaire',
     component: QuestionnaireView,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/firstvas',
+    name: 'firstvas',
+    component: FirstVASQuestionnaireView,
     meta: {requiresAuth: true}
   },
   {
