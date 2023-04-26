@@ -30,6 +30,23 @@
                 lazy-validation
             >
 
+            <v-text-field
+                    v-model="name"
+                    :counter="20"
+                    :rules="nameRules"
+                    label="Name"
+                    width="200"
+                    required
+                ></v-text-field>
+
+                <v-text-field
+                    v-model="surname"
+                    :counter="20"
+                    :rules="nameRules"
+                    label="Surname"
+                    required
+                ></v-text-field>
+
                 <v-text-field
                     v-model="email"
                     :rules="emailRules"
@@ -86,8 +103,14 @@
 
         data: () => ({
             valid: true,
+            name: '',
+            surname: '',
             email: '',
             password: '',
+            nameRules: [
+                v => !!v || 'Name is required',
+                v => (v && v.length <= 10) || 'Name must be less than 10 characters',
+            ],
             emailRules: [
                 v => !!v || 'E-mail is required',
                 v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
@@ -104,6 +127,8 @@
                 if(this.$refs.form.validate()){
 
                     let data = {
+                        name: this.name,
+                        surname: this.surname,
                         email: this.email,
                         password: this.password
                     }

@@ -88,6 +88,14 @@
         }
     },
     methods: {
+      async mounted() {
+      let step = localStorage.getItem("step");
+      console.log(1)
+      console.log(step)
+      if(step != 4) {
+        this.$router.push('/')
+      }
+  },
       submitForm() {
       const formData = new FormData();
       this.questions.forEach(question => {

@@ -93,7 +93,8 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
               employee_id: JSON.parse(localStorage.getItem("employee")).id,
               first : this.slider1Value,
               second : this.slider2Value,
-              third : this.slider3Value
+              third : this.slider3Value,
+              request_id : this.$route.params.id
             },
         {
           headers: {
@@ -101,7 +102,12 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
           }
         }).then(response => {
           console.log(response);
-          this.$router.push('/questionnaire')
+          this.$router.push({
+                  name: 'questionnaire',
+                  params: {
+                    id: this.$route.params.id
+                  }
+                })
           window.scrollTo(0, 0)
         })
         .catch(error => {

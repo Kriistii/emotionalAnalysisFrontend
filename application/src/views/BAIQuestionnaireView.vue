@@ -65,6 +65,14 @@ nello spazio corrispondente a ciascun sintomo.</h6>
     }
     },
     methods: { 
+      async mounted() {
+      let step = localStorage.getItem("step");
+      console.log(1)
+      console.log(step)
+      if(step != 3) {
+        this.$router.push('/')
+      }
+  },
       submitForm() {
       const formData = new FormData();
       this.questions.forEach(question => {

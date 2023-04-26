@@ -13,7 +13,7 @@
       <v-spacer />
 
       <div v-if="employee" class="ml-md-2 mr-md-5" style="color: #281dff">
-        {{ employee.surname }} {{ employee.name }}
+        {{ employee.username }} 
       </div>
 
       <v-btn v-if="employee" class="ml-md-10" style="color: #B7B7EA" text @click="quit">

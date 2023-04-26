@@ -243,14 +243,25 @@ export default {
       }).then( response => {
         
           let idEmployee = JSON.parse(localStorage.getItem("employee")).id;
-          let session = JSON.parse(localStorage.getItem("session"));    
-          let step = JSON.parse(localStorage.getItem("step"));
+          let session = parseInt(localStorage.getItem("session"));    
+          let step = parseInt(localStorage.getItem("step"));
           localStorage.setItem('step', parseInt(step) + 1);
           if(session == 1 && step == 5){
-            this.$router.push("/firstvas")
+            this.$router.push({
+                  name: 'firstvas',
+                  params: {
+                    id: this.request_id
+                  }
+                })
+
             }
           else{
-            this.$router.push("/vas")
+            this.$router.push({
+                  name: 'vas',
+                  params: {
+                    id: this.request_id
+                  }
+                })
           }})
     } catch (error) {
       console.log(error)

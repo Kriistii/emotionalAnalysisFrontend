@@ -78,7 +78,7 @@
           Grazie per aver completato questo questionario!
         </h5>
       </div>
-      <b-button class="mt-3" variant="outline-success" block @click="hideModal">Homepage</b-button>
+      <b-button class="mt-3" variant="outline-success" block @click="hideModal">Vai alla pagina principale</b-button>
     </b-modal>
   </div>
 </template>
@@ -87,6 +87,7 @@
 import { axiosPrivate } from "../common/axiosPrivate";
 
 export default {
+  name: "FirstQuestionnaireView",
   data() {
   return {
     form: {
@@ -104,11 +105,13 @@ export default {
   }
 },
   methods: {
-    async mounted() {
-    let step = JSON.parse(localStorage.getItem("step"));
-    if(step != 0) {
-      this.$router.push('/')
-    }
+    mounted() {
+      let step = localStorage.getItem("step");
+      console.log(1)
+      console.log(step)
+      if(step != 0) {
+        this.$router.push('/')
+      }
   },
   hideModal() {
       this.$router.push('/')

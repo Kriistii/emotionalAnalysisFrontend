@@ -122,7 +122,7 @@
             "employees/fillInQuestionnaire",
             {
               employee_id: JSON.parse(localStorage.getItem("employee")).id,
-              request_id : this.request_id,
+              request_id : this.$route.params.id,
               happiness : this.happiness,
               sadness : this.sadness,
               anger : this.anger,
