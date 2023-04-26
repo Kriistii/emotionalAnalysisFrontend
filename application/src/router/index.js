@@ -12,6 +12,8 @@ import BAIQuestionnaireView from '../views/BAIQuestionnaireView.vue'
 import BDIQuestionnaireView from '../views/BDIQuestionnaireView.vue'
 import WashoutView from '../views/WashoutView.vue'
 import FirstVASQuestionnaireView from '../views/FirstVASQuestionnaireView.vue'
+import VASQuestionnaireView from '../views/VASQuestionnaireView.vue'
+import PANASQuestionnaireView from '../views/PANASQuestionnaireView.vue'
 
 
 Vue.use(VueRouter)
@@ -30,15 +32,21 @@ const routes = [
     meta: {requiresAuth: true}
   },
   {
-    path: '/questionnaire',
+    path: '/questionnaire/:id',
     name: 'questionnaire',
     component: QuestionnaireView,
     meta: {requiresAuth: true}
   },
   {
-    path: '/firstvas',
+    path: '/firstvas/:id',
     name: 'firstvas',
     component: FirstVASQuestionnaireView,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/vas/:id',
+    name: 'vas',
+    component: VASQuestionnaireView,
     meta: {requiresAuth: true}
   },
   {
@@ -63,6 +71,12 @@ const routes = [
     path: '/bdi',
     name: 'bdi',
     component: BDIQuestionnaireView,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/panas',
+    name: 'panas',
+    component: PANASQuestionnaireView,
     meta: {requiresAuth: true}
   },
   {

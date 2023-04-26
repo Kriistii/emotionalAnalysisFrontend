@@ -420,9 +420,14 @@
         }
         },
     methods: {
-      mounted(){
-        window.scrollTo(0, 0)
-      },
+      async mounted() {
+      let step = localStorage.getItem("step");
+      console.log(1)
+      console.log(step)
+      if(step != 2) {
+        this.$router.push('/')
+      }
+  },
       submitForm() {
         {
       const formData = new FormData();
