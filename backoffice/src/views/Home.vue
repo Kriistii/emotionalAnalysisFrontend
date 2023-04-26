@@ -36,29 +36,29 @@
             <v-col md="8" class="ml-auto">
                 <v-row>
                     <v-col>
-                    <b-button class="text-white" style="width:200px" variant="success" size="lg" block @click="downloadTas">
-                        Download TASS
+                    <b-button class="text-white" style="width:250px" variant="success" size="lg" block @click="downloadTas">
+                        Download TASS<v-icon right dark> mdi-download </v-icon>
                     </b-button>
                     </v-col>
                 </v-row>
                 <v-row>
                     <v-col>
-                    <b-button class="text-white" style="width:200px" variant="success" size="lg" block @click="downloadBdi">
-                        Download BDI II
+                    <b-button class="text-white" style="width:250px" variant="success" size="lg" block @click="downloadBdi">
+                        Download BDI II<v-icon right dark> mdi-download </v-icon>
                     </b-button>
                     </v-col>
                 </v-row>
                 <v-row>
                     <v-col>
-                    <b-button class="text-white" style="width:200px" variant="success" size="lg" block @click="downloadBai">
-                        Download  BAI 
+                    <b-button class="text-white" style="width:250px" variant="success" size="lg" block @click="downloadBai">
+                        Download  BAI <v-icon right dark> mdi-download </v-icon>
                     </b-button>
                     </v-col>
                 </v-row>
                 <v-row>
                     <v-col>
-                    <b-button class="text-white" style="width:200px" variant="success" size="lg" block @click="downloadDers">
-                        Download DERS
+                    <b-button class="text-white" style="width:250px" variant="success" size="lg" block @click="downloadDers">
+                        Download DERS<v-icon right dark> mdi-download </v-icon>
                     </b-button>
                     </v-col>
                 </v-row>

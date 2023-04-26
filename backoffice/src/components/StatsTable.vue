@@ -10,12 +10,17 @@
   
         </template>
 
+        <template v-slot:[`item.download`]= "{ item }">
+          <b-button variant="outline-success" block @click="downloadVas(item.employee__id)">
+                         <v-icon style="color:green"> mdi-download </v-icon>
+                    </b-button>
+        </template>
         <template v-slot:[`item.details`]= "{ item }">
             <v-chip
                 :color= "getColor(item.employee__stressed)"
                 dark
             >
-              <InteractionDialogueVue :set-employee-id="item.employee__id" :employee_name="item.employee__name" :employee_surname="item.employee__surname"/>
+              <InteractionDialogueVue :set-employee-id="item.employee__id" :username="item.username" />
             </v-chip>
         </template>
     
@@ -24,6 +29,7 @@
 
 <script>
   import InteractionDialogueVue from "./InteractionDialog.vue"
+  import axiosPrivate from 'axios';
 
   export default {
     data () {
@@ -33,9 +39,10 @@
             text: 'User',
             align: 'start',
             sortable: false,
-            value: 'fullname',
+            value: 'username',
           },
           { text: 'Number of Sessions', value: 'sessions' },
+          { text: 'VAS', value: 'download'},
           { text: 'Last interaction', value: 'lastDate' },
           { text: 'Details', value: 'details'}
         ],
@@ -78,7 +85,35 @@
         if (stressLevel == true) return 'orange'
         else return 'green'
       },
-
+      downloadVas(employee_id){
+        this.downloadExcel("firstvas", employee_id)
+        this.downloadExcel("vas", employee_id)
+      },
+      downloadExcel(name, employee_id) {
+        console.log(employee_id)
+        const url = process.env.VUE_APP_URL + '/api/employees/'+ name +'Download';
+        try {
+         axiosPrivate.post(url,
+          {
+            'employee_id': employee_id,
+          },
+          {
+            headers: {
+              Authorization: "Bearer " + localStorage.getItem("access_token"),
+            },
+          }
+        ).then(response => {
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download', name + '.xlsx');
+                    document.body.appendChild(link);
+                    link.click();
+                });
+      } catch (error) {
+        this.$refs["my-modal"].show();
+      }
+    } ,
       getData: function() {
         makeCall("GET", process.env.VUE_APP_URL + "/api/employees/getInteractionSummary", null, 
             (req) => {
@@ -89,7 +124,7 @@
                         let data = JSON.parse(message);
 
                         data.forEach(entry => {
-                          entry['fullname'] = entry['employee__name'] + ' ' + entry['employee__surname']
+                          entry['username'] = entry['employee__username'] 
                         });
 
                         data.forEach(element => {

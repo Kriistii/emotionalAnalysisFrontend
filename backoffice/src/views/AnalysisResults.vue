@@ -6,7 +6,7 @@
       </v-btn>
       <v-toolbar-title
         >Interaction {{ FormatDate(this.analysisResult.date) }} -
-        {{ this.employee_info.name }} {{ this.employee_info.surname }}
+        {{ this.employee_info.username }} 
       </v-toolbar-title>
     </v-toolbar>
 
@@ -66,12 +66,17 @@
   </div>
       <div class="text-center p-2">
         <v-btn
-          class="mb-3"
+          class="mb-3 disabled"
           style="background-color: #1976d2; color: white"
         >
-          Check logs
-          <v-icon right dark> mdi-book-open </v-icon>
+          Questionnaire Results
+          <v-icon right dark> mdi-book </v-icon>
         </v-btn>
+        <template>
+        <div class="row col-6 center">
+          <canvas ref="chart"></canvas>
+        </div>
+      </template>
       </div>
     </div>
     <div id="chart" class="center" v-if="this.analysisResult.hasGraph">
@@ -89,6 +94,8 @@
 <script>
 import VueApexCharts from "vue-apexcharts";
 import moment from "moment";
+import axios from 'axios'
+import Chart from 'chart.js/auto';
 
 export default {
   name: "AnalysisResults",
@@ -101,6 +108,7 @@ export default {
       employee_info: null,
       csvResults: null,
       notifications: false,
+      request_id:0,
       chat_session_id: this.$route.params.chat_session_id, //this is the id from the browser
       text:null,
       audio:null,
@@ -199,6 +207,7 @@ export default {
               this.text = data.text;
               this.audio = data.audio;
               this.video = data.video;
+              this.request_id = data.request_id;
 
               console.log(data)
               if (this.analysisResult.hasGraph) {
@@ -230,6 +239,8 @@ export default {
                   },
                 ];
               }
+              
+             this.getHistogramData();
             } else {
               alert("Error, bad request");
             }
@@ -246,10 +257,76 @@ export default {
     goToLogs: function () {
       this.$router.push("/chatLogs/" + this.chat_session_id);
     },
+    getHistogramData(){
+            axios.get( process.env.VUE_APP_URL +
+         `/api/employees/retrieveQuestionnaireData/?employee_id=${this.employee_info.id}&request_id=${this.request_id}`)
+        .then(response => {
+          console.log(response.data)
+          const questionnaire = response.data
+          const labels = ['Happiness', 'Sadness', 'Anger', 'Fear', 'Surprise', 'Neutrality', 'New Emotion']
+          const data = [
+            questionnaire.happiness,
+            questionnaire.sadness,
+            questionnaire.anger,
+            questionnaire.fear,
+            questionnaire.surprise,
+            questionnaire.neutrality,
+            questionnaire.new_emotion_score
+          ]
+          this.createChart(labels, data)
+        })
+        .catch(error => {
+          console.error(error)
+        })
+        },
+      createChart (labels, data) {
+         new Chart(this.$refs.chart, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Scores',
+              data,
+              backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+                'rgba(54, 162, 235, 0.2)',
+                'rgba(255, 206, 86, 0.2)',
+                'rgba(75, 192, 192, 0.2)',
+                'rgba(153, 102, 255, 0.2)',
+                'rgba(255, 159, 64, 0.2)',
+                'rgba(0, 0, 0, 0.2)'
+              ],
+              borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)',
+                'rgba(0, 0, 0, 1)'
+              ],
+              borderWidth: 1
+            }]
+          },
+          options: {
+            scales: {
+              yAxes: [{
+                ticks: {
+                  beginAtZero: true
+                }
+              }]
+            },
+            responsive: true,
+            maintainAspectRatio: false,
+            height: 200,
+            width: 200
+          }
+        })
+      }
   },
 
   components: {
-    apexchart: VueApexCharts,
+    apexchart: VueApexCharts
   },
 };
 
