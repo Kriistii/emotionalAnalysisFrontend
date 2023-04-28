@@ -7,12 +7,11 @@
         </v-btn>
       </template>
       <v-card>
-        <v-card-title>{{ this.employee_name }}'s interactions</v-card-title>
+        <v-card-title>{{ this.username }}'s interactions</v-card-title>
         <v-divider></v-divider>
         <InteractionsTableVue
           :interactions="this.interactions"
-          :name="this.employee_name"
-          :surname="this.employee_surname"
+          :username="this.username"
         />
         <v-divider></v-divider>
         <v-card-actions>
@@ -43,7 +42,7 @@ export default {
     InteractionsTableVue,
   },
 
-  props: ["setEmployeeId", "employee_name", "employee_surname"],
+  props: ["setEmployeeId", "username"],
 
   watch: {
     setEmployeeId: function (newVal) {
