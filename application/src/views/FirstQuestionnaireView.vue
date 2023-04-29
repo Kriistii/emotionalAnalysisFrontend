@@ -7,7 +7,9 @@
           <label for="age">Età:</label>
           <div class="d-flex justify-content-center">
             <input id="age" v-model.number="form.age" type="number" class="form-control" required>
-          </div>
+            
+          </div>     
+          <span class="errors" v-if="errors.age">{{ errors.age }}</span>
       </div>
 
       <div class="form-group">
@@ -20,6 +22,7 @@
             <option value="laurea magistrale">Laurea Magistrale</option>
             <option value="specializzazioni post laurea magistrale">Specializzazioni post laurea magistrale (e.g., Master, Dottorato)</option>
           </select>
+          <span class="errors" v-if="errors.education">{{ errors.education }}</span>
       </div>
 
       <div class="form-group">
@@ -41,6 +44,7 @@
             <option value="Architettura">Architettura</option>
             <option value="Altro">Altro</option>
           </select>
+          <span class="errors" v-if="errors.faculty">{{ errors.faculty }}</span>
         </div>
 
 
@@ -57,6 +61,7 @@
               <input id="gender" v-model="form.gender" type="radio" value="O" required> Altro
             </label>
           </div>
+            <span class="errors" v-if="errors.gender">{{ errors.gender }}</span>
         </div>
         <div class="text-center">
           <button type="submit" class="btn btn-primary center" @click="submitForm">Invia</button>
@@ -96,12 +101,7 @@ export default {
       education: '',
       faculty: '',
     },
-    errors: {
-      gender: '',
-      age: '',
-      education: '',
-      faculty: '',
-    },
+    errors: {},
   }
 },
   methods: {
@@ -113,33 +113,62 @@ export default {
         this.$router.push('/')
       }
   },
+  validateForm() {
+      let isValid = true;
+      this.errors = {};
+
+      if (!this.form.age) {
+        this.errors.age = 'Please enter your age';
+        isValid = false;
+      } else if (this.form.age < 18 || this.form.age > 80) {
+        this.errors.age = 'Age must be between 18 and 80';
+        isValid = false;
+      }
+
+      if (!this.form.education) {
+        this.errors.education = 'Please select your education';
+        isValid = false;
+      }
+
+      if (!this.form.faculty) {
+        this.errors.faculty = 'Please select your faculty';
+        isValid = false;
+      }
+
+      if (!this.form.gender) {
+        this.errors.gender = 'Please select your gender';
+        isValid = false;
+      }
+
+      return isValid;
+    },
   hideModal() {
       this.$router.push('/')
       this.$refs["my-modal"].hide();
     },
     submitForm() {
-  if (this.form.age && this.form.education && this.form.faculty && this.form.gender) {
-    axiosPrivate.post('/employees/registrationForm', {
-        'employee' : JSON.parse(localStorage.getItem("employee")).id,
-        'data' : this.form
-      },
-      {
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("access_token"),
-        }
-      })
-      .then(response => {
-        console.log(response.data);
-        localStorage.setItem('step', 1)
-        this.$refs["my-modal"].show();
-      })
-      .catch(error => {
-        console.error(error);
-        // handle error response from backend
-      });
-  } else {
-    alert("Please fill in all fields.");
-  }
+      if(this.validateForm()){
+        if (this.form.age && this.form.education && this.form.faculty && this.form.gender) {
+          axiosPrivate.post('/employees/registrationForm', {
+              'employee' : JSON.parse(localStorage.getItem("employee")).id,
+              'data' : this.form
+            },
+            {
+              headers: {
+                Authorization: "Bearer " + localStorage.getItem("access_token"),
+              }
+            })
+            .then(response => {
+              console.log(response.data);
+              localStorage.setItem('step', 1)
+              this.$refs["my-modal"].show();
+            })
+            .catch(error => {
+              console.error(error);
+              alert(error);
+            });
+        } 
+      }
 }
   }
 }
@@ -207,6 +236,9 @@ select {
   font-weight: 400;
   color: #333;
 }
-
+.errors {
+  color: red;
+  background-color: white;
+}
 
 </style>

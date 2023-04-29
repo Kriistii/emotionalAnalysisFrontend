@@ -7,7 +7,7 @@
     </div>
     <div class="card">
       <form>
-        <div v-for="(question, index) in questions" :key="index" class="question-container">
+        <div v-for="(question, index) in questions" :key="index" class="question-container" :data-question="question.text">
           <div class="field-label">{{ question.text }}</div>
           <div class="option-labels-container">
             <label v-for="option in options" :key="option.value" class="option-label">
@@ -24,7 +24,6 @@
     </div>
   </div>
 </template>
-
 
 <script>
 import axiosPrivate from 'axios';
@@ -62,16 +61,36 @@ export default {
         { text: 'sono completamente d’accordo', value: 5 }]
       }
   },
-  methods: {
-    async mounted() {
+  mounted() {
       let step = localStorage.getItem("step");
-      console.log(1)
-      console.log(step)
       if(step != 1) {
         this.$router.push('/')
       }
   },
+  methods: {
     submitForm() {
+      let incompleteQuestions = [];
+      this.questions.forEach(question => {
+        if (!question.answer) {
+          incompleteQuestions.push(question);
+        }
+      });
+
+      if (incompleteQuestions.length > 0) {
+        // display error message and highlight missing questions in red
+        alert('Please complete all questions in red.');
+
+        incompleteQuestions.forEach(question => {
+          const questionContainer = document.querySelector(`[data-question="${question.text}"]`);
+          if (questionContainer) {
+            questionContainer.classList.add('missing-answer');
+          }
+        });
+        window.scrollTo(0, 0)
+        return;
+      }
+
+      // all questions are answered, submit the form
       const formData = new FormData();
       this.questions.forEach(question => {
         formData.append('question', question.answer);
@@ -92,9 +111,10 @@ export default {
       })
       .catch(error => {
         console.error(error);
+        alert(error)
         // handle error response from backend
       });
-    }
+}
   }
 }
 </script>
@@ -172,6 +192,11 @@ input[type="radio"] {
 
 input[type="radio"]:checked {
   background-color: #b7b7ea;
+}
+
+
+.question-container.missing-answer .field-label {
+  color: red;
 }
 
 
