@@ -8,15 +8,15 @@ nello spazio corrispondente a ciascun sintomo.</h6>
       </div>
       <div class="card">
         <form>
-          <div v-for="(question, index) in questions" :key="index" class="question-container">
+          <div v-for="(question, index) in questions" :key="index" class="question-container" :data-question="question.text">
             <div class="field-label">{{ question.text }}</div>
-            <div class="option-labels-container">
-              <label v-for="option in options" :key="option.value" class="option-label">
-                <input type="radio" :name="'question-' + index" :value="option.value" v-model="question.answer">
-                {{ option.text }}
-                <span class="radio-button"></span>
-              </label>
-            </div>
+              <div class="option-labels-container">
+                <label v-for="option in options" :key="option.value" class="option-label">
+                  <input type="radio" :name="'question-' + index" :value="option.value" v-model="question.answer" required>
+                  {{ option.text }}
+                  <span class="radio-button"></span>
+                </label>
+              </div>
           </div>
           <div class=" pb-4 mb-4" style="text-align:center">
                   <button type="button" @click="submitForm" class="btn btn-primary" style="background-color: #b7b7ea !important; border-color: #b7b7ea; color: white;">Submit</button>
@@ -64,16 +64,35 @@ nello spazio corrispondente a ciascun sintomo.</h6>
       ]
     }
     },
-    methods: { 
-      async mounted() {
-      let step = localStorage.getItem("step");
-      console.log(1)
-      console.log(step)
+    async mounted() {
+      let step = localStorage.getItem("step")
       if(step != 3) {
         this.$router.push('/')
       }
   },
+    methods: { 
+      
       submitForm() {
+        let incompleteQuestions = [];
+      this.questions.forEach(question => {
+        if (!question.answer) {
+          incompleteQuestions.push(question);
+        }
+      });
+
+      if (incompleteQuestions.length > 0) {
+        // display error message and highlight missing questions in red
+        alert('Please complete all questions in red.');
+
+        incompleteQuestions.forEach(question => {
+          const questionContainer = document.querySelector(`[data-question="${question.text}"]`);
+          if (questionContainer) {
+            questionContainer.classList.add('missing-answer');
+          }
+        });
+        window.scrollTo(0, 0)
+        return;
+      }
       const formData = new FormData();
       this.questions.forEach(question => {
         formData.append('question', question.answer);
@@ -176,7 +195,9 @@ nello spazio corrispondente a ciascun sintomo.</h6>
     background-color: #b7b7ea;
   }
   
-  
+  .question-container.missing-answer .field-label {
+  color: red;
+}
   
   </style>
   
