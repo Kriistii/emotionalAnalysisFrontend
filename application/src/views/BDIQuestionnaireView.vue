@@ -13,7 +13,10 @@
       </div>
       <div class="card">
         <form @submit.prevent="submitForm">
-            <h3>Tristezza</h3>
+            <div v-if="error" style="color: red;">
+              {{ error.message }}
+            </div>
+            <h3 :style="{ color: error && error.question === 'tristezza' ? 'red' : 'inherit' }">Tristezza</h3>
             <div>
                 <input type="radio" id="tristezza_0" value="0" v-model="tristezza">
                 <label for="tristezza_0">Non mi sento triste</label>
@@ -30,8 +33,7 @@
                 <input type="radio" id="tristezza_3" value="3" v-model="tristezza">
                 <label for="tristezza_3">Mi sento così triste o infelice da non poterlo sopportare</label>
             </div>
-        
-            <h3>Pessimismo</h3>
+            <h3 :style="{ color: error && error.question === 'pessimismo' ? 'red' : 'inherit' }">Pessimismo</h3>
             <div>
                 <input type="radio" id="pessimismo_0" value="0" v-model="pessimismo">
                 <label for="pessimismo_0">Non sono scoraggiato riguardo al mio futuro</label>
@@ -49,7 +51,7 @@
                 <label for="pessimismo_3">Sento che il mio futuro è senza speranza e che continuerà a peggiorare</label>
             </div>
         
-            <h3>Fallimento</h3>
+            <h3 :style="{ color: error && error.question === 'fallimento' ? 'red' : 'inherit' }">Fallimento</h3>
             <div>
                 <input type="radio" id="fallimento_0" value="0" v-model="fallimento">
                 <label for="fallimento_0">Non mi sento un fallito</label>
@@ -64,11 +66,10 @@
             </div>
             <div>
                 <input type="radio" id="fallimento_3" value="3" v-model="fallimento">
-                <label for="fallimento_3"><input type="radio" name="fallimento" id="fallimento_3" value="3" required>
-                    </label>
+                <label for="fallimento_3">
+                  Ho la sensazione di essere un fallimento totale come persona.</label>
             </div>
-
-             <h3>Perdita di piacere</h3>
+             <h3 :style="{ color: error && error.question === 'perdita_di_piacere' ? 'red' : 'inherit' }">Perdita di piacere</h3>
             <div>
                 <input type="radio" id="piacere_0" value="0" v-model="perdita_di_piacere">
                 <label for="piacere_0">Traggo lo stesso piacere di sempre dalle cose che faccio.</label>
@@ -86,7 +87,7 @@
                 <label for="piacere_3">Non riesco a trarre alcun piacere dalle cose che una volta mi piacevano.</label>
             </div>
 
-            <h3>Senso di colpa</h3>
+            <h3 :style="{ color: error && error.question === 'senso_di_colpa' ? 'red' : 'inherit' }">Senso di colpa</h3>
             <div>
             <input type="radio" id="colpa_0" value="0" v-model="senso_di_colpa">
             <label for="colpa_0">Non mi sento particolarmente in colpa</label>
@@ -103,7 +104,7 @@
             <input type="radio" id="colpa_3" value="3" v-model="senso_di_colpa">
             <label for="colpa_3">Mi sento sempre in colpa</label>
             </div>
-            <h3>Sentimenti di punizione</h3>
+            <h3 :style="{ color: error && error.question === 'sentimenti_di_punizione' ? 'red' : 'inherit' }">Sentimenti di punizione</h3>
             <div>
             <input type="radio" id="punizione_0" value="0" v-model="sentimenti_di_punizione">
             <label for="punizione_0">Non mi sento come se stessi subendo una punizione</label>
@@ -120,7 +121,7 @@
             <input type="radio" id="punizione_3" value="3" v-model="sentimenti_di_punizione">
             <label for="punizione_3">Mi sento come se stessi subendo una punizione</label>
             </div>
-            <h3>Autostima</h3>
+            <h3 :style="{ color: error && error.question === 'autostima' ? 'red' : 'inherit' }">Autostima</h3>
             <div>
                 <input type="radio" id="autostima_0" value="0" v-model="autostima">
                 <label for="autostima_0">Considero me stesso come ho sempre fatto</label>
@@ -137,7 +138,7 @@
                 <input type="radio" id="autostima_3" value="3" v-model="autostima">
                 <label for="autostima_3">Mi detesto</label>
             </div>
-            <h3>Autocritica</h3>
+            <h3 :style="{ color: error && error.question === 'autocritica' ? 'red' : 'inherit' }">Autocritica</h3>
             <div>
                 <input type="radio" id="autocritica_0" value="0" v-model="autocritica">
                 <label for="autocritica_0">Non mi critico né mi biasimo più del solito</label>
@@ -154,7 +155,7 @@
                 <input type="radio" id="autocritica_3" value="3" v-model="autocritica">
                 <label for="autocritica_3">Mi biasimo per ogni cosa brutta che mi accade</label>
             </div>
-            <h3>Suicidio</h3>
+            <h3 :style="{ color: error && error.question === 'suicidio' ? 'red' : 'inherit' }">Suicidio</h3>
             <div>
             <input type="radio" id="su_0" value="0" v-model="suicidio">
             <label for="su_0">Non ho alcun pensiero suicida</label>
@@ -171,7 +172,7 @@
             <input type="radio" id="su_3" value="3" v-model="suicidio">
             <label for="su_3">Se mi si presentasse l’occasione, non esiterei ad uccidermi</label>
             </div>
-            <h3>Pianto</h3>
+            <h3 :style="{ color: error && error.question === 'pianto' ? 'red' : 'inherit' }">Pianto</h3>
             <div>
                 <input type="radio" id="pianto_0" value="0" v-model="pianto">
                 <label for="pianto_0">Non piango più del solito</label>
@@ -188,7 +189,7 @@
                 <input type="radio" id="pianto_3" value="3" v-model="pianto">
                 <label for="pianto_3">Ho spesso voglia di piangere ma non ci riesco</label>
             </div>
-            <h3>Agitazione</h3>
+            <h3 :style="{ color: error && error.question === 'agitazione' ? 'red' : 'inherit' }">Agitazione</h3>
             <div>
                 <input type="radio" id="agitazione_0" value="0" v-model="agitazione">
                 <label for="agitazione_0">Non mi sento più agitato o teso del solito</label>
@@ -205,7 +206,7 @@
                 <input type="radio" id="agitazione_3" value="3" v-model="agitazione">
                 <label for="agitazione_3">Sono così nervoso o agitato che devo continuare a muovermi o fare qualcosa</label>
             </div>
-            <h3>Perdita di interessi</h3>
+            <h3 :style="{ color: error && error.question === 'perdita_di_interessi' ? 'red' : 'inherit' }">Perdita di interessi</h3>
             <div>
                 <input type="radio" id="interessi_0" value="0" v-model="perdita_di_interessi">
                 <label for="interessi_0">Non ho perso interesse verso le altre persone o verso le attività</label>
@@ -222,7 +223,7 @@
                 <input type="radio" id="interessi_3" value="3" v-model="perdita_di_interessi">
                 <label for="interessi_3">Mi risulta difficile interessarmi a qualsiasi cosa</label>
             </div>
-            <h3>Indecisione</h3>
+            <h3 :style="{ color: error && error.question === 'indecisione' ? 'red' : 'inherit' }">Indecisione</h3>
             <div>
             <input type="radio" id="indecisione_0" value="0" v-model="indecisione">
             <label for="indecisione_0">Prendo decisioni come sempre.</label>
@@ -239,7 +240,7 @@
             <input type="radio" id="indecisione_3" value="3" v-model="indecisione">
             <label for="indecisione_3">Non riesco a prendere nessuna decisione.</label>
             </div>
-            <h3>Senso di inutilità</h3>
+            <h3 :style="{ color: error && error.question === 'senso_di_inutilità' ? 'red' : 'inherit' }">Senso di inutilità</h3>
             <div>
             <input type="radio" id="inutilità_0" value="0" v-model="senso_di_inutilità">
             <label for="inutilità_0">Non mi sento inutile.</label>
@@ -256,7 +257,7 @@
             <input type="radio" id="inutilità_3" value="3" v-model="senso_di_inutilità">
             <label for="inutilità_3">Mi sento completamente inutile su qualsiasi cosa.</label>
             </div>
-            <h3>Perdita di energia</h3>
+            <h3 :style="{ color: error && error.question === 'perdita_di_energia' ? 'red' : 'inherit' }">Perdita di energia</h3>
             <div>
             <input type="radio" id="energia_0" value="0" v-model="perdita_di_energia">
             <label for="energia_0">Ho la stessa energia di sempre.</label>
@@ -273,7 +274,7 @@
             <input type="radio" id="energia_3" value="3" v-model="perdita_di_energia">
             <label for="energia_3">Ho così poca energia che non riesco a fare nulla.</label>
             </div>
-            <h3>Sonno</h3>
+            <h3 :style="{ color: error && error.question === 'sonno' ? 'red' : 'inherit' }">Sonno</h3>
             <div>
             <input type="radio" id="sonno_0" value="0" v-model="sonno">
             <label for="sonno_0">Non ho notato alcun cambiamento nel mio modo di dormire.</label>
@@ -302,7 +303,7 @@
             <input type="radio" id="sonno_3b" value="6" v-model="sonno">
             <label for="sonno_3b">Mi sveglio 1-2 ore prima e non riesco a riaddormentarmi.</label>
             </div>
-            <h3>Appetito</h3>
+            <h3 :style="{ color: error && error.question === 'appetito' ? 'red' : 'inherit' }">Appetito</h3>
             <div>
             <input type="radio" id="appetito_0" value="0" v-model="appetito">
             <label for="appetito_0">Non ho notato alcun cambiamento nel mio appetito.</label>
@@ -331,7 +332,7 @@
             <input type="radio" id="appetito_3b" value="6" v-model="appetito">
             <label for="appetito_3b">Mangerei in qualsiasi momento.</label>
             </div>
-            <h3>Concentrazione</h3>
+            <h3 :style="{ color: error && error.question === 'concentrazione' ? 'red' : 'inherit' }">Concentrazione</h3>
             <div>
             <input type="radio" id="concentrazione_0" value="0" v-model="concentrazione">
             <label for="concentrazione_0">Riesco a concentrarmi come sempre.</label>
@@ -348,7 +349,7 @@
             <input type="radio" id="concentrazione_3" value="3" v-model="concentrazione">
             <label for="concentrazione_3">Non riesco a concentrarmi su nulla.</label>
             </div>
-            <h3>Fatica</h3>
+            <h3 :style="{ color: error && error.question === 'fatica' ? 'red' : 'inherit' }">Fatica</h3>
             <div>
             <input type="radio" id="fatica_0" value="0" v-model="fatica">
             <label for="fatica_0">Non sono più stanco o affaticato del solito.</label>
@@ -365,7 +366,7 @@
             <input type="radio" id="fatica_3" value="3" v-model="fatica">
             <label for="fatica_3">Sono talmente stanco e affaticato che non riesco più a fare nessuna delle cose che facevo prima.</label>
             </div>
-            <h3>Sesso</h3>
+            <h3 :style="{ color: error && error.question === 'sesso' ? 'red' : 'inherit' }">Sesso</h3>
             <div>
             <input type="radio" id="sesso_0" value="0" v-model="sesso">
             <label for="sesso_0">Non ho notato alcun cambiamento recente nel mio interesse verso il sesso.</label>
@@ -397,83 +398,137 @@
       name: "BDIQuestionnaireView",
     data() {
         return {
-          tristezza: 0,
-          pessimismo: 0,
-          fallimento: 0,
-          perdita_di_piacere: 0,
-          senso_di_colpa: 0,
-          sentimenti_di_punizione: 0,
-          autostima: 0,
-          autocritica: 0,
-          suicidio: 0,
-          pianto: 0,
-          agitazione: 0,
-          perdita_di_interessi: 0,
-          indecisione: 0,
-          senso_di_inutilità: 0,
-          perdita_di_energia: 0,
-          sonno: 0,
-          appetito: 0,
-          concentrazione: 0,
-          fatica: 0,
-          sesso: 0,
+          tristezza: null,
+          pessimismo: null,
+          fallimento: null,
+          perdita_di_piacere: null,
+          senso_di_colpa: null,
+          sentimenti_di_punizione: null,
+          autostima: null,
+          autocritica: null,
+          suicidio: null,
+          pianto: null,
+          agitazione: null,
+          perdita_di_interessi: null,
+          indecisione: null,
+          senso_di_inutilità: null,
+          perdita_di_energia: null,
+          sonno: null,
+          appetito: null,
+          concentrazione: null,
+          fatica: null,
+          sesso: null,
+          error: null,
         }
         },
+        async mounted() {
+          let step = localStorage.getItem("step")
+          if(step != 2) {
+            this.$router.push('/')
+          }
+      },
     methods: {
-      async mounted() {
-      let step = localStorage.getItem("step");
-      console.log(1)
-      console.log(step)
-      if(step != 2) {
-        this.$router.push('/')
-      }
-  },
+      scrollToTop() {
+      window.scrollTo(0, 0);
+    },
       submitForm() {
         {
-      const formData = new FormData();
+          if (
+          !this.tristezza ||
+          !this.pessimismo ||
+          !this.fallimento ||
+          !this.perdita_di_piacere ||
+          !this.senso_di_colpa ||
+          !this.sentimenti_di_punizione ||
+          !this.autostima ||
+          !this.autocritica ||
+          !this.suicidio ||
+          !this.pianto ||
+          !this.agitazione ||
+          !this.perdita_di_interessi ||
+          !this.indecisione ||
+          !this.senso_di_inutilità ||
+          !this.perdita_di_energia ||
+          !this.sonno ||
+          !this.appetito ||
+          !this.concentrazione ||
+          !this.fatica ||
+          !this.sesso
+          ) {
+            this.error = {
+              message: 'Please complete all questions.',
+              question: !this.tristezza ? 'tristezza' :
+                        !this.pessimismo ? 'pessimismo' :
+                        !this.fallimento ? 'fallimento' :
+                        !this.perdita_di_piacere ? 'perdita_di_piacere' :
+                        !this.senso_di_colpa ? 'senso_di_colpa' :
+                        !this.sentimenti_di_punizione ? 'sentimenti_di_punizione' :
+                        !this.autostima ? 'autostima' :
+                        !this.autocritica ? 'autocritica' :
+                        !this.suicidio ? 'suicidio' :
+                        !this.pianto ? 'pianto' :
+                        !this.agitazione ? 'agitazione' :
+                        !this.perdita_di_interessi ? 'perdita_di_interessi' :
+                        !this.indecisione ? 'indecisione' :
+                        !this.senso_di_inutilità ? 'senso_di_inutilità' :
+                        !this.perdita_di_energia ? 'perdita_di_energia' :
+                        !this.sonno ? 'sonno' :
+                        !this.appetito ? 'appetito' :
+                        !this.concentrazione ? 'concentrazione' :
+                        !this.fatica ? 'fatica' :
+                        !this.sesso ? 'sesso' :
+                        null
+            };
+            this.scrollToTop();
+            console.log(this.error);
+            return;
+          }
+          this.error = null;
+          const formData = new FormData();
     
-      formData.append( 'question', this.tristezza);
-      formData.append( 'question',this.pessimismo);
-      formData.append( 'question',this.fallimento);
-      formData.append( 'question',this.perdita_di_piacere);
-      formData.append( 'question',this.senso_di_colpa);
-      formData.append( 'question',this.sentimenti_di_punizione);
-      formData.append( 'question',this.autostima);
-      formData.append( 'question',this.autocritica);
-      formData.append( 'question',this.suicidio);
-      formData.append( 'question',this.pianto);
-      formData.append( 'question',this.agitazione);
-      formData.append( 'question',this.perdita_di_interessi);
-      formData.append( 'question',this.indecisione);
-      formData.append( 'question',this.senso_di_inutilità);
-      formData.append( 'question',this.perdita_di_energia);
-      formData.append( 'question',this.sonno);
-      formData.append( 'question',this.appetito);
-      formData.append( 'question',this.concentrazione);
-      formData.append( 'question',this.fatica);
-      formData.append( 'question',this.sesso);
-      formData.append('employee', JSON.parse(localStorage.getItem("employee")).id)
-      axiosPrivate.post('/employees/bdi', 
-        formData
-      ,
-      {
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("access_token"),
+          formData.append( 'question', this.tristezza);
+          formData.append( 'question',this.pessimismo);
+          formData.append( 'question',this.fallimento);
+          formData.append( 'question',this.perdita_di_piacere);
+          formData.append( 'question',this.senso_di_colpa);
+          formData.append( 'question',this.sentimenti_di_punizione);
+          formData.append( 'question',this.autostima);
+          formData.append( 'question',this.autocritica);
+          formData.append( 'question',this.suicidio);
+          formData.append( 'question',this.pianto);
+          formData.append( 'question',this.agitazione);
+          formData.append( 'question',this.perdita_di_interessi);
+          formData.append( 'question',this.indecisione);
+          formData.append( 'question',this.senso_di_inutilità);
+          formData.append( 'question',this.perdita_di_energia);
+          formData.append( 'question',this.sonno);
+          formData.append( 'question',this.appetito);
+          formData.append( 'question',this.concentrazione);
+          formData.append( 'question',this.fatica);
+          formData.append( 'question',this.sesso);
+          formData.append('employee', JSON.parse(localStorage.getItem("employee")).id)
+          axiosPrivate.post('/employees/bdi', 
+            formData
+          ,
+          {
+            headers: {
+              Authorization: "Bearer " + localStorage.getItem("access_token"),
+            }
+          }).then(response => {
+            console.log(response);
+            localStorage.setItem('step', 3)
+            this.$router.push('/bai')
+          this.scrollToTop()
+          })
+          .catch(error => {
+            console.error(error);
+            // handle error response from backend
+          });
+        
         }
-      }).then(response => {
-        console.log(response);
-        localStorage.setItem('step', 3)
-        this.$router.push('/bai')
-        window.scrollTo(0, 0)
-      })
-      .catch(error => {
-        console.error(error);
-        // handle error response from backend
-      });
-    
     }
       }
-    }
+    
   }
   </script>
   <style scoped>

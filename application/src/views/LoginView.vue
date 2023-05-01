@@ -3,6 +3,9 @@
     <div class="login row flex-grow-1">
       <div class="col-1 col-lg-3"></div>
       <div class="col-10 col-lg-6 text-center">
+        <div class="error-container" v-if="errorMessage">
+          <span class="error-message">{{ errorMessage }}</span>
+        </div>
         <b-form-input
           class="placeholder mb-5 text-center"
           size="lg"
@@ -41,6 +44,7 @@ export default {
     return {
       email: "",
       password: "",
+      errorMessage: "",
     };
   },
   methods: {
@@ -90,6 +94,7 @@ export default {
       this.$router.go(0)
       } catch (error) {
         console.log(error)
+        this.errorMessage = "Invalid email or password";
       }
       
       
@@ -113,6 +118,17 @@ export default {
 }
 
 .login {
-  margin-top: 18%;
+  margin-top: 14%;
 }
+.error-container {
+  border: 1px solid red;
+  background-color: white;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  color: red;
+}
+
 </style>

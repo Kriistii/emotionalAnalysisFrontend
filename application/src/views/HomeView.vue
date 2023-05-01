@@ -43,7 +43,7 @@ Se non ti viene in mente un episodio in cui hai provato questa emozione, prova a
           />
         </v-btn>
       </div>
-      <div v-if="step === 10"
+      <div v-if="step > 20"
         class="col-12 col-lg-4 text-center"
         style="height: fit-content; width: fit-content"
       >
@@ -120,8 +120,6 @@ Se non ti viene in mente un episodio in cui hai provato questa emozione, prova a
 </template>
 
 <script>
-import { initializeApp } from "firebase/app";
-import { getMessaging, getToken } from "firebase/messaging";
 import { axiosPrivate } from "../common/axiosPrivate";
 import Cookies from "js-cookie";
 import moment from "moment";
@@ -144,86 +142,31 @@ export default {
     },
 
     goToChat() {
-      this.$router.push("/chat");
+      if (this.step < 5)
+        this.$router.push("/")
+      else 
+        this.$router.push("/chat");
     },
     goToQuestionnaire() {
-      this.$router.push("/tas");
-    },
-    saveNotificationToken(token) {
-      const payload = {
-        registration_id: token,
-        type: "web",
-        user: 3,
-      };
-      axiosPrivate
-        .post("register-notif-token/", payload, {
-          headers: {
-            "X-CSRFToken": Cookies.get("csrftoken"),
-            Authorization: "Bearer " + localStorage.getItem("access_token"),
-          },
-        })
-        .then((response) => {
-          console.log("Successfully saved notification token!");
-          console.log(response.data);
-        })
-        .catch((error) => {
-          console.log("Error: could not save notification token");
-          if (error.response) {
-            console.log(error.response.status);
-            // Most of the time a "this field must be unique" error will be returned,
-            // meaning that the token already exists in db, which is good.
-            if (error.response.data.registration_id) {
-              for (let err of error.response.data.registration_id) {
-                console.log(err);
-              }
-            } else {
-              console.log("No reason returned by backend");
-            }
-            // If the request could not be sent because of a network error for example
-          } else if (error.request) {
-            console.log("A network error occurred.");
-            // For any other kind of error
-          } else {
-            console.log(error.message);
-          }
-        });
+      if (this.step == 0)
+        this.$router.push("/first")
+      else if (this.step == 1)
+        this.$router.push("/tas")
+      else if (this.step == 2)
+        this.$router.push("/bdi")
+      else if (this.step == 3)
+        this.$router.push("/bai")
+      else if (this.step == 4)
+        this.$router.push("/ders")
+      else
+        this.$router.push("/")
     },
   },
   async mounted() {
-    var config = {
-      apiKey: "AIzaSyAGJ4C_QPgnwnxmaxjKvorGL4nTveJC-II",
-      authDomain: "stresswork-81987.firebaseapp.com",
-      projectId: "stresswork-81987",
-      storageBucket: "stresswork-81987.appspot.com",
-      messagingSenderId: "149693838647",
-      appId: "1:149693838647:web:f5a840a29cf6cc30b756b2",
-    };
-    const app = initializeApp(config);
-
-    const messaging = getMessaging(app);
-
-    getToken(messaging, {
-      vapidKey:
-        "BNnGK-jdjQJP8DsA5vEIW6q13aL_u8QrqGs9ZBUmRZgGVbHIfGhaSTPN8kJw_Asw5Gm-BNPvejhC9ooA4zp0NvA",
-    })
-      .then((currentToken) => {
-        if (currentToken) {
-          this.saveNotificationToken(currentToken);
-        } else {
-          // Show permission request UI
-          console.log(
-            "No registration token available. Request permission to generate one."
-          );
-        }
-      })
-      .catch((err) => {
-        console.log("An error occurred while retrieving token. ", err);
-      });
-      
       let employeeData = await axiosPrivate.post(
         process.env.VUE_APP_URL + "/api/employees/retrieveEmployeeInformation",
         {
-          user_id: this.employee.id
+          user_id: this.employee.user
         },
         {
           headers: {
@@ -233,15 +176,18 @@ export default {
         }
       )
       localStorage.setItem('employee', JSON.stringify(employeeData.data.employee))
-    try {
-      let response = await axiosPrivate.get(
-        "employees/getSessions/" +
-          this.employee.id
-      );
-      this.interactions = response.data.chats;
-    } catch (error) {
-      console.log(error);
-    }
+      if(this.step > 20){
+        try {
+        let response = await axiosPrivate.get(
+          "employees/getSessions/" +
+            this.employee.id
+        );
+        this.interactions = response.data.chats;
+      } catch (error) {
+        console.log(error);
+      }
+      }
+    
   },
 };
 </script>
