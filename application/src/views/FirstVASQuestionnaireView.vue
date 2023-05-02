@@ -21,6 +21,7 @@
           <span class="px-3"><strong><i>Positive</i></strong></span>
           <input type="range" id="slider1" name="slider1" min="0" max="10" v-model="slider1Value">
           <span class="px-3"><strong><i>Negative</i></strong></span>
+          <span style="color:blue; font-size: 25px;">{{ slider1Value }}</span>
         </div>
       </div>
       <hr>
@@ -42,6 +43,7 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
           <span class="px-3"><strong><i>Calmo</i></strong></span>
           <input type="range" id="slider2" name="slider2" min="0" max="10" v-model="slider2Value">
           <span class="px-3"><strong><i>Attivato</i></strong></span>
+          <span style="color:blue; font-size: 25px;">{{ slider2Value }}</span>
         </div>
       </div>
       </div>
@@ -63,6 +65,7 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
           <span class="px-3"><strong><i>Impotente</i></strong></span>
           <input type="range" id="slider3" name="slider3" min="0" max="10" v-model="slider3Value">
           <span class="px-3"><strong><i>In controllo</i></strong></span>
+          <span style="color:blue; font-size: 25px;">{{ slider3Value }}</span>
         </div>
       </div>
       </div>
@@ -153,6 +156,24 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
+
+.slider-container input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background-color: #f7c6c5; /* baby pink color */
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+  }
+  
+  .slider-container input[type="range"]::-ms-thumb {
+    width: 20px;
+    height: 20px;
+    background-color: #f7c6c5; /* baby pink color */
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+  }
 
  
   </style>

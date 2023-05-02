@@ -248,7 +248,8 @@ export default {
           let session = parseInt(localStorage.getItem("session"));    
           let step = parseInt(localStorage.getItem("step"));
           localStorage.setItem('step', parseInt(step) + 1);
-          if(session == 1 && step == 5){
+          localStorage.setItem('session', parseInt(session) + 1);
+          if(step == 5){
             this.$router.push({
                   name: 'firstvas',
                   params: {

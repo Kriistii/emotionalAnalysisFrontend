@@ -32,6 +32,15 @@
           }}
         </h5>
       </div>
+      <div class="text-center p-2">
+        <v-btn
+            class="mb-3 disabled"
+            style="background-color: #1976d2; color: white"
+          >
+            Analysis Results
+            <v-icon right dark> mdi-book </v-icon>
+          </v-btn>
+        </div>
       <div class="row col-12 center">
       <div class="col-3">
         <h5>TEXT RESULTS</h5>
@@ -41,6 +50,7 @@
           <li class="f">Fear: {{this.text.fear}}</li>
           <li class="s">Sadness: {{this.text.sadness}}</li>
           <li class="su">Surprise: {{this.text.surprise}}</li>
+          <li class="nt">Neutrality: 0</li>
         </ul> 
       </div>
       <div class="col-3">
@@ -51,6 +61,7 @@
               <li class="f">Fear: {{this.audio.fear}}</li>
               <li class="s">Sadness: {{this.audio.sadness}}</li>
               <li class="su">Surprise: {{this.audio.surprise}}</li>
+              <li class="nt">Neutrality: {{this.audio.neutrality}}</li>
           </ul> 
       </div>
       <div class="col-3">
@@ -61,6 +72,7 @@
               <li class="f">Fear: {{this.video.fear}}</li>
               <li class="s">Sadness: {{this.video.sadness}}</li>
               <li class="su">Surprise: {{this.video.surprise}}</li>
+              <li class="nt">Neutrality: {{this.video.neutrality}}</li>
           </ul>
       </div> 
   </div>
@@ -69,7 +81,7 @@
           class="mb-3 disabled"
           style="background-color: #1976d2; color: white"
         >
-          Questionnaire Results
+          VAS Results
           <v-icon right dark> mdi-book </v-icon>
         </v-btn>
         <template>
@@ -288,20 +300,20 @@ export default {
               label: 'Scores',
               data,
               backgroundColor: [
-                'rgba(255, 99, 132, 0.2)',
-                'rgba(54, 162, 235, 0.2)',
                 'rgba(255, 206, 86, 0.2)',
                 'rgba(75, 192, 192, 0.2)',
+                'rgba(255, 99, 132, 0.2)',
                 'rgba(153, 102, 255, 0.2)',
+                'rgba(54, 162, 235, 0.2)',
                 'rgba(255, 159, 64, 0.2)',
                 'rgba(0, 0, 0, 0.2)'
               ],
               borderColor: [
-                'rgba(255, 99, 132, 1)',
-                'rgba(54, 162, 235, 1)',
                 'rgba(255, 206, 86, 1)',
                 'rgba(75, 192, 192, 1)',
+                'rgba(255, 99, 132, 1)',
                 'rgba(153, 102, 255, 1)',
+                'rgba(54, 162, 235, 1)',
                 'rgba(255, 159, 64, 1)',
                 'rgba(0, 0, 0, 1)'
               ],

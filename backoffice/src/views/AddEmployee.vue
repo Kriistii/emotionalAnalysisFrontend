@@ -144,7 +144,7 @@
                                         window.location.href = "index.html";
                                         break;
                                     case 201:
-                                        alertSuccess.textContent = "Employee added successfully!";
+                                        alertSuccess.textContent = "User added successfully!";
                                         alertSuccess.style.display = "block"
                                         break;
                                     case 400: // bad request

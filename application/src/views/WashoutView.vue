@@ -5,10 +5,27 @@
         <video autoplay muted :src="videoPath" type="video/mp4" @ended="redirectToHomePage"></video>
       </div>
     </div>
-  </div>
+ 
+<b-modal
+    ref="modal"
+    hide-footer
+    centered
+    no-close-on-esc
+    no-close-on-backdrop
+    hide-header-close
+  >
+        <div class="d-block">
+          <h5 class="text-info">
+            You have completed the first session! See you soon!
+          </h5>
+        </div>
+        <b-button class="mt-3" variant="outline-info" block @click="hideModal">Logout</b-button>
+      </b-modal> 
+    </div>
 </template>
-
 <script>
+
+import logout from "../common/logout";
 export default {
   data() {
     return {
@@ -22,8 +39,19 @@ export default {
     },
   },
   methods: {
+    hideModal() {
+      this.$refs["modal"].hide();
+      logout()
+      this.$router.push('/login')
+    },
     redirectToHomePage() {
-      this.$router.push('/');
+      let session = parseInt(localStorage.getItem("session"));  
+      if(session == 2){
+        this.$refs["modal"].show();
+      }
+      else{
+        this.$router.push('/chat');
+      }
     },
   },
 };
