@@ -4,9 +4,9 @@
         :items="users"
         class="elevation-1"
     >   
-        <template v-slot:[`item.sessions`]= "{ item }">
+        <template v-slot:[`item.session_no`]= "{ item }">
             
-                {{ item.sessions  }}
+                {{ item.employee__session_no  }}
   
         </template>
 
@@ -41,7 +41,7 @@
             sortable: false,
             value: 'username',
           },
-          { text: 'Number of Sessions', value: 'sessions' },
+          { text: 'Number of Sessions', value: 'session_no' },
           { text: 'VAS', value: 'download'},
           { text: 'Last interaction', value: 'lastDate' },
           { text: 'Details', value: 'details'}
@@ -101,9 +101,10 @@
             headers: {
               Authorization: "Bearer " + localStorage.getItem("access_token"),
             },
+        responseType: 'blob'
           }
         ).then(response => {
-                    const url = window.URL.createObjectURL(new Blob([response.data]));
+          const url = window.URL.createObjectURL(new Blob([response.data]));
                     const link = document.createElement('a');
                     link.href = url;
                     link.setAttribute('download', name + '.xlsx');

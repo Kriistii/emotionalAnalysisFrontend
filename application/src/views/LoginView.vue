@@ -87,6 +87,9 @@ export default {
       if(employeeData.data.employee.step == 0){
         this.$router.push('/first')
       }
+      else if(session_no == 2){
+        this.$router.push('/panas')
+      }
       else{
         this.$router.push('/')
       }

@@ -12,6 +12,11 @@
         </div>
       </div>
     <div class="card-wrapper">
+      <span
+        class="row align-items-center"
+        style="color:red;"
+        v-if="request_id == 1"
+      >Questa è una prova</span>
       <ChatVue :text=text />
     </div>
     </div>
@@ -39,9 +44,9 @@
       >
         <div class="col-8">
           <v-icon class="blink" color="red" large>mdi-message-video</v-icon>
-          <span class="ml-3"
-            >To delete the recording press the trash button.</span
+          <span class="ml-3">To delete the recording press the trash button.</span
           >
+          <span class="ml-3" v-if="chatDuration <= 0">You can now send the video!</span>
         </div>
         <div class="col-1 col-md-2 text-center">
           <v-btn @click="deleteRecordingVideo" icon color="red">
@@ -49,8 +54,10 @@
           </v-btn>
         </div>
         <div class="col-2 text-center ml-sm-0">
-          <v-btn @click="stopRecordingVideo" icon color="#1976d2">
-            <v-icon large>mdi-send</v-icon>
+          <v-btn @click="stopRecordingVideo" v-bind:disabled="chatDuration > 0"
+               
+                icon>
+            <v-icon  :style="{ color: chatDuration > 0 ? 'red' : 'green' }" class="my-icon" large>mdi-send</v-icon>
           </v-btn>
         </div>
       </div>
@@ -85,7 +92,7 @@
           >
         <div class="d-block">
           <h5 class="text-success">
-            Your video is 5 minutes long, if you want you can stop here or continue talking!
+            Your video is 1 minute long, if you want you can stop here or continue talking!
           </h5>
         </div>
         <div class="row">
@@ -205,7 +212,7 @@ export default {
       });
     },
     async startRecordingVideo() {
-      this.chatDuration = 300
+      this.chatDuration = 60
       this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
         type: "video",
         timeSlice: 1000,
@@ -246,7 +253,8 @@ export default {
           let session = parseInt(localStorage.getItem("session"));    
           let step = parseInt(localStorage.getItem("step"));
           localStorage.setItem('step', parseInt(step) + 1);
-          if(session == 1 && step == 5){
+          localStorage.setItem('session', parseInt(session) + 1);
+          if(step == 5){
             this.$router.push({
                   name: 'firstvas',
                   params: {
@@ -288,5 +296,13 @@ export default {
   display: flex;
   justify-content: center;
 }
+.my-icon {
+    opacity: 1;
+  }
+
+  .v-btn[disabled] .my-icon {
+    opacity: 0.5;
+    color: gray;
+  }
 
 </style>

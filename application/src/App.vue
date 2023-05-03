@@ -8,7 +8,7 @@
           :src="require('./assets/cloudia_navbar.png')"
           style="max-height: 65px; max-width: 65px"
         />
-        <div style="color: #281dff">Stress@Work</div>
+        <div style="color: #281dff">Emotional Analysis</div>
       </v-btn>
       <v-spacer />
 

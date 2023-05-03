@@ -5,9 +5,9 @@
       <div class="px-5 py-5"><h2>- 1 -</h2>
         <label for="slider1">Mentre ripensavi all’episodio le emozioni che hai provato quanto ti sono sembrate: positive – negative</label>
         <div class="slider-container">
-          <span class="px-3"><strong><i>Positive</i></strong></span>
-          <input type="range" id="slider1" name="slider1" min="0" max="10" v-model="slider1Value">
           <span class="px-3"><strong><i>Negative</i></strong></span>
+          <input type="range" id="slider1" name="slider1" min="0" max="10" v-model="slider1Value">
+          <span class="px-3"><strong><i>Positive</i></strong></span>
         </div>
       </div>
       <hr>
@@ -109,6 +109,8 @@
   border-radius: 10px;
   border: 1px solid #ccc; /* add a border to the slider */
   -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
 }
 
 .slider-container input[type="range"]::-webkit-slider-thumb {
@@ -120,6 +122,23 @@
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
+.slider-container input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background-color: #f7c6c5; /* baby pink color */
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+  }
+  
+  .slider-container input[type="range"]::-ms-thumb {
+    width: 20px;
+    height: 20px;
+    background-color: #f7c6c5; /* baby pink color */
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+  }
 
  
   </style>

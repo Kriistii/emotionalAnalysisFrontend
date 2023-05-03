@@ -16,7 +16,7 @@
             width="80"
           />
   
-          <h2 class="font-weight-bold mb-0">Stress@Work</h2>
+          <h2 class="font-weight-bold mb-0">Emotional Analysis</h2>
         </div>
       </v-app-bar>
   

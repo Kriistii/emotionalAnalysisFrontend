@@ -14,59 +14,60 @@
                     <label for="formControlRange">
                         Felice
                     </label>
+                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
                     <b-form-input id="range-1" class="h" v-model="happiness" type="range" min="0" max="10"></b-form-input>
-                  
+                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
                 </div>
-                  <div  class="col-md-3">{{ happiness }}</div>
               </div>
               <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
                         Triste
                     </label>
+                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
                     <b-form-input id="range-1" class="s" v-model="sadness" type="range" min="0" max="10"></b-form-input>
                   
                 </div>
-                  <div  class="col-md-3">{{ sadness }}</div>
               </div>
               <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
                         Arrabiato/a
                     </label>
+                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
                     <b-form-input id="range-1" class="a" v-model="anger" type="range" min="0" max="10"></b-form-input>
-                  
+                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
                 </div>
-                  <div  class="col-md-3">{{ anger }}</div>
               </div>
               <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
-                        Spaventato/a
+                        Spaventato/a \ Anzioso/a
                     </label>
+                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
                     <b-form-input id="range-1" class="f" v-model="fear" type="range" min="0" max="10"></b-form-input>
-                  
+                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
                 </div>
-                  <div  class="col-md-3">{{ fear }}</div>
               </div>
               <div class="form-group row">
                 <div class="col-md-9">
                     <label for="formControlRange">
-                        Sorpreso/a
+                        Calmo/a
                     </label>
+                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
                     <b-form-input id="range-1" class="su" v-model="surprise" type="range" min="0" max="10"></b-form-input>
-                  
+                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
                 </div>
-                  <div  class="col-md-3">{{ surprise }}</div>
               </div>
               <b-form-group label="Hai provato qualche altra emozione? Se si, quale e l’intensità" label-for="text-input">
                 <b-form-input id="text-input" v-model="new_emotion"></b-form-input>
               </b-form-group>
               <div class="form-group row">
                 <div class="col-md-9">
+                  <span class="px-3"><strong><i>Per Niente</i></strong></span>
                     <b-form-input id="range-1" class="f" v-model="new_emotion_score" type="range" min="0" max="10"></b-form-input>
+                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
                   </div>
-                  <div  class="col-md-3">{{ new_emotion_score }}</div>
                 </div>
             <div class="float-right">
                 <button type="button" @click="submitForm" class="btn btn-primary" style="background-color: #b7b7ea !important; border-color: #b7b7ea; color: white;">Submit</button>
@@ -109,10 +110,9 @@
         anger:5,
         sadness:5,
         fear:5,
-        surprise:5,
-        neutrality:5,
+        calm:5,
         new_emotion:"",
-        new_emotion_score:5,
+        new_emotion_score:0,
       };
     },
     methods: {
@@ -127,8 +127,7 @@
               sadness : this.sadness,
               anger : this.anger,
               fear : this.fear,
-              surprise : this.surprise,
-              neutrality : this.neutrality,
+              neutrality : this.calm,
               new_emotion : this.new_emotion,
               new_emotion_score : this.new_emotion_score,
             },
@@ -172,21 +171,61 @@
   background: #FBDE88 !important;
 }
 
+.h::-webkit-slider-runnable-track {
+  background: #FBDE88 !important;
+}
+
+.h::-moz-range-track {
+  background-color: #FBDE88;
+}
+
 .s::-webkit-slider-runnable-track {
   background: #CDE3B4 !important;
+}
+
+.s::-webkit-slider-runnable-track {
+  background: #CDE3B4 !important;
+}
+
+.s::-moz-range-track {
+  background-color: #CDE3B4;
 }
 
 .a::-webkit-slider-runnable-track {
   background: #ED9B99 !important;
 }
 
+.a::-webkit-slider-runnable-track {
+  background: #ED9B99 !important;
+}
+
+.a::-moz-range-track {
+  background-color: #ED9B99;
+}
 .f::-webkit-slider-runnable-track {
   background: #AAB1DC !important;
+}
+
+.f::-webkit-slider-runnable-track {
+  background: #AAB1DC !important;
+}
+
+.f::-moz-range-track {
+  background-color: #AAB1DC;
 }
 
 .su::-webkit-slider-runnable-track {
   background: #B7E7EE !important;
 }
+
+.su::-moz-range-track {
+  background-color: #B7E7EE;
+}
+
+.su::-ms-track {
+  background-color: #B7E7EE;
+}
+
 
 
 #range-1::-moz-range-thumb {
