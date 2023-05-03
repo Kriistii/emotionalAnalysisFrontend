@@ -12,6 +12,11 @@
         </div>
       </div>
     <div class="card-wrapper">
+      <span
+        class="row align-items-center"
+        style="color:red;"
+        v-if="request_id == 1"
+      >Questa è una prova</span>
       <ChatVue :text=text />
     </div>
     </div>

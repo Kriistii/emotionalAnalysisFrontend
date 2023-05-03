@@ -18,10 +18,9 @@
         </p>
         <label for="slider1">Mentre ripensavi all’episodio le emozioni che hai provato quanto ti sono sembrate: positive – negative</label>
         <div class="slider-container">
-          <span class="px-3"><strong><i>Positive</i></strong></span>
-          <input type="range" id="slider1" name="slider1" min="0" max="10" v-model="slider1Value">
           <span class="px-3"><strong><i>Negative</i></strong></span>
-          <span style="color:blue; font-size: 25px;">{{ slider1Value }}</span>
+          <input type="range" id="slider1" name="slider1" min="0" max="10" v-model="slider1Value">
+          <span class="px-3"><strong><i>Positive</i></strong></span>
         </div>
       </div>
       <hr>
@@ -43,7 +42,6 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
           <span class="px-3"><strong><i>Calmo</i></strong></span>
           <input type="range" id="slider2" name="slider2" min="0" max="10" v-model="slider2Value">
           <span class="px-3"><strong><i>Attivato</i></strong></span>
-          <span style="color:blue; font-size: 25px;">{{ slider2Value }}</span>
         </div>
       </div>
       </div>
@@ -65,7 +63,6 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
           <span class="px-3"><strong><i>Impotente</i></strong></span>
           <input type="range" id="slider3" name="slider3" min="0" max="10" v-model="slider3Value">
           <span class="px-3"><strong><i>In controllo</i></strong></span>
-          <span style="color:blue; font-size: 25px;">{{ slider3Value }}</span>
         </div>
       </div>
       </div>
