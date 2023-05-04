@@ -9,64 +9,63 @@
             <div class="div text-center flex-grow-1">
                 <p class="text-h6 text--primary" ><strong style=" color: #0000ff;">{{ text }}</strong></p>
             </div>
-            <div class="form-group row">
-                <div class="col-md-9">
-                    <label for="formControlRange">
+            <div class="form-group ">
+                    <label for="formControlRange ">
                         Felice
-                    </label>
-                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
-                    <b-form-input id="range-1" class="h" v-model="happiness" type="range" min="0" max="10"></b-form-input>
-                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
+                    </label><div class="row col-md-12">
+                    <span class="col-md-3"><strong><i>Per Niente</i></strong></span>
+                    <b-form-input id="range-1" class="h col-md-6" v-model="happiness" type="range" min="0" max="10" step="0.01"></b-form-input>
+                    <span class="col-md-3" ><strong><i>Moltissimo</i></strong></span>
                 </div>
               </div>
-              <div class="form-group row">
-                <div class="col-md-9">
+              <div class="form-group">
+                
                     <label for="formControlRange">
                         Triste
-                    </label>
-                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
-                    <b-form-input id="range-1" class="s" v-model="sadness" type="range" min="0" max="10"></b-form-input>
-                  
+                    </label><div class="row col-md-12">
+                    <span class="col-md-3"><strong><i>Per Niente</i></strong></span>
+                    <b-form-input id="range-1" class="s col-md-6" v-model="sadness" type="range" min="0" max="10" step="0.01"></b-form-input>
+                    <span class="col-md-3" ><strong><i>Moltissimo</i></strong></span>
                 </div>
               </div>
-              <div class="form-group row">
-                <div class="col-md-9">
+              <div class="form-group ">
                     <label for="formControlRange">
                         Arrabiato/a
                     </label>
-                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
-                    <b-form-input id="range-1" class="a" v-model="anger" type="range" min="0" max="10"></b-form-input>
-                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
+                <div class="col-md-12 row">
+                    <span class="col-md-3"><strong><i>Per Niente</i></strong></span>
+                    <b-form-input id="range-1" class="a col-md-6" v-model="anger" type="range" min="0" max="10" step="0.01"></b-form-input>
+                    <span class="col-md-3"><strong><i>Moltissimo</i></strong></span>
                 </div>
               </div>
-              <div class="form-group row">
-                <div class="col-md-9">
+              <div class="form-group ">
                     <label for="formControlRange">
-                        Spaventato/a \ Anzioso/a
+                        Spaventato/a (Anzioso/a)
                     </label>
-                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
-                    <b-form-input id="range-1" class="f" v-model="fear" type="range" min="0" max="10"></b-form-input>
-                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
+                <div class="col-md-12 row">
+                    <span class="col-md-3"><strong><i>Per Niente</i></strong></span>
+                    <b-form-input id="range-1" class="f col-md-6" v-model="fear" type="range" min="0" max="10" step="0.01"></b-form-input>
+                    <span class="col-md-3"><strong><i>Moltissimo</i></strong></span>
                 </div>
               </div>
-              <div class="form-group row">
-                <div class="col-md-9">
+              <div class="form-group ">
                     <label for="formControlRange">
                         Calmo/a
                     </label>
-                    <span class="px-3"><strong><i>Per Niente</i></strong></span>
-                    <b-form-input id="range-1" class="su" v-model="surprise" type="range" min="0" max="10"></b-form-input>
-                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
+                <div class="col-md-12 row">
+                    <span class="col-md-3"><strong><i>Per Niente</i></strong></span>
+                    <b-form-input id="range-1" class="su col-md-6" v-model="neutrality" type="range" min="0" max="10" step="0.01"></b-form-input>
+                    <span class="col-md-3"><strong><i>Moltissimo</i></strong></span>
                 </div>
               </div>
               <b-form-group label="Hai provato qualche altra emozione? Se si, quale e l’intensità" label-for="text-input">
                 <b-form-input id="text-input" v-model="new_emotion"></b-form-input>
               </b-form-group>
-              <div class="form-group row">
-                <div class="col-md-9">
-                  <span class="px-3"><strong><i>Per Niente</i></strong></span>
-                    <b-form-input id="range-1" class="f" v-model="new_emotion_score" type="range" min="0" max="10"></b-form-input>
-                    <span class="px-3"><strong><i>Moltissimo</i></strong></span>
+              <div class="form-group ">
+                <div class="col-md-12 row">
+                  <span class="col-md-3"><strong><i>Per Niente</i></strong></span>
+                    <b-form-input id="range-1" class="f col-md-6" v-model="new_emotion_score" type="range" min="0" max="10" step="0.01"></b-form-input>
+                    <span class="col-md-3"><strong><i>Moltissimo</i></strong></span>
                   </div>
                 </div>
             <div class="float-right">
@@ -248,13 +247,13 @@
   }
 
   .card{
-    max-width: 50% !important;
+    max-width: 60% !important;
     max-height: 95% !important;
   }
   
 
   .range-form {
-  width: 500px;
+  width: 600px;
   margin: auto;
 }
 

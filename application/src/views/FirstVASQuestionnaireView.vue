@@ -19,7 +19,7 @@
         <label for="slider1">Mentre ripensavi all’episodio le emozioni che hai provato quanto ti sono sembrate: positive – negative</label>
         <div class="slider-container">
           <span class="px-3"><strong><i>Negative</i></strong></span>
-          <input type="range" id="slider1" name="slider1" min="0" max="10" v-model="slider1Value">
+          <input type="range" id="slider1" name="slider1" min="0" max="10" step="0.01" v-model="slider1Value">
           <span class="px-3"><strong><i>Positive</i></strong></span>
         </div>
       </div>
@@ -40,7 +40,7 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
 </label>
         <div class="slider-container">
           <span class="px-3"><strong><i>Calmo</i></strong></span>
-          <input type="range" id="slider2" name="slider2" min="0" max="10" v-model="slider2Value">
+          <input type="range" id="slider2" name="slider2" min="0" max="10" step="0.01" v-model="slider2Value">
           <span class="px-3"><strong><i>Attivato</i></strong></span>
         </div>
       </div>
@@ -61,7 +61,7 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
         <label for="slider3">Mentre ripensavi all’episodio quanto ti sei sentito in controllo: per nulla in controllo - completamente in controllo</label>
         <div class="slider-container">
           <span class="px-3"><strong><i>Impotente</i></strong></span>
-          <input type="range" id="slider3" name="slider3" min="0" max="10" v-model="slider3Value">
+          <input type="range" id="slider3" name="slider3" min="0" max="10" step="0.01" v-model="slider3Value">
           <span class="px-3"><strong><i>In controllo</i></strong></span>
         </div>
       </div>
