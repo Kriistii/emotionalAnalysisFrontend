@@ -140,7 +140,10 @@ export default {
     };
   },
   async mounted() {
-    // I get the stream (audio and video)
+    let last_request_step = localStorage.getItem("last_request_step")
+      if(last_request_step != 3 || last_request_step != null) {
+        this.$router.push('/')
+      }
     try {
       axiosPrivate.post(`employees/completeNewRequest`,
           {
@@ -250,12 +253,13 @@ export default {
             'Content-Type': `multipart/form-data`,
           },
       }).then( response => {
-        
           let idEmployee = JSON.parse(localStorage.getItem("employee")).id;
           let session = parseInt(localStorage.getItem("session"));    
           let step = parseInt(localStorage.getItem("step"));
           localStorage.setItem('step', parseInt(step) + 1);
           localStorage.setItem('session', parseInt(session) + 1);
+          localStorage.setItem('last_request', this.request_id)
+          localStorage.setItem('last_request_step', 1)
           if(step == 6){
             this.$router.push({
                   name: 'firstvas',

@@ -14,6 +14,7 @@ import WashoutView from '../views/WashoutView.vue'
 import FirstVASQuestionnaireView from '../views/FirstVASQuestionnaireView.vue'
 import VASQuestionnaireView from '../views/VASQuestionnaireView.vue'
 import PANASQuestionnaireView from '../views/PANASQuestionnaireView.vue'
+import SecondPANASQuestionnaireView from '../views/SecondPANASQuestionnaireView.vue'
 
 
 Vue.use(VueRouter)
@@ -77,6 +78,12 @@ const routes = [
     path: '/panas',
     name: 'panas',
     component: PANASQuestionnaireView,
+    meta: {requiresAuth: true}
+  },
+  {
+    path: '/panas2',
+    name: 'panas2',
+    component: SecondPANASQuestionnaireView,
     meta: {requiresAuth: true}
   },
   {

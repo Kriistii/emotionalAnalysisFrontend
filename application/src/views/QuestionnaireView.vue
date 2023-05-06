@@ -83,11 +83,11 @@
       >
         <div class="d-block">
           <h5 class="text-success">
-            Thank you for completing this questionnaire!
+            Prenditi il ​​tuo tempo per rilassarti prima di passare alla fase successiva. Quando sei pronto, premi avanti.
           </h5>
         </div>
         <b-button class="mt-3" variant="outline-success" block @click="hideModal"
-          >Go to homepage</b-button
+          >Avanti</b-button
         >
       </b-modal>
     </div>
@@ -114,9 +114,14 @@
         new_emotion_score:0,
       };
     },
+    async mounted() {
+    let last_request_step = localStorage.getItem("last_request_step")
+      if(last_request_step != 2) {
+        this.$router.push('/')
+      }
+    },
     methods: {
       async submitForm(){
-      try {
            await axiosPrivate.post(
             "employees/fillInQuestionnaire",
             {
@@ -136,13 +141,20 @@
                 Authorization: "Bearer " + localStorage.getItem("access_token"),
               },
             }
-          );
-          this.$router.push('/washout')
-          window.scrollTo(0, 0)
-        } catch (error) {
-            console.log(error);
-        }
-    }
+          ).then(response => {
+          localStorage.setItem('last_request_step', 3)
+          this.$refs["my-modal"].show();
+        })
+        .catch(error => {
+          console.error(error);
+          // handle error response from backend
+        });
+        
+    },hideModal() {
+      this.$router.push('/washout')
+      window.scrollTo(0, 0)
+      this.$refs["my-modal"].hide();
+    },
     },
   };
   </script>

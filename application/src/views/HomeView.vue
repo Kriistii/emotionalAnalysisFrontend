@@ -43,7 +43,7 @@ Se non ti viene in mente un episodio in cui hai provato questa emozione, prova a
           />
         </v-btn>
       </div>
-      <div v-if="step > 20"
+      <div v-if="step > 100"
         class="col-12 col-lg-4 text-center"
         style="height: fit-content; width: fit-content"
       >
@@ -132,6 +132,26 @@ export default {
       step : JSON.parse(localStorage.getItem("step")),
       interactions: [],
     };
+  },
+  async mounted() {
+    let request = localStorage.getItem("last_request");
+    let request_step = localStorage.getItem("last_request_step");
+      if(request_step == 1) {
+        this.$router.push({
+                  name: 'vas',
+                  params: {
+                    id: request
+                  }
+                })
+      }
+      if(request_step == 2) {
+        this.$router.push({
+                  name: 'questionnaire',
+                  params: {
+                    id: request
+                  }
+                })
+      }
   },
   methods: {
     goToLogs(id) {

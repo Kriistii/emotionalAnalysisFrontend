@@ -83,12 +83,14 @@ export default {
       let step = employee.step
       let session_no = employee.session_no
       localStorage.setItem('step', JSON.stringify(step))
+      localStorage.setItem('last_request', JSON.stringify(employee.last_request))
+      localStorage.setItem('last_request_step', JSON.stringify(employee.last_request_step))
       localStorage.setItem('session', JSON.stringify(session_no))
-      if(employeeData.data.employee.step == 0){
+      if(step == 0){
         this.$router.push('/first')
       }
-      else if(session_no == 2){
-        this.$router.push('/panas')
+      else if(step == 11){
+        this.$router.push('/panas2')
       }
       else{
         this.$router.push('/')
