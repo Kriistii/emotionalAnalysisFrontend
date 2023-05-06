@@ -142,7 +142,7 @@ export default {
     },
 
     goToChat() {
-      if (this.step < 5)
+      if (this.step < 6)
         this.$router.push("/")
       else 
         this.$router.push("/chat");
@@ -158,6 +158,8 @@ export default {
         this.$router.push("/bai")
       else if (this.step == 4)
         this.$router.push("/ders")
+      else if (this.step == 5)
+        this.$router.push("/panas")
       else
         this.$router.push("/")
     },

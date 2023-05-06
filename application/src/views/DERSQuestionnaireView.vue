@@ -82,8 +82,8 @@
         options: [
           { text: 'mai', value: 1 },
           { text: 'qualche volta', value: 2 },
-          { text: 'circha la meta delle volte', value: 3 },
-          { text: 'la maggior perte delle volte', value: 4 },
+          { text: 'circa la meta delle volte', value: 3 },
+          { text: 'la maggior parte delle volte', value: 4 },
           { text: 'sempre', value: 5 }]
         }
     },
@@ -130,7 +130,7 @@
       }).then(response => {
         console.log(response);
         localStorage.setItem('step', 5)
-        this.$router.push('/')
+        this.$router.push('/panas')
         window.scrollTo(0, 0)
       })
       .catch(error => {

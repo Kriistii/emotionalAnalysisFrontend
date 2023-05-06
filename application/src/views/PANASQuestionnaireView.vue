@@ -30,7 +30,7 @@
   <script>
   import axiosPrivate from 'axios';
   export default {
-      name: "DERSQuestionnaireView",
+      name: "PANASQuestionnaireView",
     data() {
       return {
         questions: [
@@ -67,7 +67,7 @@
     },
     async mounted() {
       let step = localStorage.getItem("step");
-      if(step != 9) {
+      if(step != 5) {
         this.$router.push('/')
       }
   },
@@ -107,7 +107,7 @@
         }
       }).then(response => {
         console.log(response);
-        localStorage.setItem('step', 10)
+        localStorage.setItem('step', 6)
         this.$router.push('/')
         window.scrollTo(0, 0)
       })

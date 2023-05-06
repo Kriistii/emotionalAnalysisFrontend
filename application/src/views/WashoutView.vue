@@ -46,7 +46,7 @@ export default {
     },
     redirectToHomePage() {
       let session = parseInt(localStorage.getItem("session"));  
-      if(session == 2){
+      if(session == 3){
         this.$refs["modal"].show();
       }
       else{

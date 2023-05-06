@@ -12,13 +12,15 @@
         </div>
       </div>
     <div class="card-wrapper">
-      <span
-        class="row align-items-center"
+      
+      <ChatVue :text=text />
+     
+    </div> 
+    <h2
+        class="text-center"
         style="color:red;"
         v-if="request_id == 1"
-      >Questa è una prova</span>
-      <ChatVue :text=text />
-    </div>
+      >Questa è una prova!</h2>
     </div>
     <div class="h-10 align-items-center" style="background: #ffedde;">
       <div
@@ -254,7 +256,7 @@ export default {
           let step = parseInt(localStorage.getItem("step"));
           localStorage.setItem('step', parseInt(step) + 1);
           localStorage.setItem('session', parseInt(session) + 1);
-          if(step == 5){
+          if(step == 6){
             this.$router.push({
                   name: 'firstvas',
                   params: {
