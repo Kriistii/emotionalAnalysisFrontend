@@ -62,6 +62,13 @@
                     </b-button>
                     </v-col>
                 </v-row>
+                <v-row>
+                    <v-col>
+                    <b-button class="text-white" style="width:250px" variant="success" size="lg" block @click="downloadPanas">
+                        Download PANAS<v-icon right dark> mdi-download </v-icon>
+                    </b-button>
+                    </v-col>
+                </v-row>
                 </v-col>
 
           </v-row>
@@ -120,6 +127,10 @@
             downloadTas(){
                 this.downloadExcel('tas')
             },
+            downloadPanas(){
+                this.downloadExcel('panas')
+                this.downloadExcel('panas2')
+            },
             downloadExcel(name) {
       const url = process.env.VUE_APP_URL + '/api/employees/'+ name +'Download'; // replace with the actual URL of your Django view function
                 axios({
@@ -160,8 +171,9 @@
                                     this.chart.data.datasets[0].data = [this.activeEmployees, this.employees - this.activeEmployees]
                                     this.chart.update();
                                 }
-                            } else {
-                                alert("Error, couldn't load pieChart data");
+                            }
+                            else{
+                            alert("Please log in again.");
                             }
                         }
                     }
