@@ -16,10 +16,25 @@
   >
         <div class="d-block">
           <h5 class="text-info">
-            You have completed the first session! See you soon!
+            Hai completato la prima sessione! Arrivederci!
           </h5>
         </div>
         <b-button class="mt-3" variant="outline-info" block @click="hideModal">Logout</b-button>
+      </b-modal> 
+      <b-modal
+    ref="modal2"
+    hide-footer
+    centered
+    no-close-on-esc
+    no-close-on-backdrop
+    hide-header-close
+  >
+        <div class="d-block">
+          <h5 class="text-info">
+            Hai completato le tue sessioni! Grazie!
+          </h5>
+        </div>
+        <b-button class="mt-3" variant="outline-info" block @click="hideModal2">Logout</b-button>
       </b-modal> 
     </div>
 </template>
@@ -44,10 +59,18 @@ export default {
       logout()
       this.$router.push('/login')
     },
+    hideModal2() {
+      this.$refs["modal2"].hide();
+      logout()
+      this.$router.push('/login')
+    },
     redirectToHomePage() {
       let session = parseInt(localStorage.getItem("session"));  
       if(session == 3){
         this.$refs["modal"].show();
+      }
+      else if(session == 5){
+        this.$refs["modal2"].show();
       }
       else{
         this.$router.push('/chat');

@@ -456,7 +456,7 @@
           !this.sesso
           ) {
             this.error = {
-              message: 'Please complete all questions.',
+              message: 'Si prega di completare tutte le domande.',
               question: !this.tristezza ? 'tristezza' :
                         !this.pessimismo ? 'pessimismo' :
                         !this.fallimento ? 'fallimento' :

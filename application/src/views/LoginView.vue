@@ -38,6 +38,7 @@
 <script>
 import axios from "axios";
 import Cookies from "js-cookie";
+import logout from "../common/logout";
 export default {
   name: "LoginView",
   data() {
@@ -89,8 +90,11 @@ export default {
       if(step == 0){
         this.$router.push('/first')
       }
-      else if(step == 11){
+      else if(step == 9){
         this.$router.push('/panas2')
+      }
+      else if(step >= 12){
+        logout()
       }
       else{
         this.$router.push('/')

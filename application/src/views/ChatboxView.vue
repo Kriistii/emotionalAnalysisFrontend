@@ -46,9 +46,9 @@
       >
         <div class="col-8">
           <v-icon class="blink" color="red" large>mdi-message-video</v-icon>
-          <span class="ml-3">To delete the recording press the trash button.</span
+          <span class="ml-3">Per eliminare la registrazione premi il cestino.</span
           >
-          <span class="ml-3" v-if="chatDuration <= 0">You can now send the video!</span>
+          <span class="ml-3" v-if="chatDuration <= 0" style="color:red;">Ora puoi inviare il video!</span>
         </div>
         <div class="col-1 col-md-2 text-center">
           <v-btn @click="deleteRecordingVideo" icon color="red">
@@ -79,7 +79,7 @@
           >
         <div class="d-block">
           <h5 class="text-info">
-            You have no requests left!
+            Non hai più richieste!
           </h5>
         </div>
         <b-button class="mt-3" variant="outline-info" block @click="hideModalNo">Back to Home</b-button>
@@ -94,11 +94,11 @@
           >
         <div class="d-block">
           <h5 class="text-success">
-            Your video is 1 minute long, if you want you can stop here or continue talking!
+            Il tuo video dura 2 minuti, se vuoi puoi fermarti qui o continuare a parlare!
           </h5>
         </div>
         <div class="row">
-          <b-button class="col cols-6 mt-3 p-auto" variant="outline-success" block @click="hideModal">Continue</b-button>
+          <b-button class="col cols-6 mt-3 p-auto" variant="outline-success" block @click="hideModal">Continua</b-button>
           <b-button class="col cols-6 mt-3 p-auto" variant="outline-danger" block @click="hideModalStop">Stop recording</b-button>
         </div>
       </b-modal>
@@ -141,7 +141,8 @@ export default {
   },
   async mounted() {
     let last_request_step = localStorage.getItem("last_request_step")
-      if(last_request_step != 3 || last_request_step != null) {
+    console.log(last_request_step != null)
+      if(!(last_request_step != 3 || last_request_step != null)) {
         this.$router.push('/')
       }
     try {
@@ -217,6 +218,7 @@ export default {
       });
     },
     async startRecordingVideo() {
+      //todo 120
       this.chatDuration = 60
       this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
         type: "video",

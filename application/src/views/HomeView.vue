@@ -133,26 +133,6 @@ export default {
       interactions: [],
     };
   },
-  async mounted() {
-    let request = localStorage.getItem("last_request");
-    let request_step = localStorage.getItem("last_request_step");
-      if(request_step == 1) {
-        this.$router.push({
-                  name: 'vas',
-                  params: {
-                    id: request
-                  }
-                })
-      }
-      if(request_step == 2) {
-        this.$router.push({
-                  name: 'questionnaire',
-                  params: {
-                    id: request
-                  }
-                })
-      }
-  },
   methods: {
     goToLogs(id) {
       this.$router.push(`/chatlog/${id}`);
@@ -209,6 +189,24 @@ export default {
         console.log(error);
       }
       }
+      let request = localStorage.getItem("last_request");
+      let request_step = localStorage.getItem("last_request_step");
+        if(request_step == 1) {
+          this.$router.push({
+                    name: 'vas',
+                    params: {
+                      id: request
+                    }
+                  })
+        }
+        if(request_step == 2) {
+          this.$router.push({
+                    name: 'questionnaire',
+                    params: {
+                      id: request
+                    }
+                  })
+        }
     
   },
 };
