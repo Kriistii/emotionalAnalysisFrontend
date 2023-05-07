@@ -74,7 +74,7 @@ export default {
 
               this.interactions = data;
             } else {
-              alert("Error, bad request");
+               alert("Please log in again.");
             }
           }
         }

@@ -82,7 +82,7 @@
 
       if (incompleteQuestions.length > 0) {
         // display error message and highlight missing questions in red
-        alert('Please complete all questions in red.');
+        alert('Si prega di completare tutte le domande in rosso.');
 
         incompleteQuestions.forEach(question => {
           const questionContainer = document.querySelector(`[data-question="${question.text}"]`);
@@ -98,7 +98,7 @@
         formData.append('question', question.answer);
       });
       formData.append('employee', JSON.parse(localStorage.getItem("employee")).id)
-      axiosPrivate.post('/employees/secondpanas', 
+      axiosPrivate.post('/employees/secondPanas', 
         formData
       ,
       {

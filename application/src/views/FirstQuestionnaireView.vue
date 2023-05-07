@@ -118,25 +118,25 @@ export default {
       this.errors = {};
 
       if (!this.form.age) {
-        this.errors.age = 'Please enter your age';
+        this.errors.age = 'Inserisci la tua età';
         isValid = false;
       } else if (this.form.age < 18 || this.form.age > 80) {
-        this.errors.age = 'Age must be between 18 and 80';
+        this.errors.age = 'L\'età deve essere compresa tra i 18 e gli 80 anni';
         isValid = false;
       }
 
       if (!this.form.education) {
-        this.errors.education = 'Please select your education';
+        this.errors.education = 'Seleziona la tua educazione';
         isValid = false;
       }
 
       if (!this.form.faculty) {
-        this.errors.faculty = 'Please select your faculty';
+        this.errors.faculty = 'Seleziona la tua facoltà';
         isValid = false;
       }
 
       if (!this.form.gender) {
-        this.errors.gender = 'Please select your gender';
+        this.errors.gender = 'Per favore seleziona il tuo genere';
         isValid = false;
       }
 

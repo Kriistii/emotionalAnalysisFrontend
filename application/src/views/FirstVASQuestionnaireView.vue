@@ -86,6 +86,12 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
         slider3Value: 5,
       }
     },
+    async mounted() {
+    let last_request_step = localStorage.getItem("last_request_step")
+      if(last_request_step != 1) {
+        this.$router.push('/')
+      }
+    },
     methods: {
       submitForm() {
         axiosPrivate.post('/employees/vas', 
@@ -101,6 +107,7 @@ L’altro estremo di questa scala è quando ti senti emotivamente coinvolto, ecc
             Authorization: "Bearer " + localStorage.getItem("access_token"),
           }
         }).then(response => {
+          localStorage.setItem('last_request_step', 2)
           console.log(response);
           this.$router.push({
                   name: 'questionnaire',

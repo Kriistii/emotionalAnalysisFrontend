@@ -4,7 +4,7 @@
       <thead>
         <tr>
           <th class="text-left">Date</th>
-          <th class="text-left">Prevailing</th>
+          <th class="text-left">Emotion</th>
           <th class="text-left">Details</th>
         </tr>
       </thead>
@@ -12,7 +12,7 @@
         <tr v-for="item in interactions" :key="item.id">
           <td>{{ item.date }}</td>
           <td>
-            {{ item.first_prevailing_emotion ? item.first_prevailing_emotion : "-" }}
+            {{ item.request.emotion}}
           </td>
           <td>
             <v-btn @click="seeAnalysis(item.id)">
