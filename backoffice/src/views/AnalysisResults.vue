@@ -14,24 +14,7 @@
       <div class="text-center mt-2">
         <h2>Results of the interaction</h2>
       </div>
-      <div class="p-2">
-        <h4>
-          Prevailing emotion:
-          {{
-            this.analysisResult.first_prevailing_emotion
-              ? this.analysisResult.first_prevailing_emotion
-              : "-"
-          }}
-        </h4>
-        <h5>
-          Second emotion:
-          {{
-            this.analysisResult.second_prevailing_emotion
-              ? this.analysisResult.second_prevailing_emotion
-              : "-"
-          }}
-        </h5>
-      </div>
+      
       <div class="text-center p-2">
         <v-btn
             class="mb-3 disabled"
@@ -42,7 +25,7 @@
           </v-btn>
         </div>
       <div class="row col-12 center">
-      <div class="col-3">
+      <div class="col-4">
         <h5>TEXT RESULTS</h5>
         <ul>
           <li class="h">Happiness: {{this.text.happiness}}</li>
@@ -53,7 +36,7 @@
           <li class="nt">Neutrality: 0</li>
         </ul> 
       </div>
-      <div class="col-3">
+      <div class="col-4">
           <h5>AUDIO RESULTS</h5>
           <ul>
               <li class="h">Happiness: {{this.audio.happiness}}</li>
@@ -64,7 +47,7 @@
               <li class="nt">Neutrality: {{this.audio.neutrality}}</li>
           </ul> 
       </div>
-      <div class="col-3">
+      <div class="col-4">
           <h5>VIDEO RESULTS</h5>
           <ul>
               <li class="h">Happiness: {{this.video.happiness}}</li>
@@ -91,6 +74,13 @@
       </template>
       </div>
     </div>
+    <div class="text-center mt-2 mb-2">
+        <div>
+          <b-button  style="width:250px;" variant="outline-primary" size="lg" block @click="downloadVideo">
+                        DOWNLOAD VIDEO<v-icon right> mdi-download </v-icon>
+          </b-button>
+        </div>
+      </div>
     <div id="chart" class="center" v-if="this.analysisResult.hasGraph">
       <apexchart
         type="line"
@@ -260,6 +250,21 @@ export default {
         }
       );
     },
+    downloadVideo() {
+      const url = process.env.VUE_APP_URL + '/api/employees/downloadvideo/'+ this.chat_session_id; 
+                axios({
+                    url: url,
+                    method: 'GET',
+                    responseType: 'blob',
+                }).then(response => {
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download', this.chat_session_id + '.zip');
+                    document.body.appendChild(link);
+                    link.click();
+                }).catch(error => console.log(error));
+                },
     goHome: function () {
       this.$router.push("/");
     },
@@ -275,7 +280,7 @@ export default {
         .then(response => {
           console.log(response.data)
           const questionnaire = response.data
-          const labels = ['Happiness', 'Sadness', 'Anger', 'Fear', 'Surprise', 'Neutrality', 'New Emotion']
+          const labels = ['Happiness', 'Sadness', 'Anger', 'Fear', 'Surprise', 'Neutrality', questionnaire.new_emotion]
           const data = [
             questionnaire.happiness,
             questionnaire.sadness,

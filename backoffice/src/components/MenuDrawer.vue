@@ -67,7 +67,7 @@
         drawer: true,
         items: [
           { title: 'Home', icon: 'mdi-home', href: '/' },
-          { title: 'Add Employee', icon: 'mdi-plus', href: 'AddEmployee' },
+          { title: 'Add User', icon: 'mdi-plus', href: 'AddEmployee' },
           { title: 'Add Request', icon: 'mdi-plus', href: 'AddRequest' },
         ],
         logout: [
