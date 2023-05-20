@@ -219,7 +219,7 @@ export default {
     },
     async startRecordingVideo() {
       //todo 120
-      this.chatDuration = 60
+      this.chatDuration = 10
       this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
         type: "video",
         timeSlice: 1000,
