@@ -3,7 +3,7 @@
     <div class="form-signin wrapper">
       <img class="mb-4" src="@/assets/cloudia.png" alt="" width="240" height="auto">
       <br><br>
-      <h1 class="font-weight-bold">Stress@Work</h1>
+      <h1 class="font-weight-bold">Emotional Analysis</h1>
       <h3 class="mb-3 font-weight-bold">Backoffice login</h3>
 
       <div class="form-signin">

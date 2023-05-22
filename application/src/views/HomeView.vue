@@ -17,7 +17,7 @@
           <li>Durante il ricordo quale è stata la cosa più importante per te? Cosa avresti voluto in quel momento? Come ti sei comportato?</li>
           </ul> 
           <h6 class="text-center">
-                  Quando sei pronto premi <strong style="color:blue;">"New Chat"</strong> e racconta l’episodio che hai rievocato.
+                  Quando sei pronto premi <strong style="color:blue;">"New Session"</strong> e racconta l’episodio che hai rievocato.
                   Se non ti viene in mente un episodio in cui hai provato questa emozione, prova a immaginarne uno in cui pensi che ti sentiresti così.
                   <br>Per lo studio abbiamo bisogno di qualche minuto di registrazione. Quando la durata sarà sufficiente comparirà un simbolo sullo schermo. Se vuoi sei libero di continuare a raccontare, altrimenti puoi proseguire con lo step successivo. 
                   <br>Facciamo ora una prova!
@@ -36,7 +36,7 @@
           style="height: fit-content; width: fit-content"
         >
           <b-img
-            :src="require('../assets/newChat.png')"
+            :src="require('../assets/newSession.png')"
             style="max-height: 350px; max-width: 350px"
           />
         </v-btn>
@@ -53,7 +53,7 @@
           style="height: fit-content; width: fit-content"
         >
           <b-img
-            :src="require('../assets/chatLogs.png')"
+            :src="require('../assets/Questionnaire.png')"
             style="max-height: 350px; max-width: 350px"
           />
         </v-btn>
@@ -84,7 +84,7 @@
           style="height: fit-content; width: fit-content"
         >
           <b-img
-            :src="require('../assets/fortuneWheel.png')"
+            :src="require('../assets/Questionnaire.png')"
             style="max-height: 350px; max-width: 350px; pointer-events: none"
           />
         </v-btn>
@@ -219,7 +219,24 @@ export default {
                     }
                   })
         }
-    
+        let step = parseInt(localStorage.getItem("step"));
+        switch (step){
+          case 2:
+            this.$router.push('/bdi')
+            break;
+          case 3:
+          this.$router.push('/bai')
+            break;
+          case 4:
+          this.$router.push('/ders')
+            break;
+          case 5:
+          this.$router.push('/panas')
+            break;
+          case 9:
+            this.$router.push('/panas2')
+            break;
+        }
   },
 };
 </script>
