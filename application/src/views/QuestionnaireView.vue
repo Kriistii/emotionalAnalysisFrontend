@@ -40,7 +40,7 @@
               </div>
               <div class="form-group ">
                     <label for="formControlRange">
-                        Spaventato/a (Anzioso/a)
+                        Spaventato/a (Ansioso/a)
                     </label>
                 <div class="col-md-12 row">
                     <span class="col-md-3"><strong><i>Per Niente</i></strong></span>

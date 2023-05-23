@@ -7,7 +7,7 @@
     </div>
     <div class="card">
       <form>
-        <div v-for="(question, index) in questions" :key="index" class="question-container" :data-question="question.text">
+        <div v-for="(question, index) in questions" :key="index" class="question-container py-2" :data-question="question.text">
           <div class="field-label">{{ question.text }}</div>
           <div class="option-labels-container">
             <label v-for="option in options" :key="option.value" class="option-label">
