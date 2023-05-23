@@ -94,12 +94,27 @@
           >
         <div class="d-block">
           <h5 class="text-success">
-            Il tuo video dura 2 minuti, se vuoi puoi fermarti qui o continuare a parlare!
+            Il tuo video dura 3 minuti, se vuoi puoi fermarti qui o continuare a parlare!
           </h5>
         </div>
         <div class="row">
           <b-button class="col cols-6 mt-3 p-auto" variant="outline-success" block @click="hideModal">Continua</b-button>
           <b-button class="col cols-6 mt-3 p-auto" variant="outline-danger" block @click="hideModalStop">Stop recording</b-button>
+        </div>
+      </b-modal>
+      <b-modal
+            ref="loading-modal"
+            hide-footer
+            centered
+            no-close-on-esc
+            no-close-on-backdrop
+            hide-header-close
+          >
+        <div class="d-block text-center">
+          <h5 style="color:#9797e8">
+            Loading
+          </h5>
+          <div class="loader"></div> 
         </div>
       </b-modal>
   </div>
@@ -218,8 +233,7 @@ export default {
       });
     },
     async startRecordingVideo() {
-      //todo 120
-      this.chatDuration = 10
+      this.chatDuration = 180 //todo 180
       this.recorderVideo = new RecordRTC.RecordRTCPromisesHandler(this.stream, {
         type: "video",
         timeSlice: 1000,
@@ -243,6 +257,7 @@ export default {
       data = [];
     },
     async sendData(video){
+      this.$refs["loading-modal"].show();
       let formData = new FormData();
       var updatedVideo = await fixWebmDuration(video);
       formData.append("video-blob", updatedVideo, "original_video.webm");
@@ -312,5 +327,28 @@ export default {
     opacity: 0.5;
     color: gray;
   }
+  
+  .loader {
+  border: 16px solid #b7b7ea;
+  border-radius: 50%;
+  border-top: 16px solid #8a8acf;
+  width: 100px;
+  height: 100px;
+  -webkit-animation: spin 2s linear infinite; /* Safari */
+  animation: spin 2s linear infinite;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Safari */
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
 
 </style>

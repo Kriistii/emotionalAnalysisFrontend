@@ -140,7 +140,7 @@ export default {
           '#AAB1DC',
           '#CDE3B4',
           '#B7E7EE',
-
+          'rgba(0, 0, 0, 0.4)',
         ],
         dataLabels: {
           enabled: false,
@@ -239,6 +239,10 @@ export default {
                     name: "Surprise",
                     data: this.csvResults["Surprise"],
                   },
+                  {
+                    name: "Neutrality",
+                    data: this.csvResults["Neutrality"],
+                  },
                 ];
               }
               
@@ -280,13 +284,12 @@ export default {
         .then(response => {
           console.log(response.data)
           const questionnaire = response.data
-          const labels = ['Happiness', 'Sadness', 'Anger', 'Fear', 'Surprise', 'Neutrality', questionnaire.new_emotion]
+          const labels = ['Happiness','Anger',  'Fear','Sadness',  'Neutrality', questionnaire.new_emotion]
           const data = [
             questionnaire.happiness,
-            questionnaire.sadness,
             questionnaire.anger,
             questionnaire.fear,
-            questionnaire.surprise,
+            questionnaire.sadness,
             questionnaire.neutrality,
             questionnaire.new_emotion_score
           ]
@@ -306,21 +309,19 @@ export default {
               data,
               backgroundColor: [
                 'rgba(255, 206, 86, 0.2)',
-                'rgba(75, 192, 192, 0.2)',
                 'rgba(255, 99, 132, 0.2)',
                 'rgba(153, 102, 255, 0.2)',
-                'rgba(54, 162, 235, 0.2)',
+                'rgba(75, 192, 192, 0.2)',
+                'rgba(0, 0, 0, 0.2)',
                 'rgba(255, 159, 64, 0.2)',
-                'rgba(0, 0, 0, 0.2)'
               ],
               borderColor: [
                 'rgba(255, 206, 86, 1)',
-                'rgba(75, 192, 192, 1)',
                 'rgba(255, 99, 132, 1)',
                 'rgba(153, 102, 255, 1)',
                 'rgba(54, 162, 235, 1)',
+                'rgba(0, 0, 0, 1)',
                 'rgba(255, 159, 64, 1)',
-                'rgba(0, 0, 0, 1)'
               ],
               borderWidth: 1
             }]
