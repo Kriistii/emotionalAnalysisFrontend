@@ -72,7 +72,7 @@ export default {
       else if(session == 6){
         this.$refs["modal2"].show();
       }
-      else{ //Stai zitta
+      else{ 
         this.$router.push('/chat');
       }
     },
