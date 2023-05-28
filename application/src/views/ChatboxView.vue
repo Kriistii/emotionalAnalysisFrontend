@@ -112,7 +112,7 @@
           >
         <div class="d-block text-center">
           <h5 style="color:#9797e8">
-            Loading
+            Elaboro il video...
           </h5>
           <div class="loader"></div> 
         </div>
