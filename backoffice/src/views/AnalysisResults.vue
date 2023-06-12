@@ -6,7 +6,7 @@
       </v-btn>
       <v-toolbar-title
         >Interaction {{ FormatDate(this.analysisResult.date) }} -
-        {{ this.employee_info.username }} - {{ this.analysisResult.request }}
+        {{ this.employee_info.username }} - {{ this.analysisResult.request.emotion }}
       </v-toolbar-title>
     </v-toolbar>
 
